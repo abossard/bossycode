@@ -258,6 +258,10 @@ class FrLint(unittest.TestCase):
         self.assertEqual(self.kinds("The system should be fast"), ["verb", "vague"])
         self.assertNotIn("vague", self.kinds("Return search results fast", design_range="p95 under 200 ms"))
 
+    def test_each_and_continuously_are_no_range(self):  # found by the first eval run
+        self.assertIn("range", self.kinds("Measure the fill level of each tank continuously"))
+        self.assertIn("vague", self.kinds("Report the level reliably"))
+
     def test_comparison_is_not_a_means(self):
         self.assertNotIn("how", self.kinds("Keep the air good over 340 days a year"))
 

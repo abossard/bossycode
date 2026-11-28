@@ -64,7 +64,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
 .rail ol { counter-reset: step; }
 .rail ol li a::before { counter-increment: step; content: counter(step); display: inline-block; width: 1.6em; color: var(--ink-2); font-family: var(--font-mono); font-size: 12px; }
 .rail details.browse { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 0 10px; }
-.rail details.browse > summary { padding: 9px 2px; }
+.rail details.browse > summary { padding: 9px 2px; list-style-position: inside; }
 .rail details.browse[open] > summary { margin-bottom: 8px; }
 .hit { padding: 6px 8px !important; }
 .hit small { display: block; color: var(--ink-2); line-height: 1.4; }

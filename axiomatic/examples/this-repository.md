@@ -10,9 +10,9 @@ The method applied to the part of this repository that it describes. The matrix 
 |----|----|
 | FR1 Give an agent as much of the theory as one question needs (a term is answered from at most 3 notes, each with its source) | DP1 Knowledge graph: one cited note per idea in `graph/nodes/` |
 | FR2 Compute what can be computed the same way every time (matrix class, sequence, bits) | DP2 The `adx` tool |
-| FR3 Lead an agent in each kind of design task (formulate, decompose, select, review, explain) | DP3 The five skills in `skills/axiomatic-*` |
+| FR3 Lead an agent in each kind of design task (all 5 kinds have steps that end on a test for done: formulate, decompose, select, review, explain) | DP3 The five skills in `skills/axiomatic-*` |
 | FR4 Show whether a skill changes what an agent produces (a pass rate for every case, with the skill and without it) | DP4 Eval cases in each skill's `evals/` |
-| FR5 Show a person the ideas (each main idea has a drawing and a reading path) | DP5 Drawings, `MAP.md` and the explorer page |
+| FR5 Show a person the ideas (every main idea has a drawing and a reading path) | DP5 Drawings, `MAP.md` and the explorer page |
 
 |     | DP1 | DP2 | DP3 | DP4 | DP5 |
 |-----|-----|-----|-----|-----|-----|

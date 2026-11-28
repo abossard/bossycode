@@ -610,12 +610,12 @@ MEANS = re.compile(
 )
 VAGUE = re.compile(
     r"\b(fast|quick(?:ly)?|easy|easily|simple|user[- ]friendly|robust|scalable|flexible|efficient(?:ly)?|"
-    r"good|reasonable|seamless(?:ly)?|intuitive|modern|reliable|performant|secure|high[- ]quality)\b",
+    r"good|reasonable|seamless(?:ly)?|intuitive|modern|reliabl[ey]|performant|secure(?:ly)?|high[- ]quality)\b",
     re.I,
 )
 NOT_A_VERB = re.compile(r"^(the|a|an|it|its|there|this|that|system|users?|we|our|should|must|shall|will|ability|support for|needs?)\b", re.I)
 BOUND = re.compile(r"\b(cost|budget|price|deadline|weigh[ts]?|size|licen[cs]e|complian\w+|must not|no more than|at most|within budget)\b", re.I)
-QUANTITY = re.compile(r"\d|\b(every|all|always|never|each|none|exactly|continuous(?:ly)?)\b", re.I)
+QUANTITY = re.compile(r"\d|\b(every|all|never|none|exactly)\b", re.I)
 
 
 def find_fr_statements(text):
