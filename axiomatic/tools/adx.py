@@ -979,6 +979,20 @@ def lint_graph_dir(graph_dir):
     return graph, problems, warnings
 
 
+def reading_paths(map_text):
+    """The '## Path ...' sections of MAP.md as ordered lists of node ids."""
+    paths = []
+    for section in re.split(r"^## ", map_text, flags=re.M)[1:]:
+        title, _, body = section.partition("\n")
+        ids = []
+        for node_id in re.findall(r"\]\(nodes/([a-z0-9-]+)\.md\)", body):
+            if node_id not in ids:
+                ids.append(node_id)
+        if title.startswith("Path") and ids:
+            paths.append({"title": title.strip(), "ids": ids})
+    return paths
+
+
 def built_files(graph_dir, graph):
     """Path -> content for everything the build writes."""
     files = {
@@ -986,19 +1000,21 @@ def built_files(graph_dir, graph):
         os.path.join(graph_dir, "INDEX.md"): render_index(graph),
     }
     template = os.path.join(HERE, "explorer.template.html")
+    map_path = os.path.join(graph_dir, "MAP.md")
     if os.path.isfile(template):
         visual_dir = os.path.normpath(os.path.join(graph_dir, "..", "visuals"))
         drawings = {}
         for name in sorted({v for n in graph["nodes"] for v in n["visuals"]}):
             path = os.path.join(visual_dir, name)
             if os.path.isfile(path):
-                with open(path, encoding="utf-8") as handle:
-                    drawings[name] = handle.read()
-        with open(template, encoding="utf-8") as handle:
-            page = handle.read()
-        embed = lambda value: json.dumps(value, ensure_ascii=False).replace("</", "<\\/")
-        page = page.replace("__GRAPH_DATA__", embed(graph)).replace("__VISUALS__", embed(drawings))
-        files[os.path.join(graph_dir, "explorer.html")] = page
+                drawings[name] = read_input(path)
+        map_text = read_input(map_path) if os.path.isfile(map_path) else ""
+        ids = {n["id"] for n in graph["nodes"]}
+        paths = [{"title": p["title"], "ids": [i for i in p["ids"] if i in ids]} for p in reading_paths(map_text)]
+        data = {"graph": graph, "visuals": drawings, "map": map_text, "paths": paths}
+        embedded = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+        head = '<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        files[os.path.join(graph_dir, "explorer.html")] = head + read_input(template).replace("__ADX_DATA__", embedded)
     return files
 
 
