@@ -1,5 +1,6 @@
 # Checks the knowledge graph and publishes the explorer to GitHub Pages.
 # One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+# Until that is set, the deploy job fails and the address answers 404.
 name: Explorer
 
 on:
