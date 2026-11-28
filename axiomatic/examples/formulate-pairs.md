@@ -2,6 +2,8 @@
 
 Pairs for the six tests of `axiomatic-formulate`. Rows marked "paper" restate an example of Homay 2026 and link to its node. The other rows are made up for software.
 
+The test suite runs `adx frlint` over the first three tables: every weak statement must draw the question of its table, and no better statement may.
+
 ## Neutral: a means inside the FR
 
 | Weak | Better | Where the means goes | Source |
@@ -9,7 +11,7 @@ Pairs for the six tests of `axiomatic-formulate`. Rows marked "paper" restate an
 | Receive a call over electromagnetic waves | Receive a call | Transmission medium: a DP | paper, [phone](../graph/nodes/ex-phone.md) |
 | Store user sessions in Redis | Keep a user signed in across requests for 30 days | Redis: candidate DP | ours |
 | Add a CSV export button to the orders page | Give finance the month's orders in a form that their ledger imports | Button and CSV: candidate DPs | ours |
-| Send a push notification when the build fails | Tell the author of a failing build within 2 minutes | Push: candidate DP | ours |
+| Send a Slack message when the build fails | Tell the author of a failing build within 2 minutes | Slack: candidate DP | ours |
 | Use Kubernetes autoscaling for peak load | Serve the peak of 2,000 requests per second with p95 under 300 ms | Autoscaling: candidate DP | ours |
 
 ## Single: two FRs in one statement

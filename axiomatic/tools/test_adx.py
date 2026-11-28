@@ -262,6 +262,12 @@ class FrLint(unittest.TestCase):
         self.assertIn("range", self.kinds("Measure the fill level of each tank continuously"))
         self.assertIn("vague", self.kinds("Report the level reliably"))
 
+    def test_product_name_inside_an_fr(self):
+        self.assertIn("name", self.kinds("Store user sessions in Redis"))
+        self.assertIn("name", self.kinds("Publish the level over MQTT"))
+        self.assertNotIn("name", self.kinds("Keep a user signed in across requests for 30 days"))
+        self.assertNotIn("name", self.kinds("Hold the origin under 40 requests per second at the Monday peak"))
+
     def test_comparison_is_not_a_means(self):
         self.assertNotIn("how", self.kinds("Keep the air good over 340 days a year"))
 
@@ -365,6 +371,25 @@ class Repository(unittest.TestCase):
         found = [m for m in (adx.as_matrix(t) for t in adx.find_tables(text)) if m]
         classes = [adx.classify_with_unsure(m)["class"] for m in found]
         self.assertEqual(classes, ["uncoupled", "decoupled", "decoupled", "decoupled", "coupled"])
+
+    def test_pairs_of_weak_and_better_frs(self):
+        """formulate-pairs.md: each weak statement draws the question of its table, no better one does."""
+        expected = {"Neutral": {"how", "name"}, "Single": {"compound"}, "Bounded": {"range", "vague"}}
+        checked = 0
+        for table in adx.find_tables(self.example("formulate-pairs.md")):
+            kinds = expected.get(table["heading"].split(":")[0])
+            if not kinds:
+                continue
+            better_col = table["header"].index("Better")
+            for row in table["rows"]:
+                weak = {k for k, _, _ in adx.lint_fr({"id": "FR", "statement": row[0], "range": None})}
+                self.assertTrue(weak & kinds, (row[0], weak))
+                if table["heading"].startswith("Single"):
+                    continue  # the better cell holds two FRs
+                better = {k for k, _, _ in adx.lint_fr({"id": "FR", "statement": row[better_col], "range": None})}
+                self.assertFalse(better & kinds, (row[better_col], better))
+                checked += 1
+        self.assertGreaterEqual(checked, 9)
 
     def test_every_example_states_what_the_tool_prints(self):
         """A line '<!-- adx matrix: a, b -->' or '<!-- adx info best: X -->' in an example is checked here."""

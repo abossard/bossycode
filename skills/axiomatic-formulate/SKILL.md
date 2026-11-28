@@ -7,7 +7,7 @@ description: Turn needs into a minimum set of independent, solution-neutral func
 
 The first FRs decide everything below them. If they are wrong, no later design decision repairs the error, and the two axioms cannot help yet, because they judge a design only once the FRs exist. So this step is judgement about what the customer needs, and the person who owns the need has the last word.
 
-Read [the one-page core](../../axiomatic/CORE.md) first, unless it is already in this conversation. Paths are relative to this file.
+Read [the one-page core](../../axiomatic/CORE.md) first, unless it is already in this conversation. Paths are relative to this file. The shell starts in the user's project, so resolve a path before running it.
 
 ## Steps
 

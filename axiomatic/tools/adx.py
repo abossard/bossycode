@@ -10,6 +10,8 @@
       Information content in bits of each candidate against the design ranges.
   adx.py frlint  [FILE] [--json]
       Questions about FR statements. A finding is a question, not a verdict.
+      It sees a means only behind a word such as "using" or "via", or as a
+      product name. It cannot tell that "push notification" is a means.
   adx.py graph   lint | build | list | show ID | neighbors ID | path A B | search TEXT
       Check, build and query the knowledge graph in ../graph.
 
@@ -616,6 +618,12 @@ VAGUE = re.compile(
 NOT_A_VERB = re.compile(r"^(the|a|an|it|its|there|this|that|system|users?|we|our|should|must|shall|will|ability|support for|needs?)\b", re.I)
 BOUND = re.compile(r"\b(cost|budget|price|deadline|weigh[ts]?|size|licen[cs]e|complian\w+|must not|no more than|at most|within budget)\b", re.I)
 QUANTITY = re.compile(r"\d|\b(every|all|never|none|exactly)\b", re.I)
+PROPER = re.compile(r"\b(?:[A-Z][a-z]+[A-Z]\w*|[A-Z]{2,}\w*|[A-Z][a-z]{2,})\b")
+NOT_A_PRODUCT = {
+    "GB", "MB", "KB", "TB", "EU", "US", "UK", "UTC", "ID", "OK", "AM", "PM",
+    "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+    "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December",
+}  # fmt: skip
 
 
 def find_fr_statements(text):
@@ -660,8 +668,13 @@ def lint_fr(fr):
     if m:
         tail = text[m.start() :].strip().rstrip(".")
         findings.append(("how", tail[:60], "Names a means. Is this a DP or an input constraint and not part of the FR?"))
+    # A product or technology named after the first word: "Store sessions in Redis".
+    for token in PROPER.findall(text.partition(" ")[2]):
+        if token not in NOT_A_PRODUCT and not re.match(r"^(FR|DP|PV|CA)\d", token):
+            findings.append(("name", token, "Names a product, a technology or a place. Is it a means or a constraint and not part of the FR?"))
+            break
     joined = re.sub(r"between\s+\S+(\s+\w+)?\s+and\s+\S+", "", text, flags=re.I)
-    m = re.search(r"\s(and|as well as|plus|while also)\s|;\s|\s&\s", joined, re.I)
+    m = re.search(r"\s(and|as well as|plus|while)\s|;\s|\s&\s", joined, re.I)
     if m:
         findings.append(("compound", m.group(0).strip(), "May hold two FRs. Can one be met without the other? Then split it."))
     m = NOT_A_VERB.match(text)

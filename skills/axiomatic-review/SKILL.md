@@ -9,7 +9,7 @@ Accept a question, a design document, a subsystem or a diff. Treat implementatio
 
 The review answers one question: can each requirement be met and changed without disturbing the others? The answer is a design matrix in which every mark has evidence, and that matrix is the finding.
 
-Read [the one-page core](../../axiomatic/CORE.md) first, unless it is already in this conversation. Paths are relative to this file. `adx` below stands for `python3 ../../axiomatic/tools/adx.py`.
+Read [the one-page core](../../axiomatic/CORE.md) first, unless it is already in this conversation. Paths are relative to this file. The shell starts in the user's project, so resolve a path before running it. `adx` below stands for `python3 ../../axiomatic/tools/adx.py`.
 
 ## Steps
 

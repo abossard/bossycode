@@ -7,7 +7,7 @@ description: Design from agreed requirements with Axiomatic Design. Choose one d
 
 A design is acceptable when each FR can be met through its own DP without disturbing the others. Check that at every level before going deeper, because a coupling found late means redoing everything below it.
 
-Read [the one-page core](../../axiomatic/CORE.md) first, unless it is already in this conversation. Paths are relative to this file. `adx` below stands for `python3 ../../axiomatic/tools/adx.py`.
+Read [the one-page core](../../axiomatic/CORE.md) first, unless it is already in this conversation. Paths are relative to this file. The shell starts in the user's project, so resolve a path before running it. `adx` below stands for `python3 ../../axiomatic/tools/adx.py`.
 
 ## Steps
 

@@ -3,7 +3,7 @@ id: homay-2026
 type: source
 title: Source: Homay, "A Deep Dive into Axiomatic Design, Part I: Problem Formulation" (2026)
 summary: A 14-page paper on the first step of Axiomatic Design. It names the first-level FRs essential FRs and argues that they are solution-neutral, the same for every designer, and hard for LLMs to find.
-sources: homay-2026 p1
+sources: homay-2026 p1-p14
 ---
 
 Aydin Homay, Technische Universität Dresden. arXiv:2605.25735v1 [cs.AI], 25 May 2026. 14 pages with 22 references. Locators in this graph are page numbers, written `p1` to `p14`.

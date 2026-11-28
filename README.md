@@ -30,6 +30,8 @@ Then ask, for example: `/bossycode:axiomatic-review Why does every change to the
 copilot plugin install abossard/bossycode
 ```
 
+Both commands read the default branch, and the Copilot CLI command has not been tried yet. See [issue 10](https://github.com/abossard/bossycode/issues/10).
+
 For other agents, load a skill file and keep the `axiomatic/` and `stop-slop/` folders next to `skills/`, because the skills link into them.
 
 ## The axiomatic skillset
@@ -54,13 +56,13 @@ The five skills share four things in [`axiomatic/`](axiomatic/):
 - **A knowledge graph** in [`graph/`](axiomatic/graph/): 100 small notes, one idea each, with typed links between them and a citation to the slide or page that each comes from. Start with [the map](axiomatic/graph/MAP.md), which gives reading paths, or look things up in [the index](axiomatic/graph/INDEX.md). The notes that read the theory for software are marked as ours.
 - **Drawings** in [`visuals/`](axiomatic/visuals/): the figures of the sources, redrawn as SVG that reads in light and dark mode.
 - **A tool**, [`tools/adx.py`](axiomatic/tools/adx.py): classifies a design matrix and gives the order of work, computes information content, asks questions about requirement statements, and checks and queries the graph. It needs only Python.
-- **Worked examples** in [`examples/`](axiomatic/examples/), each one checked against the tool by the test suite.
+- **Worked examples** in [`examples/`](axiomatic/examples/). Each carries a line that states what the tool prints for it, and the test suite checks that line.
 
-Each skill has eval cases in its `evals/` folder, in the layout that `claude plugin eval` reads.
+Each skill has eval cases in its `evals/` folder, in the layout that skill-creator describes for `claude plugin eval`. Run it from a skill's folder, or from the repository with `--eval-dir skills/<skill>/evals`. So far the cases were run by subagents and not by that command.
 
 ### Study the theory
 
-Read [the map](axiomatic/graph/MAP.md). It starts with the principles in twelve sentences and then gives six reading paths. Or open `axiomatic/graph/explorer.html` in a browser to move through the notes and drawings by their links.
+Read [the map](axiomatic/graph/MAP.md). It starts with the principles in twelve sentences and then gives six reading paths. Or open `axiomatic/graph/explorer.html` in a browser to move through the notes and drawings by their links. The page holds all its data and loads only its fonts from the web.
 
 ### Use the tool
 
@@ -81,6 +83,8 @@ The tool reads Markdown tables, so a table in a design document is also its inpu
 | FR3 | 0   | X   | X   |
 ```
 
+The output, shortened:
+
 ```
 class     decoupled (satisfies the Independence Axiom when the DPs are set in sequence)
 sequence  1. DP2   2. DP1, DP3
@@ -92,7 +96,7 @@ sequence  1. DP2   2. DP1, DP3
 python3 -m unittest discover -s axiomatic/tools -p 'test_*.py'
 ```
 
-The tests use the worked cases of the sources as fixtures: the matrices of the refrigerator example, the table of the concurrent engineering matrix, and the house example with its 1.32 and 5.0 bits. They also lint the graph, check that the built index is current, and run the tool on every example.
+The tests use the worked cases of the sources as fixtures: the matrices of the refrigerator example, the table of the concurrent engineering matrix, and the house example with its 1.32 and 5.0 bits. They also lint the graph, check that the built index is current, and run the tool on the examples.
 
 ## Does it work?
 
@@ -110,7 +114,7 @@ The knowledge graph restates two documents and cites them by slide and page. Nei
 | Skill | Copied from | Changes |
 |-------|-------------|---------|
 | `ousterhout-review`, `simplicity-review` | [abossard/virtucon](https://github.com/abossard/virtucon) at `764e51a`, where they belong to the `minime` plugin | None. |
-| `stop-slop`, with [`stop-slop/`](stop-slop/) holding its references and checker | [abossard/stop-slop](https://github.com/abossard/stop-slop) at `066a629`, a fork of [Hardik Pandya's stop-slop](https://github.com/hvpandya/stop-slop) | Four link paths in `SKILL.md` point to `stop-slop/` instead of the repository root. |
+| `stop-slop`, with [`stop-slop/`](stop-slop/) holding its references and checker | [abossard/stop-slop](https://github.com/abossard/stop-slop) at `066a629`, a fork of [Hardik Pandya's stop-slop](https://github.com/hvpandya/stop-slop) | Four link paths in `SKILL.md` point to `stop-slop/` instead of the repository root, and one link in `references/examples.md` points back to the skill. |
 
 If you also have the `minime` or `stop-slop` plugin installed, the same skill appears once per plugin, under each plugin's name.
 

@@ -3,7 +3,7 @@ id: suh-ch10
 type: source
 title: Source: "Chapter 10, Introduction to Axiomatic Design" (slide deck)
 summary: An 81-slide lecture deck from MIT OpenCourseWare that follows Suh's 2001 book: domains, definitions, the two axioms, the design matrix, decomposition, information content and worked examples.
-sources: suh-ch10 s1
+sources: suh-ch10 s1-s81
 ---
 
 The deck is a set of 81 lecture slides. Slide 1 says that it "draws extensively on materials from [Suh 2001]", which is N. P. Suh, "Axiomatic Design: Advances and Applications", Oxford University Press. Several figures carry the credit "Figure by MIT OCW". The deck names no author.

@@ -7,7 +7,7 @@ description: Choose between candidate designs with the Information Axiom. For ea
 
 Among designs that keep the FRs independent, the best one is the design most likely to satisfy all of them. That likelihood is the overlap between what is acceptable and what a candidate delivers. Computing it turns a debate about pros and cons into one number per candidate, and every input to that number can be checked.
 
-Read [the one-page core](../../axiomatic/CORE.md) first, unless it is already in this conversation. Paths are relative to this file.
+Read [the one-page core](../../axiomatic/CORE.md) first, unless it is already in this conversation. Paths are relative to this file. The shell starts in the user's project, so resolve a path before running it.
 
 ## Steps
 

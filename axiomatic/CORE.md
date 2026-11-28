@@ -38,9 +38,13 @@ For each FR compare the design range with the [system range](graph/nodes/system-
 
 [Zigzag](graph/nodes/zigzagging.md) between the domains: choose the DPs for one level of FRs, check the matrix, and only then write the next level of FRs, which follow from the chosen DPs. Check the matrix at every level.
 
-## Whose words are whose
+## Answering a person
 
-A statement about the theory comes from a node and carries that node's citation, such as "deck, slide 22" or "Homay 2026, page 8". A node of type `bridge` is this repository's reading for software, so present it as ours. Where the sources are silent, say so.
+Lead with the answer to what was asked, in the person's own words for things, and at the length that the question deserves. The method is how you got there. Keep its terms (FR, DP, bits, the names of the tests) out of the answer unless the person uses them or needs them to check your work. Put the matrix, the tool's output or the full record after the answer, or in the file that was asked for, and leave no other file behind.
+
+A person who asks about their own design needs evidence from their own files. Cite a slide or a page only when the person asked about the theory, because they cannot open a slide that you name.
+
+When you do explain the theory, keep the voices apart. A statement about it comes from a node and carries that node's citation, such as "deck, slide 22" or "Homay 2026, page 8". A node of type `bridge` is this repository's reading for software, so present it as ours. Where the sources are silent, say so.
 
 ## Tool
 
