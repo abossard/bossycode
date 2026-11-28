@@ -105,3 +105,11 @@ python3 ../tools/adx.py graph lint
 ```
 
 The lint fails on a missing key, an unknown type, relation or source key, a locator outside the document, a link that points to no node, a drawing that does not exist, a node with no typed link, an em dash, and a body over 60 lines. It warns when the graph falls into separate pieces.
+
+The lint proves that a locator lies inside its document. It does not prove that a quotation stands there. For that, run the quote check with your own copies of the two PDFs, which are not in this repository:
+
+```bash
+python3 ../tools/quote_check.py --deck ch10_axiomatic.pdf --paper 2605.25735v1.pdf
+```
+
+It looks for every phrase that a note puts in quotation marks on the slides or pages that the note cites. A phrase from a slide that holds only an image cannot be found that way. Compare it with the slide yourself and add a line to `quotes-checked-by-eye.tsv`.

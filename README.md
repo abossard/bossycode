@@ -98,6 +98,8 @@ python3 -m unittest discover -s axiomatic/tools -p 'test_*.py'
 
 The tests use the worked cases of the sources as fixtures: the matrices of the refrigerator example, the table of the concurrent engineering matrix, and the house example with its 1.32 and 5.0 bits. They also lint the graph, check that the built index is current, and run the tool on the examples.
 
+With your own copies of the two PDFs, `python3 axiomatic/tools/quote_check.py --deck <deck.pdf> --paper <paper.pdf>` checks that every quotation in a note stands on a slide or page that the note cites. On 2026-11-28 it found 186 of 205 quotations. The other 19 come from slides that hold only an image or scrambled text, and were compared by eye.
+
 ## Does it work?
 
 Partly shown. A first round ran each of five cases once with its skill and once without. With the skills 34 of 34 graded statements passed, without them 31 of 34. Only the requirements case clearly separated the two: 3 requirements and a stop for confirmation, against 21 requirements and no question. In three cases the model did as well without a skill, and the skills cost about 57 % more tokens and made answers longer. [The eval record](axiomatic/evals/README.md) has the numbers, the limits of the run, and what was changed afterwards.

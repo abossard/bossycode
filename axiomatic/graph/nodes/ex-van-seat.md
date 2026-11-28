@@ -3,7 +3,7 @@ id: ex-van-seat
 type: example
 title: Example: van seat assembly
 summary: One FR, a 340 mm span between front leg and rear latch, depends on ten linkage lengths. The deck sets the usual sensitivity analysis against a robust design that makes the variation of the span zero.
-sources: suh-ch10 s53-s56
+sources: suh-ch10 s53-s56 s81
 ---
 
 A van seat can be removed and installed with a pin and latch mechanism. The deck takes the case from Oh (1997) and points to Example 2.6 of Suh 2001. The drawing of the seat is not in the deck.

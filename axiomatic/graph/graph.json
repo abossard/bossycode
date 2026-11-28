@@ -953,7 +953,8 @@
     {
      "key": "suh-ch10",
      "locators": [
-      "s53-s56"
+      "s53-s56",
+      "s81"
      ]
     }
    ],
@@ -1202,7 +1203,7 @@
    "visuals": [
     "v-model.svg"
    ],
-   "body": "![A V of ten stations from customer needs down to define modules and up to the detailed system](../../visuals/v-model.svg)\n\nRead the V from the top left, down to the bottom, and up to the top right.\n\nDown the left arm the designer works in the functional and physical domains:\n\n1. Customer needs\n2. Define FRs\n3. Map to DPs\n4. Decompose\n\nThe deck labels this arm \"Build FR-DP hierarchy (Top-down)\". It is the work that [zigzagging](zigzagging.md) describes.\n\nAt the bottom stands the fifth station, \"Define modules\", with the caption \"Mapping DPs into physical entities\". Here the DPs at the ends of the hierarchy are assigned to parts that can be built.\n\nUp the right arm the parts are put together:\n\n6. Identify physical components\n7. Establish interfaces\n8. Construct local assemblies\n9. Satisfy system morphology\n10. Detailed system\n\nThe deck labels this arm \"Integrate physical entities (Bottom-up)\".\n\nThe blue boxes are steps that produce FRs and DPs. The orange boxes are steps that deal with physical entities. The two grey boxes are where the work starts and where it ends.\n\n**What is redrawn.** Slide 16 of the deck is a picture only, titled \"System Design and Development, V-Model\". It writes the stations as labels along two sloping lines. This drawing puts each station in a box and keeps the order, the three captions and the two directions. The slide has no further text, so the short explanations above are ours. The method itself is described in [V-model](v-model.md).\n\n## Links\n\n- depicts: [V-model](v-model.md)"
+   "body": "![A V of ten stations from customer needs down to define modules and up to the detailed system](../../visuals/v-model.svg)\n\nRead the V from the top left, down to the bottom, and up to the top right.\n\nDown the left arm the designer works in the functional and physical domains:\n\n1. Customer needs\n2. Define FRs\n3. Map to DPs\n4. Decompose\n\nThe deck labels this arm \"Build FR-DP hierarchy (Top-down)\". It is the work that [zigzagging](zigzagging.md) describes.\n\nAt the bottom stands the fifth station, \"Define modules\", with the caption \"Mapping DPs into physical entities\". Here the DPs at the ends of the hierarchy are assigned to parts that can be built.\n\nUp the right arm the parts are put together:\n\n6. Identify physical components\n7. Establish interfaces\n8. Construct local assemblies\n9. Satisfy system morphology\n10. Detailed system\n\nThe deck labels this arm \"Integrate physical entities (Bottom-up)\".\n\nThe blue boxes are steps that produce FRs and DPs. The orange boxes are steps that deal with physical entities. The two grey boxes are where the work starts and where it ends.\n\n**What is redrawn.** Slide 16 of the deck is a picture only, titled \"System Design & Development\" with the subtitle \"V-Model\". It writes the stations as labels along two sloping lines. This drawing puts each station in a box and keeps the order, the three captions and the two directions. The slide has no further text, so the short explanations above are ours. The method itself is described in [V-model](v-model.md).\n\n## Links\n\n- depicts: [V-model](v-model.md)"
   },
   {
    "id": "fig-zigzag",

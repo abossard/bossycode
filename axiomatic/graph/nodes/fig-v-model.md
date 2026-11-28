@@ -34,7 +34,7 @@ The deck labels this arm "Integrate physical entities (Bottom-up)".
 
 The blue boxes are steps that produce FRs and DPs. The orange boxes are steps that deal with physical entities. The two grey boxes are where the work starts and where it ends.
 
-**What is redrawn.** Slide 16 of the deck is a picture only, titled "System Design and Development, V-Model". It writes the stations as labels along two sloping lines. This drawing puts each station in a box and keeps the order, the three captions and the two directions. The slide has no further text, so the short explanations above are ours. The method itself is described in [V-model](v-model.md).
+**What is redrawn.** Slide 16 of the deck is a picture only, titled "System Design & Development" with the subtitle "V-Model". It writes the stations as labels along two sloping lines. This drawing puts each station in a box and keeps the order, the three captions and the two directions. The slide has no further text, so the short explanations above are ours. The method itself is described in [V-model](v-model.md).
 
 ## Links
 
