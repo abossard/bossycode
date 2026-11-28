@@ -30,7 +30,7 @@ Then ask, for example: `/bossycode:axiomatic-review Why does every change to the
 copilot plugin install abossard/bossycode
 ```
 
-Both commands read the default branch, and the Copilot CLI command has not been tried yet. See [issue 10](https://github.com/abossard/bossycode/issues/10).
+The Copilot CLI command has not been tried yet. See [issue 10](https://github.com/abossard/bossycode/issues/10).
 
 For other agents, load a skill file and keep the `axiomatic/` and `stop-slop/` folders next to `skills/`, because the skills link into them.
 
