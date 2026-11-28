@@ -100,7 +100,7 @@ The tests use the worked cases of the sources as fixtures: the matrices of the r
 
 ## Does it work?
 
-See [the eval record](axiomatic/evals/README.md) for what was run and what it showed.
+Partly shown. A first round ran each of five cases once with its skill and once without. With the skills 34 of 34 graded statements passed, without them 31 of 34. Only the requirements case clearly separated the two: 3 confirmed-or-questioned requirements against 21. In three cases the model did as well without a skill, and the skills cost about 57 % more tokens and made answers longer. [The eval record](axiomatic/evals/README.md) has the numbers, the limits of the run, and what was changed afterwards.
 
 ## Sources
 
