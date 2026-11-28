@@ -5,64 +5,29 @@ description: Design from agreed requirements with Axiomatic Design. Choose one d
 
 # Decompose by zigzagging
 
-A design is acceptable when each FR can be met through its own DP without disturbing the others. Check that at every level before going deeper, because a coupling found late means redoing everything below it.
+You know the method. These are the moves that get skipped without a reminder.
 
-Read [the one-page core](../../axiomatic/CORE.md) first, unless it is already in this conversation. Paths are relative to this file. The shell starts in the user's project, so resolve a path before running it. `adx` below stands for `python3 ../../axiomatic/tools/adx.py`.
+1. **Start from confirmed requirements.** With none, use `axiomatic-formulate` first. With unconfirmed ones, design one level and call it provisional.
+2. **One DP per requirement,** named as a noun. Where several candidates could serve, choose with `axiomatic-select`.
+3. **Write the matrix as a Markdown table** of X and 0, requirements as rows. An X means: a change to this DP can push this requirement out of its range. Use `?` for a cell nobody checked, and give the reason for each X off the diagonal.
+4. **Let the tool classify it:** `python3 ../../axiomatic/tools/adx.py` (path relative to this file; resolve it first, the shell starts in the user's project), as `adx.py matrix <file>`. Do not reorder by hand.
+   - Uncoupled: go on.
+   - Decoupled: fine. Write the sequence into the record. It is the order to build, tune and change.
+   - Coupled: repair before going deeper. Remove a mark the tool names by redefining a DP, or add or split a DP, or choose another DP. If nothing works, take the requirements back to the person.
+5. **Derive the next level only from the chosen DP,** and note the constraints it puts on its children. Repeat steps 2 to 4 there. Stop where a DP can be built without another design decision.
+6. **Check upward.** When a child DP affects a requirement in another branch, add that X to the parent matrix and classify the parent again.
 
-## Steps
-
-1. **Start from confirmed FRs.** Take the essential FRs, their ranges and the constraints from a formulation record. When there is none, or its status is not confirmed, run `axiomatic-formulate` first. With `unconfirmed` FRs, design one level and say that it is provisional. Done when the FR list for this level is fixed.
-
-2. **Zig: choose one DP for each FR.** Name each DP as a noun: the thing that will be built, chosen or set so that its FR holds. Where several candidates could serve, list them and choose with `axiomatic-select` unless one is plainly best. Done when every FR has exactly one DP and every DP has an FR.
-
-3. **Fill in the matrix.** For each cell ask: when this DP changes, can this FR leave its range? Write X, 0, or `?` when nobody checked. Give the reason for every X off the diagonal. Done when every cell has a mark.
-
-4. **Classify.** Run `adx matrix <file>` on the record. Uncoupled: go on. Decoupled: write the sequence into the record, because it is the order in which the parts must be built, tuned and changed. Coupled: repair it in step 5 before going deeper.
-
-5. **Repair a coupled level.** Try the cheaper repair first.
-   1. Remove one mark. The tool names the smallest set of marks that couple the level. Find what in the design causes that effect, and redefine the DP so that the effect goes away, for example by hiding the shared decision behind an interface.
-   2. Add or split a DP when two FRs depend on the same one.
-   3. Choose a different DP for one of the FRs.
-   4. When no set of DPs works, the FRs may not be independent. Take that question back to the person who confirmed them.
-
-   Done when the tool reports uncoupled or decoupled, or when the record names the coupling that stays, the reason, and who accepted it.
-
-6. **Zag: write the next level.** For each pair whose DP cannot be built as it stands, ask: now that this DP is chosen, what must it do? The answers are the derived FRs of that pair. Record the system constraints that the DP puts on its children. Run steps 2 to 5 on each set of children. Done when every DP at the bottom can be implemented without another design decision.
-
-7. **Check upward.** When a child DP of one branch affects a child FR of another branch, the parent matrix needs an X in that cell. Add it and classify the parent again. Done when every effect across branches shows in the parent matrix and every level still passes.
+Answer first, in the person's own words and at the length the question deserves. Keep FR, DP and other method terms out unless the person uses them. Put the tables after the answer or in the file asked for, and leave no other file behind.
 
 ## Record
 
 ```markdown
-# Design: <name>
-
 ## Level 1
-
 | FR | DP |
-|----|----|
-| FR1 <statement> (<design range>) | DP1 <noun> |
-
-|     | DP1 | DP2 |
-|-----|-----|-----|
-| FR1 | X   | 0   |
-| FR2 | X   | X   |
-
+<matrix>
 Class: decoupled. Sequence: DP1, then DP2.
-Why (FR2, DP1): <reason and evidence>
-System constraints: C2 (from DP1): <what the lower levels must respect>
-
-## Level 2 under FR1 / DP1
+Why (FR2, DP1): <reason>
+Constraints from DP1: <what lower levels must respect>
 ```
 
-Number children with a dot: FR1.1 and DP1.1 belong to FR1 and DP1.
-
-## Read when
-
-- How to read an X for software, and which evidence counts: [reading a design matrix for software](../../axiomatic/graph/nodes/sw-design-matrix.md).
-- A worked decomposition over two levels: [the refrigerator from the deck](../../axiomatic/graph/nodes/ex-refrigerator.md) and [a documentation search](../../axiomatic/examples/decompose-doc-search.md).
-- The numbers of FRs and DPs differ: [Theorem 1](../../axiomatic/graph/nodes/theorem-1-insufficient-dps.md), [redundant design](../../axiomatic/graph/nodes/redundant-design.md).
-- Teams, repositories or pipelines must also stay independent: write the matrix of DPs against PVs and run `adx product`, see [the concurrent engineering matrix](../../axiomatic/graph/nodes/concurrent-engineering-matrix.md).
-
-## Work with the other skills
-
-When a repair adds or moves a module boundary, check the new interface with `ousterhout-review`. When an X exists because of shared state or the order of effects, use `simplicity-review`.
+Number children with a dot (FR1.1). A worked design over two levels: [documentation search](../../axiomatic/examples/decompose-doc-search.md). When a repair moves a module boundary, check it with `ousterhout-review`.
