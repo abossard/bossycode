@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "bossycode",
+  "description": "Design skills for coding agents.",
+  "owner": {
+    "name": "abossard"
+  },
+  "plugins": [
+    {
+      "name": "bossycode",
+      "source": "./",
+      "description": "Five Axiomatic Design skills over a cited knowledge graph with a checking tool, the Ousterhout and Grokking Simplicity reviews, and stop-slop."
+    }
+  ]
+}
