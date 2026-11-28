@@ -22,7 +22,7 @@ Read each row as a multiplication: the form of [A], the form of [B], and the for
 
 A diagonal [C] is uncoupled, a triangular [C] is decoupled, and a full [C] is coupled. The product and its process can therefore be designed side by side only in cases 1, 3 and 4.
 
-Case 5 is the one that surprises. Each matrix is triangular and so passes the [Independence Axiom](independence-axiom.md) alone, but the two triangles point in opposite directions and their product is full. A product design and a process design that are each acceptable can still be coupled when they are put together.
+Case 5 is the one that surprises. Each matrix is triangular and so passes the [Independence Axiom](independence-axiom.md) alone, but the two triangles point in opposite directions and their product is full. A product design and a process design can each be acceptable and still be coupled when they are put together.
 
 **What is redrawn.** This is Table 1.3 on slide 70 of the deck, under the title "Requirements for Concurrent Engineering". The deck writes the forms as symbols: a backslash for diagonal, LT and UT for the two triangles, X for full. The table above writes them as words. The sentences that judge the six cases are our reading of the table; the slide gives only the table and the title.
 

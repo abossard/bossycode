@@ -2,7 +2,7 @@
 id: fig-coupling-shrinks-range
 type: figure
 title: Figure: one change moves two system ranges
-summary: Two density plots. The change that moves the system range of FR1 into its design range moves the system range of FR2 out of its own.
+summary: Two density plots. When a change moves the system range of FR1 into its design range, it also moves the system range of FR2 out of its own.
 sources: suh-ch10 s21 s22
 skills: axiomatic-review
 ---

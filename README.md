@@ -62,7 +62,7 @@ Each skill has eval cases in its `evals/` folder, in the layout that skill-creat
 
 ### Study the theory
 
-Read [the map](axiomatic/graph/MAP.md). It starts with the principles in twelve sentences and then gives six reading paths. Or open `axiomatic/graph/explorer.html` in a browser to move through the notes and drawings by their links. The page holds all its data and loads only its fonts from the web.
+Read [the map](axiomatic/graph/MAP.md). It starts with the principles in twelve sentences and then gives six reading paths. Or browse the notes and drawings by their links at https://abossard.github.io/bossycode/. A workflow rebuilds that page from the notes on every push to `main`. The same page is in the checkout as `axiomatic/graph/explorer.html`. The page holds all its data and loads only its fonts from the web.
 
 ### Use the tool
 

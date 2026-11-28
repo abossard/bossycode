@@ -19,7 +19,7 @@ This node is our reading. It says how the axiomatic skills hand work to the othe
 
 Hand over to `ousterhout-review` when the review finds an X that travels through an interface, or when a proposed fix adds a module boundary.
 
-**Grokking Simplicity: actions, calculations and data** (`simplicity-review`). Some coupling travels through time and not through a call. Two features that write the same mutable state, or that depend on which one runs first, disturb each other although no interface connects them. A calculation cannot couple this way, because its result depends only on its inputs. An action that two FRs both depend on is a shared DP. The [DP sequence](dp-sequence.md) of a decoupled design is an order that the actions must keep.
+**Grokking Simplicity: actions, calculations and data** (`simplicity-review`). Some coupling travels through time and not through a call. Two features disturb each other when they write the same mutable state or depend on which one runs first, although no interface connects them. A calculation cannot couple this way, because its result depends only on its inputs. An action that two FRs both depend on is a shared DP. The [DP sequence](dp-sequence.md) of a decoupled design is an order that the actions must keep.
 
 Hand over to `simplicity-review` when an X exists because of shared state, effect ordering, retries or timing.
 

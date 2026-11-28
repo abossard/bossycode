@@ -22,7 +22,7 @@ The paper gives a three by three example in its equation 3 and the same rule: a 
 | 0 X X |
 ```
 
-In a coupled design no order of setting the DPs meets the FRs one after another. Slide 21 draws the result: the adjustment that moves the system range of FR1 toward its design range moves the system range of FR2 away from its own. See [coupling shrinks the design range](coupling-shrinks-design-range.md).
+In a coupled design no order of setting the DPs meets the FRs one after another. Slide 21 draws the result: when an adjustment moves the system range of FR1 toward its design range, it also moves the system range of FR2 away from its own. See [coupling shrinks the design range](coupling-shrinks-design-range.md).
 
 A coupled design violates the [Independence Axiom](independence-axiom.md).
 

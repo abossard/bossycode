@@ -17,7 +17,7 @@ Identical design: "When two different designs satisfy the same set of FRs and ha
 | Equivalent | the same | different |
 | Identical | the same | the same |
 
-The difference lies in the [FR and DP hierarchy](fr-dp-hierarchy.md). Two designers who start from the same top FRs and choose different DPs get different child FRs while [zigzagging](zigzagging.md), and so different trees. Their designs are equivalent.
+The difference lies in the [FR and DP hierarchy](fr-dp-hierarchy.md). When two designers start from the same top FRs and choose different DPs, they get different child FRs while [zigzagging](zigzagging.md), and so different trees. Their designs are equivalent.
 
 The paper describes the same situation. Different designers "may generate different design solutions for the same set of FRs", and this variability "does not extend to the essential FRs themselves" (page 8). See [designer invariance](designer-invariance.md).
 

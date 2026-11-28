@@ -92,7 +92,7 @@ Reading paths for a person: [MAP.md](MAP.md). Format: [SCHEMA.md](SCHEMA.md).
 
 - [Coupling shrinks the design range](nodes/coupling-shrinks-design-range.md): The deck claims that coupling decreases the design range and thus robustness: every element off the diagonal uses up part of the variation that an FR allows.
 - [Creativity and Axiomatic Design](nodes/creativity.md): The deck claims that the axioms raise creativity by removing bad ideas early. The paper adds that a creative step can bring a truly new essential FR and so change the problem.
-- [Essential FRs do not depend on the designer](nodes/designer-invariance.md): The paper argues that designers who start from the same needs and constraints should arrive at the same essential FRs. Their designs may differ; the problem may not.
+- [Essential FRs do not depend on the designer](nodes/designer-invariance.md): The paper argues that designers should arrive at the same essential FRs when they start from the same needs and constraints. Their designs may differ; the problem may not.
 - [What language models can and cannot do in problem formulation](nodes/llm-limits.md): The paper claims that LLMs do induction well and deduction increasingly well but struggle with abduction. They can help with DPs and derived FRs and often fail at essential FRs.
 - [Ontological asymmetry in design decomposition](nodes/ontological-asymmetry.md): A change to an essential FR changes the DPs and everything below them. A change to a DP never changes an essential FR. So an error or a coupling at the first level runs through the whole design.
 
@@ -112,13 +112,13 @@ Reading paths for a person: [MAP.md](MAP.md). Format: [SCHEMA.md](SCHEMA.md).
 - [Example: tank level](nodes/ex-tank-level.md): A need to always know a tank level becomes one essential FR that carries the function, the input constraint and the design range: measure the level continuously within 10 to 50 ms.
 - [Example: treat cancer](nodes/ex-treat-cancer.md): Liu reads biology, drug design and a public health campaign as three different problems. The paper reads them as three DPs for one first-level FR, treat cancer.
 - [Example: shaping of hydraulic tubes](nodes/ex-tube-bending.md): A tube bending machine has two FRs, bend to a prescribed curvature and keep the cross-section circular, and so needs two DPs: differential roller rotation and the groove profile.
-- [Example: van seat assembly](nodes/ex-van-seat.md): One FR, a 340 mm span between front leg and rear latch, depends on ten linkage lengths. The deck sets the usual sensitivity analysis against a robust design that makes the variation of the span zero.
+- [Example: van seat assembly](nodes/ex-van-seat.md): One FR depends on ten linkage lengths: a 340 mm span between front leg and rear latch. The deck sets the usual sensitivity analysis against a robust design that makes the variation of the span zero.
 - [Example: xerography machine and machine cluster](nodes/ex-xerography-cluster.md): Three slides introduce system design with a modular machine, a cluster of two machines that are physically coupled, and a schematic of a xerography printing machine. No FRs are given.
 
 ## figure (11)
 
 - [Table: the concurrent engineering matrix [C] = [A][B]](nodes/fig-concurrent-engineering-table.md): Six combinations of a product design matrix [A] and a process design matrix [B], and the form of their product [C]. Only three combinations keep [C] diagonal or triangular.
-- [Figure: one change moves two system ranges](nodes/fig-coupling-shrinks-range.md): Two density plots. The change that moves the system range of FR1 into its design range moves the system range of FR2 out of its own.
+- [Figure: one change moves two system ranges](nodes/fig-coupling-shrinks-range.md): Two density plots. When a change moves the system range of FR1 into its design range, it also moves the system range of FR2 out of its own.
 - [Table: what the four domains hold in six fields](nodes/fig-domain-table.md): The deck's table of what CAs, FRs, DPs and PVs are in manufacturing, materials, software, organizations, systems and business.
 - [Figure: how essential FRs emerge and are decomposed](nodes/fig-essential-fr-emergence.md): The business domain feeds the essential FRs (step 1). Each essential FR gets a DP (steps 2, 4, 6), and each DP leads back to derived child FRs (steps 3, 5, 7).
 - [Figure: the four domains](nodes/fig-four-domains.md): Customer, functional, physical and process domain in a row, with the three mappings between them and the what and how of each neighbouring pair.

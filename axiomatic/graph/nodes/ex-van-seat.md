@@ -2,7 +2,7 @@
 id: ex-van-seat
 type: example
 title: Example: van seat assembly
-summary: One FR, a 340 mm span between front leg and rear latch, depends on ten linkage lengths. The deck sets the usual sensitivity analysis against a robust design that makes the variation of the span zero.
+summary: One FR depends on ten linkage lengths: a 340 mm span between front leg and rear latch. The deck sets the usual sensitivity analysis against a robust design that makes the variation of the span zero.
 sources: suh-ch10 s53-s56 s81
 ---
 

@@ -2,7 +2,7 @@
 id: designer-invariance
 type: claim
 title: Essential FRs do not depend on the designer
-summary: The paper argues that designers who start from the same needs and constraints should arrive at the same essential FRs. Their designs may differ; the problem may not.
+summary: The paper argues that designers should arrive at the same essential FRs when they start from the same needs and constraints. Their designs may differ; the problem may not.
 sources: homay-2026 p1 p2 p3 p8 p12
 skills: axiomatic-formulate
 ---

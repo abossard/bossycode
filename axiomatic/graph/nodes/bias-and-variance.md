@@ -16,7 +16,7 @@ Both make the [common range](common-range.md) smaller. Bias shifts the curve out
 
 The deck names the two remedies on slide 81, in the fourth of the [common mistakes](common-mistakes.md): a robust design minimizes the information content "through elimination of bias and reduction of variance". The wording differs for the two: bias is to be eliminated, and variance is to be reduced. See [robust design](robust-design.md) and [the mistake of not creating one](mistake-not-robust.md).
 
-Removing a bias means moving the system range, and that is done by changing a DP. Slide 21 shows what can then happen when the FRs are not independent: the change that moves the system range of FR1 toward its design range moves the system range of FR2 away from its own. See [coupling shrinks the design range](coupling-shrinks-design-range.md).
+Removing a bias means moving the system range, and that is done by changing a DP. Slide 21 shows what can then happen when the FRs are not independent: when a change moves the system range of FR1 toward its design range, it also moves the system range of FR2 away from its own. See [coupling shrinks the design range](coupling-shrinks-design-range.md).
 
 The three ranges, the target, the bias and the variation are drawn together in [the ranges figure](fig-ranges.md).
 

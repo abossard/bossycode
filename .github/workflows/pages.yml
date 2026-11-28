@@ -1,0 +1,57 @@
+# Checks the knowledge graph and publishes the explorer to GitHub Pages.
+# One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+name: Explorer
+
+on:
+  push:
+    branches: [main]
+    paths: ["axiomatic/**", ".github/workflows/pages.yml"]
+  pull_request:
+    paths: ["axiomatic/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lint the graph
+        run: python3 axiomatic/tools/adx.py graph lint
+      - name: Run the tests
+        run: python3 -m unittest discover -s axiomatic/tools -p 'test_*.py'
+      - name: Build the site from the notes
+        run: |
+          python3 axiomatic/tools/adx.py graph build
+          mkdir -p _site
+          cp axiomatic/graph/explorer.html _site/index.html
+          cp axiomatic/graph/graph.json _site/graph.json
+          cp -r axiomatic/visuals _site/visuals
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4
