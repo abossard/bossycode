@@ -1,6 +1,6 @@
 # Examples: from slop to no slop
 
-Each slop text below is an original, word for word. Each text under "No slop" follows [the skill](../../skills/stop-slop/SKILL.md): it keeps the facts of its original and adds none.
+Each slop text below is an original, word for word. Each text under "No slop" follows [the skill](../SKILL.md): it keeps the facts of its original and adds none.
 
 ## Short texts
 

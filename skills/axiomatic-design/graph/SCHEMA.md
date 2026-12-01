@@ -92,7 +92,7 @@ A figure node embeds its drawing with `![alt](../../visuals/<name>.svg)`, or hol
 
 ## Writing rules
 
-- Write full sentences in plain words. `../../skills/stop-slop/SKILL.md` describes the style.
+- Write full sentences in plain words. `../../stop-slop/SKILL.md` describes the style.
 - Use your own words. Quote a source only where the exact wording matters, such as the two axioms, in quotation marks and with the locator.
 - Keep the body under 60 lines. Split a node that needs more.
 - Use no em dashes.

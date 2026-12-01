@@ -41,7 +41,7 @@ In favour of the baseline: its answers were shorter and more direct, it resolved
 
 ### Changed after this run, not measured again
 
-- `axiomatic/CORE.md` has a section "Answering a person": lead with the answer in the person's words, keep the method's terms out unless they are needed, cite a slide only when the person asked about the theory, and leave no extra file behind.
+- `skills/axiomatic-design/CORE.md` has a section "Answering a person": lead with the answer in the person's words, keep the method's terms out unless they are needed, cite a slide only when the person asked about the theory, and leave no extra file behind.
 - `adx frlint` no longer reads "each" or "continuously" as a range, flags "reliably", and asks about product names inside a requirement. A skill run found the first two gaps.
 
 ### Next
