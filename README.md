@@ -32,11 +32,18 @@ copilot plugin install abossard/bossycode
 
 The Copilot CLI command has not been tried yet. See [issue 10](https://github.com/abossard/bossycode/issues/10).
 
-For other agents, load a skill file and keep the `axiomatic/` and `stop-slop/` folders next to `skills/`, because the skills link into them.
+### Other agents, with the skills CLI
+
+```bash
+npx -y skills add abossard/bossycode --skill '*' -a claude-code -a codex -a github-copilot -y
+npx skills update
+```
+
+The first command copies each folder under `skills/` into `.agents/skills/` of the project, and the second fetches newer versions. Each skill folder holds everything that it links to and runs, so one skill installed alone also works. Name one with `--skill axiomatic-review`, for example.
 
 ## The axiomatic skillset
 
-Axiomatic Design, by Nam P. Suh, judges a design by two axioms. Keep the functional requirements independent. Among the designs that do, prefer the one most likely to meet them. [One page](axiomatic/CORE.md) holds the terms.
+Axiomatic Design, by Nam P. Suh, judges a design by two axioms. Keep the functional requirements independent. Among the designs that do, prefer the one most likely to meet them. [One page](skills/axiomatic-design/CORE.md) holds the terms.
 
 ```mermaid
 flowchart LR
@@ -51,26 +58,26 @@ flowchart LR
     R -- "report" --> W[stop-slop]
 ```
 
-The five skills share four things in [`axiomatic/`](axiomatic/):
+The five skills share four things, which live in the folder of [`axiomatic-design`](skills/axiomatic-design/):
 
-- **A knowledge graph** in [`graph/`](axiomatic/graph/): 100 small notes, one idea each, with typed links between them and a citation to the slide or page that each comes from. Start with [the map](axiomatic/graph/MAP.md), which gives reading paths, or look things up in [the index](axiomatic/graph/INDEX.md). The notes that read the theory for software are marked as ours.
-- **Drawings** in [`visuals/`](axiomatic/visuals/): the figures of the sources, redrawn as SVG that reads in light and dark mode.
-- **A tool**, [`tools/adx.py`](axiomatic/tools/adx.py): classifies a design matrix and gives the order of work, computes information content, asks questions about requirement statements, and checks and queries the graph. It needs only Python.
-- **Worked examples** in [`examples/`](axiomatic/examples/). Each carries a line that states what the tool prints for it, and the test suite checks that line.
+- **A knowledge graph** in [`graph/`](skills/axiomatic-design/graph/): 100 small notes, one idea each, with typed links between them and a citation to the slide or page that each comes from. Start with [the map](skills/axiomatic-design/graph/MAP.md), which gives reading paths, or look things up in [the index](skills/axiomatic-design/graph/INDEX.md). The notes that read the theory for software are marked as ours.
+- **Drawings** in [`visuals/`](skills/axiomatic-design/visuals/): the figures of the sources, redrawn as SVG that reads in light and dark mode.
+- **A tool**, [`tools/adx.py`](skills/axiomatic-design/tools/adx.py): classifies a design matrix and gives the order of work, computes information content, asks questions about requirement statements, and checks and queries the graph. It needs only Python. The other four skills each carry a copy in their own `tools/`, and a test checks that the copies match.
+- **Worked examples** in the `examples/` folder of the skill that uses them. Each carries a line that states what the tool prints for it, and the test suite checks that line.
 
 Each skill has eval cases in its `evals/` folder, in the layout that skill-creator describes for `claude plugin eval`. Run it from a skill's folder, or from the repository with `--eval-dir skills/<skill>/evals`. So far the cases were run by subagents and not by that command.
 
 ### Study the theory
 
-Read [the map](axiomatic/graph/MAP.md). It starts with the principles in twelve sentences and then gives six reading paths. Or browse the notes and drawings by their links at https://abossard.github.io/bossycode/. A workflow rebuilds that page from the notes on every push to `main`. The same page is in the checkout as `axiomatic/graph/explorer.html`. The page holds all its data and loads only its fonts from the web.
+Read [the map](skills/axiomatic-design/graph/MAP.md). It starts with the principles in twelve sentences and then gives six reading paths. Or browse the notes and drawings by their links at https://abossard.github.io/bossycode/. A workflow rebuilds that page from the notes on every push to `main`. The same page is in the checkout as `skills/axiomatic-design/graph/explorer.html`. The page holds all its data and loads only its fonts from the web.
 
 ### Use the tool
 
 ```bash
-python3 axiomatic/tools/adx.py matrix design.md      # class, sequence, and the marks that couple
-python3 axiomatic/tools/adx.py info options.md       # bits per candidate, and the best one
-python3 axiomatic/tools/adx.py frlint requirements.md
-python3 axiomatic/tools/adx.py graph search "design range"
+python3 skills/axiomatic-design/tools/adx.py matrix design.md      # class, sequence, and the marks that couple
+python3 skills/axiomatic-design/tools/adx.py info options.md       # bits per candidate, and the best one
+python3 skills/axiomatic-design/tools/adx.py frlint requirements.md
+python3 skills/axiomatic-design/tools/adx.py graph search "design range"
 ```
 
 The tool reads Markdown tables, so a table in a design document is also its input. A design matrix is a table of X and 0 with FRs as rows and DPs as columns:
@@ -93,12 +100,12 @@ sequence  1. DP2   2. DP1, DP3
 ### Check the repository
 
 ```bash
-python3 -m unittest discover -s axiomatic/tools -p 'test_*.py'
+python3 -m unittest discover -s skills/axiomatic-design/tools -p 'test_*.py'
 ```
 
-The tests use the worked cases of the sources as fixtures: the matrices of the refrigerator example, the table of the concurrent engineering matrix, and the house example with its 1.32 and 5.0 bits. They also lint the graph, check that the built index is current, and run the tool on the examples.
+The tests use the worked cases of the sources as fixtures: the matrices of the refrigerator example, the table of the concurrent engineering matrix, and the house example with its 1.32 and 5.0 bits. They also lint the graph, check that the built index is current, run the tool on the examples, and check that the copies of the tool match.
 
-With your own copies of the two PDFs, `python3 axiomatic/tools/quote_check.py --deck <deck.pdf> --paper <paper.pdf>` checks that every quotation in a note stands on a slide or page that the note cites. On 2026-11-28 it found 186 of 205 quotations. The other 19 come from slides that hold only an image or scrambled text, and were compared by eye.
+With your own copies of the two PDFs, `python3 skills/axiomatic-design/tools/quote_check.py --deck <deck.pdf> --paper <paper.pdf>` checks that every quotation in a note stands on a slide or page that the note cites. On 2026-11-28 it found 186 of 205 quotations. The other 19 come from slides that hold only an image or scrambled text, and were compared by eye.
 
 ## Does it work?
 
@@ -116,10 +123,10 @@ The knowledge graph restates two documents and cites them by slide and page. Nei
 | Skill | Copied from | Changes |
 |-------|-------------|---------|
 | `ousterhout-review`, `simplicity-review` | [abossard/virtucon](https://github.com/abossard/virtucon) at `764e51a`, where they belong to the `minime` plugin | None. |
-| `stop-slop`, with [`stop-slop/`](stop-slop/) holding its references and checker | [abossard/stop-slop](https://github.com/abossard/stop-slop) at `066a629`, a fork of [Hardik Pandya's stop-slop](https://github.com/hvpandya/stop-slop) | Four link paths in `SKILL.md` point to `stop-slop/` instead of the repository root, and one link in `references/examples.md` points back to the skill. |
+| `stop-slop`, with its references and checker in [its folder](skills/stop-slop/) | [abossard/stop-slop](https://github.com/abossard/stop-slop) at `066a629`, a fork of [Hardik Pandya's stop-slop](https://github.com/hvpandya/stop-slop) | `references/`, `tools/` and `LICENSE` sit inside the skill folder, so four link paths in `SKILL.md` and one in `references/examples.md` are shorter. |
 
 If you also have the `minime` or `stop-slop` plugin installed, the same skill appears once per plugin, under each plugin's name.
 
 ## License
 
-[MIT](LICENSE). The stop-slop files keep [their own MIT notice](stop-slop/LICENSE).
+[MIT](LICENSE). The stop-slop files keep [their own MIT notice](skills/stop-slop/LICENSE).

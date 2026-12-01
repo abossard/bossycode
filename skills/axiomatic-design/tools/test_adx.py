@@ -2,7 +2,7 @@
 """Tests for adx.py. The fixtures are the worked cases of the two sources, so a
 failing test means that the tool no longer agrees with the deck or the paper.
 
-Run: python3 -m unittest discover -s axiomatic/tools -p 'test_*.py'
+Run: python3 -m unittest discover -s skills/axiomatic-design/tools -p 'test_*.py'
 """
 
 import io
@@ -18,6 +18,17 @@ import adx  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
+SKILLS = os.path.normpath(os.path.join(ROOT, ".."))
+
+
+def example_paths():
+    """Every worked example, in the examples/ folder of the skill that uses it."""
+    return sorted(
+        os.path.join(SKILLS, skill, "examples", name)
+        for skill in os.listdir(SKILLS)
+        if os.path.isdir(os.path.join(SKILLS, skill, "examples"))
+        for name in os.listdir(os.path.join(SKILLS, skill, "examples"))
+    )
 
 
 def matrix(rows, row_ids=None, col_ids=None):
@@ -343,7 +354,7 @@ class GraphLint(unittest.TestCase):
 
 
 class Repository(unittest.TestCase):
-    """The graph and the worked examples that ship with the tool."""
+    """The graph, the worked examples, and the copies of the tool in the other skills."""
 
     def test_graph_has_no_lint_errors(self):
         graph_dir = os.path.join(ROOT, "graph")
@@ -359,7 +370,8 @@ class Repository(unittest.TestCase):
             self.assertEqual(adx.read_input(path), content, f"{os.path.basename(path)} is stale: run graph build")
 
     def example(self, name):
-        return adx.read_input(os.path.join(ROOT, "examples", name))
+        [path] = [p for p in example_paths() if os.path.basename(p) == name]
+        return adx.read_input(path)
 
     def test_house_example_file(self):
         result = adx.information(adx.as_info_table(adx.find_tables(self.example("select-house.md"))[0]))
@@ -393,10 +405,10 @@ class Repository(unittest.TestCase):
 
     def test_every_example_states_what_the_tool_prints(self):
         """A line '<!-- adx matrix: a, b -->' or '<!-- adx info best: X -->' in an example is checked here."""
-        folder = os.path.join(ROOT, "examples")
         checked = 0
-        for name in sorted(os.listdir(folder)):
-            text = adx.read_input(os.path.join(folder, name))
+        for path in example_paths():
+            name = os.path.basename(path)
+            text = adx.read_input(path)
             for kind, expected in __import__("re").findall(r"<!-- adx (matrix|info best|frlint): (.*?) -->", text):
                 checked += 1
                 if kind == "matrix":
@@ -409,6 +421,16 @@ class Repository(unittest.TestCase):
                     got = ", ".join(sorted({f["kind"] for f in adx.frlint(text)["findings"]})) or "clean"
                 self.assertEqual(got, expected, name)
         self.assertGreater(checked, 3)
+
+    def test_every_skill_copy_of_the_tool_is_this_one(self):
+        """A skill that runs adx carries its own copy, so it works when installed alone."""
+        source = adx.read_input(os.path.join(HERE, "adx.py"))
+        copies = [os.path.join(SKILLS, s, "tools", "adx.py") for s in os.listdir(SKILLS) if s != os.path.basename(ROOT)]
+        copies = [p for p in copies if os.path.isfile(p)]
+        self.assertEqual(len(copies), 4)
+        for path in copies:
+            with self.subTest(path=os.path.relpath(path, SKILLS)):
+                self.assertEqual(adx.read_input(path), source, "copy tools/adx.py of axiomatic-design over it")
 
 
 class Cli(unittest.TestCase):

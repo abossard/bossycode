@@ -970,7 +970,7 @@ def load_graph_dir(graph_dir):
                 nodes.append(parse_node(name, handle.read()))
     visual_dir = os.path.normpath(os.path.join(graph_dir, "..", "visuals"))
     visuals = set(os.listdir(visual_dir)) if os.path.isdir(visual_dir) else None
-    skill_dir = os.path.normpath(os.path.join(graph_dir, "..", "..", "skills"))
+    skill_dir = os.path.normpath(os.path.join(graph_dir, "..", ".."))
     skills = set(os.listdir(skill_dir)) if os.path.isdir(skill_dir) else None
     return nodes, visuals, skills
 
