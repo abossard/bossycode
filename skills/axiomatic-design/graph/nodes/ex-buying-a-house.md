@@ -2,7 +2,7 @@
 id: ex-buying-a-house
 type: example
 title: Example: buying a house
-summary: A family compares three towns against four FRs with ranges. Town B wins with 1.32 bits, town C needs 5.0 bits, and town A cannot satisfy one FR at all.
+summary: A family compares three towns against four FRs. Town B needs 1.32 bits, town C needs 5.0 bits, and town A cannot meet one FR.
 sources: suh-ch10 s76-s80
 skills: axiomatic-select
 ---
@@ -24,9 +24,9 @@ Each town offers a [system range](system-range.md) for each FR:
 | B | 20 to 30 | 50 to 75 | 340 to 350 | 450k to 650k |
 | C | 25 to 45 | 50 to 80 | 350 and up | 600k to 800k |
 
-The deck assumes a uniform distribution inside every system range. The probability of meeting an FR is then the [common range](common-range.md) divided by the system range, and the [information content](information-content.md) is log2 of one over that probability.
+The deck assumes a uniform distribution inside every system range. To get the probability of meeting an FR, divide the [common range](common-range.md) by the system range. The [information content](information-content.md) equals log2(1 / P).
 
-Town A, commute: the system range is 20 minutes wide and 10 of them (20 to 30) lie inside the design range. P = 0.5, so I = 1.0 bit. Town B, school: 10 of 25 points lie above 65 %. P = 0.4, so I = 1.32 bits.
+For town A, the system range for the commute spans 20 minutes. 10 minutes, from 20 to 30, lie in the design range. Thus, P = 0.5 and I = 1.0 bit. For town B, 10 of 25 school points lie above 65 %. Thus, P = 0.4 and I = 1.32 bits.
 
 | Town | I1 | I2 | I3 | I4 | Total (bits) |
 |------|----|----|----|----|--------------|
@@ -34,9 +34,9 @@ Town A, commute: the system range is 20 minutes wide and 10 of them (20 to 30) l
 | B | 0 | 1.32 | 0 | 0 | 1.32 |
 | C | 2.0 | 1.0 | 0 | 2.0 | 5.0 |
 
-Town A's air is never good enough. Its system range and the design range do not overlap, so the probability is zero and the information content is infinite. No strength on the other FRs can make up for that. Town B has the least information content and is the best choice.
+The air range of town A never enters the good range. Its system range does not overlap its design range. The probability is zero, so the information content is infinite. Good values for the other FRs cannot offset that result. Town B has the least information content and is the best choice.
 
-The same table is the input for the tool: `python3 ../../tools/adx.py info ../../examples/select-house.md`.
+Use the same table as the tool input: `python3 ../../tools/adx.py info ../../examples/select-house.md`.
 
 ![Ranges of the three towns against the four design ranges](../../visuals/house-ranges.svg)
 

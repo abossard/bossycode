@@ -14,6 +14,10 @@
       product name. It cannot tell that "push notification" is a means.
   adx.py graph   lint | build | list | show ID | neighbors ID | path A B | search TEXT
       Check, build and query the knowledge graph in ../graph.
+  adx.py glossary [FILE] [--deck PDF] [--paper PDF] [--json]
+      Check GLOSSARY.md anchors, cross-references, source locators and STE rules.
+  adx.py stelint FILE [FILE ...] [--glossary FILE] [--json]
+      Check Markdown files against ASD-STE100 rules.
 
 Without FILE the text comes from standard input.
 Exit codes: 0 done, 1 a requested check failed, 2 wrong usage or unreadable input.
@@ -948,6 +952,497 @@ def render_index(graph):
     return "\n".join(out) + "\n"
 
 
+# ───────────────────────── calculations: ASD-STE100 & glossary ─────────────────────────
+
+STE_LIMITS = {"procedural_words": 20, "descriptive_words": 25, "paragraph_sentences": 6}
+
+STE_PHRASE_FIXES = [
+    (re.compile(r"\bin order to\b", re.I), "to"),
+    (re.compile(r"\bprior to\b", re.I), "before"),
+    (re.compile(r"\bin the event (?:of|that)\b", re.I), "if"),
+    (re.compile(r"\bin case\b", re.I), "if"),
+    (re.compile(r"\bby means of\b", re.I), "with"),
+    (re.compile(r"\bsuch as\b", re.I), "for example"),
+    (re.compile(r"\bcarr(?:y|ies|ied) out\b", re.I), "do"),
+    (re.compile(r"\bas well as\b", re.I), "and"),
+    (re.compile(r"\ba number of\b", re.I), "some"),
+    (re.compile(r"\bsufficient amount of\b", re.I), "sufficient"),
+    (re.compile(r"\band/or\b", re.I), "or"),
+    (re.compile(r"\b(?:have|has|had) to\b", re.I), "must"),
+    (re.compile(r"\bdue to\b", re.I), "because of"),
+    (re.compile(r"\bas long as\b", re.I), "while"),
+    (re.compile(r"\b(?:e\.g\.|i\.e\.|etc\.|vs\.)(?:\s|$|[,;)])", re.I), "plain English words (no Latin abbreviations)"),
+    (re.compile(r"\bvia\b", re.I), "through or with"),
+]
+
+STE_WORD_FIXES = {
+    "utilize": "use", "utilizes": "uses", "utilized": "used",
+    "employ": "use", "employs": "uses", "employed": "used",
+    "leverage": "use", "leverages": "uses", "leveraged": "used",
+    "perform": "do", "performs": "does", "performed": "did",
+    "conduct": "do", "conducts": "does", "conducted": "did",
+    "execute": "do or run", "executes": "does or runs", "executed": "did or ran",
+    "accomplish": "do", "accomplishes": "does", "accomplished": "did",
+    "implement": "build or apply", "implements": "builds or applies", "implemented": "built or applied",
+    "achieve": "get", "achieves": "gets", "achieved": "got",
+    "obtain": "get", "obtains": "gets", "obtained": "got",
+    "acquire": "get", "acquires": "gets", "acquired": "got",
+    "attain": "get", "attains": "gets", "attained": "got",
+    "ensure": "make sure", "ensures": "makes sure", "ensured": "made sure",
+    "verify": "check or make sure", "verifies": "checks", "verified": "checked",
+    "guarantee": "make sure", "guarantees": "makes sure", "guaranteed": "made sure",
+    "require": "need or must have", "requires": "needs", "required": "necessary",
+    "provide": "give or supply", "provides": "gives or supplies", "provided": "gave or supplied",
+    "allow": "let", "allows": "lets", "allowed": "permitted",
+    "permit": "let", "permits": "lets",
+    "attempt": "try", "attempts": "tries", "attempted": "tried",
+    "commence": "start", "commences": "starts", "commenced": "started",
+    "initiate": "start", "initiates": "starts", "initiated": "started",
+    "begin": "start", "begins": "starts", "began": "started", "begun": "started",
+    "terminate": "stop", "terminates": "stops", "terminated": "stopped",
+    "cease": "stop", "ceases": "stops", "ceased": "stopped",
+    "assist": "help", "assists": "helps", "assisted": "helped",
+    "inform": "tell", "informs": "tells", "informed": "told",
+    "advise": "tell", "advises": "tells", "advised": "told",
+    "notify": "tell", "notifies": "tells", "notified": "told",
+    "locate": "find", "locates": "finds", "located": "found",
+    "indicate": "show", "indicates": "shows", "indicated": "showed",
+    "demonstrate": "show", "demonstrates": "shows", "demonstrated": "showed",
+    "illustrate": "show", "illustrates": "shows", "illustrated": "showed",
+    "reveal": "show", "reveals": "shows", "revealed": "showed",
+    "determine": "find or set", "determines": "finds or sets", "determined": "found or set",
+    "establish": "set", "establishes": "sets", "established": "set",
+    "ascertain": "find", "ascertains": "finds", "ascertained": "found",
+    "modify": "change", "modifies": "changes", "modified": "changed",
+    "maintain": "keep or hold", "maintains": "keeps or holds", "maintained": "kept or held",
+    "avoid": "prevent", "avoids": "prevents", "avoided": "prevented",
+    "choose": "select", "chooses": "selects", "chose": "selected", "chosen": "selected",
+    "propose": "recommend", "proposes": "recommends", "proposed": "recommended",
+    "additional": "more", "further": "more", "adequate": "sufficient",
+    "appropriate": "applicable or correct", "acceptable": "permitted",
+    "desired": "necessary", "enough": "sufficient",
+    "however": "but", "therefore": "thus", "moreover": "also", "furthermore": "also",
+    "consequently": "thus", "accordingly": "thus", "nevertheless": "but", "nonetheless": "but",
+    "shall": "must", "should": "must", "may": "can", "might": "can",
+    "people": "persons", "both": "the two", "portion": "part", "portions": "parts",
+    "simultaneously": "at the same time", "whilst": "while", "upon": "on or when",
+    "proceed": "continue", "proceeds": "continues", "proceeded": "continued",
+    "repeat": "do again", "repeats": "does again", "repeated": "did again",
+    "consult": "refer to", "consults": "refers to", "consulted": "referred to",
+    "comprise": "have or contain", "comprises": "has or contains", "comprised": "had",
+    "consist": "have", "consists": "has", "consisted": "had",
+    "encounter": "find", "encounters": "finds", "encountered": "found",
+    "facilitate": "help", "facilitates": "helps", "facilitated": "helped",
+    "merely": "only", "simply": "only", "basically": "remove filler", "obviously": "remove filler",
+    "essentially": "remove filler", "significantly": "much", "ultimately": "at the end",
+    "arguably": "remove filler", "inherently": "by nature", "fundamentally": "at its base",
+    "currently": "at this time", "thereafter": "after that",
+    "various": "different or some", "several": "some", "numerous": "many",
+    "seamless": "smooth", "seamlessly": "smoothly", "powerful": "strong",
+    "affect": "change", "affects": "changes", "affected": "changed",
+    "satisfy": "obey or meet", "satisfies": "obeys or meets", "satisfied": "met",
+    "characterize": "show", "characterizes": "shows", "characterized": "shown",
+    "constitute": "make up", "constitutes": "makes up",
+    "propagate": "spread", "propagates": "spreads", "propagated": "spread",
+    "rectify": "repair", "rectifies": "repairs", "rectified": "repaired",
+    "mitigate": "decrease", "mitigates": "decreases", "mitigated": "decreased",
+    "obscure": "hide", "obscures": "hides", "obscured": "hidden",
+    "undermine": "weaken", "undermines": "weakens", "undermined": "weakened",
+    "preserve": "keep", "preserves": "keeps", "preserved": "kept",
+    "yield": "give", "yields": "gives", "yielded": "gave",
+    "emerge": "come out", "emerges": "comes out", "emerged": "came out",
+    "disturb": "change", "disturbs": "changes", "disturbed": "changed",
+    "vary": "change", "varies": "changes", "varied": "changed",
+    "represent": "show", "represents": "shows", "represented": "shown",
+    "produce": "make", "produces": "makes", "produced": "made",
+    "combine": "join", "combines": "joins", "combined": "joined",
+    "capture": "record", "captures": "records", "captured": "recorded",
+    "specify": "set", "specifies": "sets",
+    "explain": "tell about", "explains": "tells about", "explained": "told about",
+    "describe": "tell about", "describes": "tells about", "described": "told about",
+    "define": "set", "defines": "sets", "defined": "set",
+    "exist": "be there", "exists": "is there", "existed": "was there",
+    "depend": "change with", "depends": "changes with", "depended": "changed with",
+    "focus": "look at", "focuses": "looks at", "focused": "looked at",
+    "translate": "write as", "translates": "writes as", "translated": "wrote as",
+    "invent": "make", "invents": "makes", "invented": "made",
+    "narrow": "limit", "narrows": "limits", "narrowed": "limited",
+}
+
+STE_CONTRACTION = re.compile(
+    r"\b(?:don't|doesn't|didn't|isn't|aren't|wasn't|weren't|can't|couldn't|won't|wouldn't|"
+    r"shouldn't|hasn't|haven't|hadn't|it's|that's|there's|they're|we're|you're|let's)\b",
+    re.I,
+)
+
+STE_APPROVED_ADJECTIVES = {
+    "approved", "balanced", "blocked", "called", "closed", "combined", "completed", "connected",
+    "coupled", "damaged", "decoupled", "dedicated", "detailed", "disabled", "disconnected",
+    "enabled", "expired", "filtered", "finished", "fixed", "grounded", "installed", "isolated",
+    "known", "laminated", "left", "limited", "linked", "loaded", "locked", "mandated", "marked",
+    "matched", "measured", "milled", "mixed", "molded", "named", "needed", "noted", "opened",
+    "paired", "parked", "permitted", "printed", "published", "redrawn", "related", "reordered",
+    "rounded", "saved", "scheduled", "sealed", "selected", "shared", "slotted", "sorted",
+    "specified", "stated", "stored", "synchronized", "typed", "uncoupled", "unconfirmed",
+    "unrecognized", "unwanted", "updated", "used", "valid", "verified", "wired", "worn",
+}
+
+STE_IRREGULAR_PARTICIPLES = (
+    "built|chosen|done|drawn|found|given|held|kept|left|made|met|put|read|run|said|seen|sent|"
+    "set|shown|split|taken|told|written"
+)
+
+STE_PASSIVE = re.compile(
+    rf"\b(?:is|are|was|were|be)\s+(?:not\s+)?(?:also\s+)?([a-z]+ed|{STE_IRREGULAR_PARTICIPLES})\b",
+    re.I,
+)
+STE_COMPLEX_TENSE = re.compile(
+    r"\b(?:has|have|had)\s+(?:not\s+)?been\b"
+    r"|\bwill\s+(?:not\s+)?be\s+[a-z]+(?:ed|en|ing)\b"
+    r"|\b(?:would|could|should|might|may)\s+(?:not\s+)?have\b"
+    r"|\b(?:is|are|was|were)\s+(?:not\s+)?being\b",
+    re.I,
+)
+STE_PROGRESSIVE = re.compile(r"\b(?:is|are|was|were)\s+(?:not\s+)?([a-z]+ing)\b", re.I)
+STE_PROGRESSIVE_NOUNS = {
+    "building", "coupling", "drawing", "engineering", "finding", "heading", "lighting",
+    "mapping", "mating", "meaning", "missing", "naming", "opening", "ordering", "reading",
+    "remaining", "routing", "servicing", "setting", "thinking", "training", "warning",
+    "wording", "writing", "zigzagging",
+}
+STE_SEE_REF = re.compile(r"(?:^|[.(]\s*)See\s+(?:the\s+|\[|Theorem|Table|Figure|slide|page|step|section|node|file|issue)", re.M)
+
+GLOSSARY_IMAGE_SLIDES = {16, 56, 72}
+
+
+def github_slug(heading):
+    """GitHub Markdown anchor slug for a heading."""
+    s = re.sub(r"[^\w\s-]", "", heading.strip().lower())
+    return re.sub(r"\s+", "-", s).strip("-")
+
+
+def parse_glossary(text):
+    """Parse GLOSSARY.md into entries: term, slug, symbol, sources, body, links."""
+    entries, current = [], None
+    for lineno, line in enumerate(text.splitlines(), 1):
+        m = re.match(r"^##\s+(.+?)\s*$", line)
+        if m:
+            if current:
+                entries.append(current)
+            term = m.group(1)
+            current = {
+                "term": term,
+                "slug": github_slug(term),
+                "line": lineno,
+                "symbol": None,
+                "sources_raw": None,
+                "sources": [],
+                "body_lines": [],
+                "links": [],
+            }
+            continue
+        if current is None:
+            continue
+        sm = re.match(r"^Symbol:\s*`([^`]+)`\s*$", line.strip())
+        if sm:
+            current["symbol"] = sm.group(1)
+            continue
+        src = re.match(r"^Sources:\s*`([^`]+)`\s*$", line.strip())
+        if src:
+            current["sources_raw"] = src.group(1)
+            current["sources"] = parse_sources(src.group(1))
+            continue
+        current["body_lines"].append(line)
+        for label, target in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", line):
+            current["links"].append({"label": label, "target": target, "line": lineno})
+    if current:
+        entries.append(current)
+    for e in entries:
+        e["body"] = "\n".join(e["body_lines"]).strip()
+    return entries
+
+
+def lint_glossary(text, pdf_texts=None):
+    """Check GLOSSARY.md structure, citations, internal links, STE rules, and optional PDF hits."""
+    entries = parse_glossary(text)
+    errors = []
+    if not entries:
+        return entries, ["no glossary entries found"]
+    slugs = set()
+    for e in entries:
+        if e["slug"] in slugs:
+            errors.append(f"{e['term']}: duplicate anchor #{e['slug']}")
+        slugs.add(e["slug"])
+    term_names = {e["term"].lower() for e in entries}
+    for e in entries:
+        if not e["sources"]:
+            errors.append(f"{e['term']}: missing Sources line")
+        for key, locators in e["sources"]:
+            if key not in ("suh-ch10", "homay-2026"):
+                errors.append(f"{e['term']}: source key {key} must be suh-ch10 or homay-2026")
+                continue
+            prefix, last = SOURCE_KEYS[key]
+            if not locators:
+                errors.append(f"{e['term']}: source {key} needs a locator")
+            for loc in locators:
+                lm = re.match(rf"^{prefix}(\d+)(?:-{prefix}?(\d+))?$", loc)
+                if not lm:
+                    errors.append(f"{e['term']}: bad locator {loc} for {key}")
+                    continue
+                first, second = int(lm.group(1)), int(lm.group(2) or lm.group(1))
+                if not (1 <= first <= second <= last):
+                    errors.append(f"{e['term']}: locator {loc} is outside {key}")
+        if not e["body"]:
+            errors.append(f"{e['term']}: empty definition")
+        for link in e["links"]:
+            target = link["target"]
+            if not target.startswith("#"):
+                errors.append(f"{e['term']}: link {target} must point to a term in GLOSSARY.md")
+            elif target[1:] not in slugs:
+                errors.append(f"{e['term']}: broken glossary anchor {target}")
+        if pdf_texts is not None:
+            if not _term_in_pdfs(e, pdf_texts):
+                errors.append(f"{e['term']}: term not found on its cited PDF page or slide")
+    for f in ste_lint(text, glossary_terms=term_names):
+        errors.append(f"line {f['line']} ({f['kind']}): {f['message']}")
+    return entries, errors
+
+
+def _normalize_pdf_text(text):
+    text = text.replace("\u00ad", "").replace("ﬁ", "fi").replace("ﬂ", "fl").replace("ﬀ", "ff")
+    text = re.sub(r"-\s*\n\s*", "", text)
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", text.lower()).split())
+
+
+def _term_in_pdfs(entry, pdf_texts):
+    """Check whether entry's term appears on at least one cited PDF page/slide."""
+    term_norm = _normalize_pdf_text(entry["term"])
+    compact = term_norm.replace(" ", "")
+    variants = [term_norm, compact]
+    if entry["term"].lower() == "customer attribute":
+        variants.append("cas")
+    if entry["term"].lower() == "fr-dp hierarchy":
+        variants.extend(["hierarchy", "hierarchies"])
+    if entry["term"].lower() == "characteristic vector":
+        variants.extend(["character vectors", "characteristic vectors"])
+    if entry["term"].lower() == "process design":
+        variants.append("design of processes")
+    if entry["term"].lower() == "robust design":
+        variants.append("robustness")
+    if entry["term"].lower() == "triangular":
+        variants.append("tria")
+    if entry["term"].lower() == "deductive inference":
+        variants.extend(["deductive", "deductive reasoning"])
+    for key, locators in entry["sources"]:
+        pages = pdf_texts.get(key)
+        if not pages:
+            continue
+        prefix = SOURCE_KEYS[key][0]
+        for loc in locators:
+            lm = re.match(rf"^{prefix}(\d+)(?:-{prefix}?(\d+))?$", loc)
+            if not lm:
+                continue
+            for num in range(int(lm.group(1)), int(lm.group(2) or lm.group(1)) + 1):
+                if key == "suh-ch10" and num in GLOSSARY_IMAGE_SLIDES:
+                    return True
+                page_text = pages.get(num, "")
+                page_compact = page_text.replace(" ", "")
+                for v in variants:
+                    if v and (v in page_text or v.replace(" ", "") in page_compact):
+                        return True
+    return False
+
+
+def _strip_ste_noise(line):
+    """Mask inline code, links, images, and verbatim double quotes so STE checks prose only."""
+    s = re.sub(r"<!--.*?-->", "", line)
+    s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", s)
+    s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)
+    s = re.sub(r"`[^`]+`", "CODE", s)
+    s = re.sub(r'"[^"\n]{2,}"', "QUOTE", s)
+    s = re.sub(r"https?://\S+", "URL", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)
+    s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"\1", s)
+    return s
+
+
+def _split_sentences(paragraph):
+    """Split a clean prose paragraph into sentences without breaking decimals or numbers."""
+    text = re.sub(r"\s+", " ", paragraph).strip()
+    if not text:
+        return []
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9`\"(])", text)
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _word_count(sentence):
+    tokens = re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", sentence)
+    return len(tokens)
+
+
+def _extract_prose_blocks(text):
+    """Yield (line_no, kind, text) blocks for prose paragraphs, list items, and YAML summary."""
+    lines = text.splitlines()
+    start = 0
+    if lines and lines[0].strip() == "---":
+        for idx in range(1, len(lines)):
+            if lines[idx].strip() == "---":
+                for h_idx in range(1, idx):
+                    if lines[h_idx].startswith("summary:"):
+                        val = lines[h_idx].partition(":")[2].strip()
+                        if val:
+                            yield h_idx + 1, "descriptive", val
+                start = idx + 1
+                break
+    in_fence = False
+    para_lines, para_start = [], None
+    in_links_section = False
+
+    def flush():
+        nonlocal para_lines, para_start
+        if para_lines:
+            yield para_start, "descriptive", " ".join(para_lines)
+            para_lines, para_start = [], None
+
+    for idx in range(start, len(lines)):
+        raw = lines[idx]
+        stripped = raw.strip()
+        lineno = idx + 1
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            yield from flush()
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if re.match(r"^#{1,6}\s+", stripped):
+            yield from flush()
+            in_links_section = stripped == "## Links"
+            continue
+        if in_links_section:
+            continue
+        if not stripped or stripped.startswith("|") or stripped.startswith(">") or stripped.startswith("<!--"):
+            yield from flush()
+            continue
+        if re.match(r"^(?:Sources|Symbol|Class|Status|Why|Constraints|Evidence|Handed over):\s*", stripped):
+            yield from flush()
+            continue
+        if re.match(r"^!\[[^\]]*\]\([^)]*\)$", stripped):
+            yield from flush()
+            continue
+        lm = re.match(r"^(\d+[.)]|[-*+])\s+(.*)$", stripped)
+        if lm:
+            yield from flush()
+            marker, body = lm.group(1), lm.group(2)
+            kind = "procedural" if marker[0].isdigit() else "descriptive"
+            yield lineno, kind, body
+            continue
+        if para_start is None:
+            para_start = lineno
+        para_lines.append(stripped)
+    yield from flush()
+
+
+def ste_lint(text, glossary_terms=None):
+    """Check Markdown prose against ASD-STE100 rules. Returns a list of findings."""
+    glossary_terms = {t.lower() for t in (glossary_terms or ())}
+    glossary_words = {w for t in glossary_terms for w in re.findall(r"[a-z]+", t)}
+    findings = []
+    # Raw check for em dashes and sentence en dashes outside code fences.
+    in_fence = False
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if line.strip().startswith("```") or line.strip().startswith("~~~"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        cleaned_raw = re.sub(r"`[^`]+`", "", re.sub(r'"[^"\n]{2,}"', "", line))
+        if "—" in cleaned_raw or " – " in cleaned_raw:
+            findings.append({"line": lineno, "kind": "dash", "message": "Remove em dash or sentence en dash."})
+
+    for lineno, kind, raw_block in _extract_prose_blocks(text):
+        raw_no_quotes = re.sub(r"`[^`]+`", "CODE", re.sub(r'"[^"\n]{2,}"', "QUOTE", raw_block))
+        if STE_SEE_REF.search(raw_no_quotes):
+            findings.append({
+                "line": lineno,
+                "kind": "see-ref",
+                "message": 'Replace "See" with "Refer to" for references.',
+            })
+        clean = _strip_ste_noise(raw_block)
+        sentences = _split_sentences(clean)
+        if len(sentences) > STE_LIMITS["paragraph_sentences"]:
+            findings.append({
+                "line": lineno,
+                "kind": "paragraph",
+                "message": f"Paragraph has {len(sentences)} sentences (max {STE_LIMITS['paragraph_sentences']}).",
+            })
+        limit = STE_LIMITS["procedural_words"] if kind == "procedural" else STE_LIMITS["descriptive_words"]
+        for sent in sentences:
+            words = _word_count(sent)
+            if words > limit:
+                findings.append({
+                    "line": lineno,
+                    "kind": "length",
+                    "message": f"{kind.capitalize()} sentence has {words} words (max {limit}): {sent[:90]}",
+                })
+            for rx, fix in STE_PHRASE_FIXES:
+                m = rx.search(sent)
+                if m:
+                    findings.append({
+                        "line": lineno,
+                        "kind": "phrase",
+                        "message": f'Replace "{m.group(0).strip()}" with "{fix}".',
+                    })
+            cm = STE_CONTRACTION.search(sent)
+            if cm:
+                findings.append({
+                    "line": lineno,
+                    "kind": "contraction",
+                    "message": f'Expand contraction "{cm.group(0)}".',
+                })
+            # Mask multi-word glossary terms before single-word unapproved checks.
+            sent_masked = sent
+            for term in sorted(glossary_terms, key=len, reverse=True):
+                if " " in term or "-" in term:
+                    sent_masked = re.sub(rf"\b{re.escape(term)}s?\b", "GLOSS", sent_masked, flags=re.I)
+            for wm in re.finditer(r"\b[A-Za-z]+\b", sent_masked):
+                tok = wm.group(0)
+                if tok in ("CODE", "QUOTE", "URL", "GLOSS"):
+                    continue
+                low = tok.lower()
+                if tok == "May" and re.search(r"\b(?:\d+\s+May|May\s+\d+)\b", sent):
+                    continue
+                if low in STE_WORD_FIXES and low not in glossary_words:
+                    findings.append({
+                        "line": lineno,
+                        "kind": "word",
+                        "message": f'Replace unapproved word "{tok}" with "{STE_WORD_FIXES[low]}".',
+                    })
+            tm = STE_COMPLEX_TENSE.search(sent_masked)
+            if tm:
+                findings.append({
+                    "line": lineno,
+                    "kind": "tense",
+                    "message": f'Use simple active tense instead of "{tm.group(0)}".',
+                })
+            for pm in STE_PASSIVE.finditer(sent_masked):
+                part = pm.group(1).lower()
+                if part not in STE_APPROVED_ADJECTIVES:
+                    findings.append({
+                        "line": lineno,
+                        "kind": "passive",
+                        "message": f'Use active voice instead of "{pm.group(0)}".',
+                    })
+            for gm in STE_PROGRESSIVE.finditer(sent_masked):
+                part = gm.group(1).lower()
+                if part not in STE_PROGRESSIVE_NOUNS:
+                    findings.append({
+                        "line": lineno,
+                        "kind": "tense",
+                        "message": f'Use simple tense instead of "{gm.group(0)}".',
+                    })
+    return findings
+
+
 # ───────────────────────── actions ─────────────────────────
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1194,6 +1689,65 @@ def cmd_graph(args):
     return 2
 
 
+def _load_pdf_pages(path):
+    """Extract normalized page dict {1-based page: text} using pdftotext or pypdf."""
+    import subprocess
+
+    try:
+        whole = subprocess.run(["pdftotext", "-layout", path, "-"], capture_output=True, text=True, check=True).stdout
+        raw = whole.split("\f")
+        if raw and not raw[-1].strip():
+            raw.pop()
+    except FileNotFoundError:
+        import pypdf
+
+        reader = pypdf.PdfReader(path)
+        raw = [page.extract_text() or "" for page in reader.pages]
+    return {k: _normalize_pdf_text(page) for k, page in enumerate(raw, 1)}
+
+
+def cmd_glossary(args):
+    path = args.file or os.path.normpath(os.path.join(HERE, "..", "GLOSSARY.md"))
+    text = read_input(path)
+    pdf_texts = None
+    if args.deck or args.paper:
+        pdf_texts = {}
+        if args.deck:
+            pdf_texts["suh-ch10"] = _load_pdf_pages(args.deck)
+        if args.paper:
+            pdf_texts["homay-2026"] = _load_pdf_pages(args.paper)
+    entries, errors = lint_glossary(text, pdf_texts=pdf_texts)
+    if args.json:
+        print(json.dumps({"entries": len(entries), "errors": errors}, indent=1))
+    else:
+        for err in errors:
+            print(f"ERROR {err}")
+        print(f"{len(entries)} glossary terms, {len(errors)} errors.")
+    return 1 if errors else 0
+
+
+def cmd_stelint(args):
+    glossary_path = args.glossary
+    if glossary_path is None:
+        candidate = os.path.normpath(os.path.join(HERE, "..", "GLOSSARY.md"))
+        if os.path.isfile(candidate):
+            glossary_path = candidate
+    glossary_terms = set()
+    if glossary_path and os.path.isfile(glossary_path):
+        glossary_terms = {e["term"].lower() for e in parse_glossary(read_input(glossary_path))}
+    all_findings = []
+    for path in args.files:
+        for f in ste_lint(read_input(path), glossary_terms=glossary_terms):
+            all_findings.append({"file": path, **f})
+    if args.json:
+        print(json.dumps({"files": len(args.files), "findings": all_findings}, indent=1))
+    else:
+        for f in all_findings:
+            print(f"{f['file']}:{f['line']}\t{f['kind']}\t{f['message']}")
+        print(f"{len(args.files)} files, {len(all_findings)} findings.", file=sys.stderr)
+    return 1 if all_findings else 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="adx.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -1224,6 +1778,17 @@ def main(argv=None):
     p.add_argument("--source", choices=sorted(SOURCE_KEYS))
     p.add_argument("--check-built", action="store_true", help="lint also fails when INDEX.md, graph.json or explorer.html are stale")
     p.set_defaults(run=cmd_graph)
+    p = sub.add_parser("glossary", help="check GLOSSARY.md anchors, citations and STE rules")
+    p.add_argument("file", nargs="?")
+    p.add_argument("--deck", help="PDF of the slide deck (suh-ch10)")
+    p.add_argument("--paper", help="PDF of the paper (homay-2026)")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(run=cmd_glossary)
+    p = sub.add_parser("stelint", help="check Markdown files against ASD-STE100 rules")
+    p.add_argument("files", nargs="+")
+    p.add_argument("--glossary", help="path to GLOSSARY.md")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(run=cmd_stelint)
     args = parser.parse_args(argv)
     try:
         return args.run(args)

@@ -2,14 +2,14 @@
 id: fig-knowledge-growth
 type: figure
 title: Figure: how design knowledge grows from level to level
-summary: At each level the knowledge of what is wanted joins the knowledge of how to do it. The chosen DPs add system constraints, which narrow what can be wanted at the next level.
+summary: Selected DPs add system constraints at each level. The constraints limit the knowledge that states what the design must do at the next level.
 sources: homay-2026 p6
 skills: axiomatic-formulate axiomatic-decompose
 ---
 
 ![Two rows of boxes: KW joined with KH yields KD, and the system constraints of the chosen DPs narrow the KW of the next level](../../visuals/knowledge-growth.svg)
 
-The paper describes [design knowledge](design-knowledge.md) with three formulas and no figure. This drawing is ours. It lays the formulas out as two levels of a decomposition.
+The paper tells about [design knowledge](design-knowledge.md) with three formulas and no figure. This drawing is ours. It places the formulas at two levels of decomposition.
 
 ```
 KW ∪ KH ⊢ KD
@@ -17,17 +17,17 @@ KW′ = KW ∩ Csys
 KH ∪ (KW ∩ Csys) ⊢ KD
 ```
 
-KW is the knowledge of what is wanted. KH is the knowledge of how it can be done. KD is the design knowledge that the two yield together. Csys stands for the [system constraints](system-constraint.md) that appear once DPs are chosen.
+KW names the knowledge that states what the design must do. KH names the knowledge that states how the design does it. KD names the knowledge that joins them. Csys names the [system constraints](system-constraint.md) that come from DPs that a designer selects.
 
-The top row is one level. The designer joins KW and KH, and the result is KD.
+The top row shows one level. The designer joins KW and KH to get KD.
 
-The arrow that leaves KD carries the system constraints of the chosen DPs down to the next level. There they cut a piece out of KW: the hatched piece is what the earlier choices have ruled out. What is left is KW′, a narrower what.
+The arrow from KD carries the system constraints of the selected DPs to the next level. There, they remove a part of KW. The hatched part shows what earlier selections rule out. KW′ names the part that remains.
 
-The bottom row repeats the step with the narrower what. The KD on the right has grown, because it now also holds the constraints.
+The bottom row does the step again with the limited KW. The KD on the right has grown because it now holds the constraints.
 
-The point of the picture is the shrinking blue box. Every level leaves fewer free choices, and the paper argues that this is what keeps later design decisions from being arbitrary. At the very first step the box is at its widest and there is no KH and no Csys to lean on, which is why [problem formulation](problem-formulation.md) is the hard part.
+The blue box shrinks at each level. Each level leaves fewer free selections, which keeps later design decisions from becoming arbitrary. At the first step, the box has its greatest width. The designer has no KH and no Csys, so [problem formulation](problem-formulation.md) is hard.
 
-**What is drawn from the source.** The three formulas and the meaning of the four symbols are from section 3.2 of the paper (page 6). The layout in two rows, the widths of the boxes and the hatched piece are our way of showing them.
+**What comes from the source.** Section 3.2 of the paper (page 6) gives the three formulas and the four symbols. We set the two rows, the box widths, and the hatched part to show them.
 
 ## Links
 

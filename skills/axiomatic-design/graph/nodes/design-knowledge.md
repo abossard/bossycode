@@ -2,11 +2,11 @@
 id: design-knowledge
 type: equation
 title: Design knowledge: KW, KH and KD
-summary: Knowledge of the what joined with knowledge of the how gives the design knowledge. Each chosen DP adds system constraints that narrow the what of the next level.
+summary: Knowledge of what a system must do joins with knowledge of how it works. Each selected DP adds system constraints that limit the next level's requirements.
 sources: homay-2026 p5 p6
 ---
 
-The paper writes the knowledge that a designer works with as three sets.
+The paper puts a designer's knowledge into three sets.
 
 | Symbol | Meaning |
 |--------|---------|
@@ -21,18 +21,20 @@ K'W = KW ∩ Csys              the next what is narrowed by the system constrain
 KH ∪ (KW ∩ Csys) ⊢ KD        the design knowledge after that step
 ```
 
-**How to read it along the zigzag.**
+**How to read the model along the zigzag.**
 
-- [Problem formulation](problem-formulation.md) starts with the initial KW only. This knowledge comes from the customer attributes and the input constraints, by inductive or abductive reasoning. Its result is the set of [essential FRs](essential-fr.md).
-- The "zig" into the physical domain builds KH: the designer conceives solutions and chooses DPs.
-- The "zag" back can add to KH, because it captures the system constraints that the chosen DPs bring. These constraints reduce the scope of the next "what" and make it more detailed.
-- A [derived FR](derived-fr.md) is therefore written with the full design knowledge of its level. An essential FR is not.
+- [Problem formulation](problem-formulation.md) starts with only the initial KW. The designer gets this knowledge from customer attributes and input constraints through induction or abduction. The result is the set of [essential FRs](essential-fr.md).
+- The "zig" into the physical domain builds KH. The designer forms candidate solutions and selects DPs.
+- The "zag" back can add to KH. The selected DPs bring system constraints. Those constraints limit the next "what" and add detail to it.
+- A [derived FR](derived-fr.md) thus uses all the design knowledge at its level. An essential FR does not.
 
-**Why it matters.** KD is updated step by step as the design is decomposed. Each step constrains both the what and the how, so fewer design decisions remain open. The paper says that this curbs arbitrariness in the design process and mitigates the "seductive flexibility" of software systems, a term that it takes from Booch. Certainty in the design decisions grows as the design advances.
+**Why it matters.**
+
+KD grows step by step as the designer decomposes the design. Each step limits the what and the how, so fewer decisions stay open. The paper says that this growth curbs arbitrary work. It also decreases the "seductive flexibility" of software systems, a term that the paper takes from Booch. Certainty in the design decisions grows as the design advances.
 
 ![KW and KH join into KD, and Csys narrows the next KW](../../visuals/knowledge-growth.svg)
 
-The paper gives formulas only. The drawing is ours ([figure node](fig-knowledge-growth.md)).
+The paper gives formulas only. We drew the figure ([figure node](fig-knowledge-growth.md)).
 
 ## Links
 

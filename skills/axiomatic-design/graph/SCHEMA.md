@@ -1,21 +1,23 @@
 # Graph schema
 
-The graph holds what the two sources say about Axiomatic Design, one idea per file. `nodes/` is the only place where the content is written. `INDEX.md`, `graph.json` and `explorer.html` are built from it by `python3 ../tools/adx.py graph build`, so edit a node and rebuild; do not edit the built files.
+The graph holds what the two sources tell about Axiomatic Design, one idea per file.
+Authors edit only the files in `nodes/`.
+Run `python3 ../tools/adx.py graph build` to build `INDEX.md`, `graph.json`, and `explorer.html`; do not edit those built files directly.
 
 ## A node
 
-A node is `nodes/<id>.md`. The id is the file name, in lower case with hyphens.
+Each node sits at `nodes/<id>.md`, with its `id` in lower case with hyphens.
 
 ```markdown
 ---
 id: decoupled-design
 type: concept
 title: Decoupled design
-summary: A design whose matrix is triangular. The FRs stay independent when the DPs are set in the order that the triangle gives.
+summary: A design whose design matrix is triangular. The FRs stay independent when you set the DPs in the order of the triangle.
 sources: suh-ch10 s12 s15 s22; homay-2026 p5
 ---
 
-Two or three short paragraphs in plain words.
+Two or three short paragraphs in strict ASD-STE100.
 
 ## Links
 
@@ -24,92 +26,102 @@ Two or three short paragraphs in plain words.
 - requires: [DP sequence](dp-sequence.md)
 ```
 
-The header takes one `key: value` per line and nothing nested.
+Put one `key: value` pair per line in the header, with no nested keys.
 
 | Key | Rule |
 |-----|------|
 | `id` | Same as the file name. |
 | `type` | One of the types below. |
-| `title` | The name a person would look up. |
-| `summary` | One line, at most 220 characters, that can stand alone in the index. |
-| `sources` | Entries separated by `;`. Each entry is a source key and then its locators. |
-| `skills` | Optional. The skills that depend on this node, separated by spaces. |
+| `title` | The name that a person looks up. |
+| `summary` | One line, at most 220 characters, that stands alone in the index. |
+| `sources` | Entries split by `;`. Each entry has a source key and its locators. |
+| `skills` | Optional. Skills that use this node, split by spaces. |
 
 ## Types
 
 | Type | Holds |
 |------|-------|
-| `source` | One of the documents. |
-| `axiom` | One of the two design axioms. |
-| `concept` | A term and what it means. |
+| `source` | One of the two PDF documents. |
+| `axiom` | One of the two axioms. |
+| `concept` | A term and its meaning. |
 | `equation` | A formula and how to read it. |
-| `theorem` | A result that the sources state as following from the axioms. |
-| `method` | Steps that a designer carries out. |
-| `heuristic` | A test or question that helps a designer judge. |
+| `theorem` | A result that follows from the axioms. |
+| `method` | Steps that a designer does. |
+| `heuristic` | A check or question that helps a designer judge. |
 | `pitfall` | A mistake that the sources warn about. |
-| `claim` | A position that a source argues for and that a reader may dispute. |
+| `claim` | A position that a source argues for. |
 | `example` | A worked case from a source. |
-| `figure` | A picture or table from a source, redrawn. |
-| `bridge` | Our reading of the theory for software. Not in the sources. |
+| `figure` | A redrawn picture or table from a source. |
+| `bridge` | Our reading for software, not in the sources. |
 
 ## Sources
 
 | Key | Document | Locator |
 |-----|----------|---------|
-| `suh-ch10` | "Chapter 10: Introduction to Axiomatic Design", an MIT OpenCourseWare slide deck that draws on Suh 2001. | `s1` to `s81`, the page of the PDF. A span is `s20-s22`. |
+| `suh-ch10` | "Chapter 10: Introduction to Axiomatic Design", an MIT OpenCourseWare presentation after Suh 2001. | `s1` to `s81`, the PDF slide number. A span is `s20-s22`. |
 | `homay-2026` | Aydin Homay, "A Deep Dive into Axiomatic Design, Part I: Problem Formulation", arXiv:2605.25735v1, 25 May 2026. | `p1` to `p14`. |
-| `suh-2001` | N. P. Suh, "Axiomatic Design: Advances and Applications", Oxford University Press, 2001. Used only where the deck points to the book for an answer that the deck leaves out. Written from memory, so check the book before relying on it. | Free text, for example `ex1.3`. |
+| `suh-2001` | N. P. Suh, "Axiomatic Design: Advances and Applications", Oxford University Press, 2001. Used only where the presentation points to the book. | Free text, for example `ex1.3`. |
 | `bridge` | This repository. | None. |
 
-A `bridge` node cites `bridge` and links to the source nodes that it reads with `interprets`. Every other node cites at least one of the documents. A source node says only what its sources say; the reading for software goes in a bridge node.
+A `bridge` node cites `bridge` and links to source nodes with `interprets`.
+Every other node cites at least one source document and holds only what its sources tell.
 
 ## Links
 
-A link is a normal Markdown link to another node file. A typed link is a line under `## Links` in the form `- <relation>: [text](<id>.md), [text](<id>.md)`. A link in running text counts as an untyped `mentions`. Write each link once, on the node where the relation starts. The build adds the opposite direction.
+Write each link as a normal Markdown link to another node file.
+Write typed links under `## Links` as `- <relation>: [text](<id>.md)`.
+Inline links count as untyped `mentions`.
+Write each link once on the starting node, and the build adds the reverse link.
 
 | Relation | Read as |
 |----------|---------|
-| `is-a` | This is a kind of that. |
+| `is-a` | This is a type of that. |
 | `part-of` | This is one piece of that. |
-| `maps-to` | This is translated into that in the next domain. |
-| `requires` | This cannot be done or computed without that. |
-| `satisfies` | This meets that axiom or rule. |
+| `maps-to` | This maps to that in the next domain. |
+| `requires` | This needs that. |
+| `satisfies` | This obeys that axiom or rule. |
 | `violates` | This breaks that axiom or rule. |
-| `judged-by` | That is the instrument that tells whether this holds. |
+| `judged-by` | That check tells if this holds. |
 | `leads-to` | This causes that. |
-| `fixes` | This is a remedy for that. |
-| `refines` | This says the same as that, more exactly. |
-| `contrasts-with` | Learn this next to that; they are easy to confuse. |
+| `fixes` | This repairs that. |
+| `refines` | This tells the same thing more accurately. |
+| `contrasts-with` | Compare this next to that. |
 | `illustrates` | This example shows that idea. |
 | `depicts` | This figure draws that idea. |
-| `interprets` | This bridge node reads that idea for software. |
-| `supports` | This is evidence or an argument for that claim. |
+| `interprets` | This software note reads that idea for software. |
+| `supports` | This gives evidence for that claim. |
 | `disputes` | This argues against that claim. |
 
 ## Figures
 
-A figure node embeds its drawing with `![alt](../../visuals/<name>.svg)`, or holds a Markdown table when the source figure is a table. The drawings in `../visuals/` are redrawn, never copied from the PDFs. Other nodes may embed the same drawing.
+Embed drawings with `![alt](../../visuals/<name>.svg)`, or write a Markdown table when the source figure is a table.
+Redraw every visual in `../visuals/`; never copy images from the PDFs.
 
 ## Writing rules
 
-- Write full sentences in plain words. `../../stop-slop/SKILL.md` describes the style.
-- Use your own words. Quote a source only where the exact wording matters, such as the two axioms, in quotation marks and with the locator.
-- Keep the body under 60 lines. Split a node that needs more.
+- Obey strict ASD-STE100 in every node body and `summary`.
+- Use only Axiomatic Design terms from [GLOSSARY.md](../GLOSSARY.md) as domain exceptions.
+- Quote a source in double quotes with its locator only when exact wording matters.
+- Keep the body to 60 lines or less. Split a node that needs more.
 - Use no em dashes.
-- Where the deck has a typing error, give the corrected reading and say so under "Deck erratum".
+- Record any source typo under "Deck erratum".
 
 ## Check
 
 ```bash
 python3 ../tools/adx.py graph lint
+python3 ../tools/adx.py stelint nodes/*.md
+python3 ../tools/adx.py glossary ../GLOSSARY.md
 ```
 
-The lint fails on a missing key, an unknown type, relation or source key, a locator outside the document, a link that points to no node, a drawing that does not exist, a node with no typed link, an em dash, and a body over 60 lines. It warns when the graph falls into separate pieces.
+`graph lint` checks headers, types, relations, source locators, links, drawings, em dashes, and line limits.
+`stelint` checks sentence length, paragraph length, active voice, and approved ASD-STE100 words.
 
-The lint proves that a locator lies inside its document. It does not prove that a quotation stands there. For that, run the quote check with your own copies of the two PDFs, which are not in this repository:
+To check verbatim quotations against your copies of the two PDFs, run:
 
 ```bash
 python3 ../tools/quote_check.py --deck ch10_axiomatic.pdf --paper 2605.25735v1.pdf
 ```
 
-It looks for every phrase that a note puts in quotation marks on the slides or pages that the note cites. A phrase from a slide that holds only an image cannot be found that way. Compare it with the slide yourself and add a line to `quotes-checked-by-eye.tsv`.
+The script checks every double-quoted phrase against its cited slides or pages.
+For image-only slides, compare by eye and add a row to `quotes-checked-by-eye.tsv`.

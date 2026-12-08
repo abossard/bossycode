@@ -1,12 +1,17 @@
-# Worked example: choosing an invoice renderer
+# Worked example: selecting an invoice renderer
 
-A made-up choice, taken through the steps of `axiomatic-select`. It shows a normal distribution as a system range, evidence labels, and a winner that is neither the fastest nor the cheapest candidate.
+This example walks through `axiomatic-select` with a normal system range and evidence labels.
+The winning candidate is neither the fastest nor the cheapest option.
 
 <!-- adx info best: A -->
 
 ## Steps 1 to 3: ranges and evidence
 
-The billing team confirmed three FRs. The candidates are A, a headless browser that prints the existing HTML invoice; B, a PDF library with a layout written by hand; and C, a rendering service bought from a vendor. All three keep the FRs independent: the renderer is one DP, and nothing else in the design changes with it.
+The billing team confirmed three FRs.
+Candidate A is a headless browser that prints the HTML invoice.
+Candidate B is a PDF library with a hand-built layout.
+Candidate C is a vendor rendering service.
+All three keep the FRs independent because the renderer is one DP and changes nothing else.
 
 | FR | Design range | A | B | C | Evidence |
 |----|--------------|---|---|---|----------|
@@ -14,7 +19,7 @@ The billing team confirmed three FRs. The candidates are A, a headless browser t
 | FR2 Golden invoices that match the approved layout (%) | >= 98 | 99..100 | 90..99 | 97..100 | A and B measured on 200 golden invoices, C estimated from a demo |
 | FR3 Cost per 1,000 invoices ($) | <= 2 | 1.2..1.8 | 0.1..0.2 | 1.5..3.0 | A and B measured, C stated price tiers |
 
-## Step 4: compute
+## Step 4: calculate
 
 ```
 $ python3 ../tools/adx.py info select-invoice-renderer.md
@@ -33,6 +38,6 @@ Best: A with 0.18 bits (probability of meeting every FR 0.88).
 
 Recommend A, the headless browser, with 0.18 bits.
 
-- Runner-up: C with 2.71 bits. B is last with 3.17 bits, although it is four times faster and ten times cheaper than A. Its layout matches the approved one in only about one case out of nine, and no speed makes up for that. No weights were needed to see it.
-- A's bits all come from FR1: 12 % of renders take longer than 3 seconds. Lower them by cutting the variation, for example by keeping a warm browser instance, since the mean of 2.4 s is already inside the range.
-- Weakest input: C's layout range is an estimate from a demo. If C matched every golden invoice, its total would drop to 2.13 bits, still far above A. C's cost and speed are stated by the vendor; even with both at their best, C would not pass A. So no further measurement is needed before choosing A.
+- Second-best option: C with 2.71 bits. B finishes last with 3.17 bits even though it is faster and cheaper. B matches the approved layout in only 11 % of cases, and speed cannot fix that.
+- All of A's bits come from FR1: 12 % of renders take more than 3 seconds. Keep a warm browser instance to decrease variance, because the mean of 2.4 s already sits inside the design range.
+- Weakest input: C's layout range is an estimate from a demo. Even if C matched 100 % of golden invoices, its total would drop to 2.13 bits and still lose to A. Even at C's best stated cost and speed, A still wins, so no extra measurement is necessary.

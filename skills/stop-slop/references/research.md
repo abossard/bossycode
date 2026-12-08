@@ -1,14 +1,14 @@
 # Research
 
-The skill implements one study: Clark, Martin & Mahowald, "Why is AI-generated language so hard to understand?", [arXiv:2610.29162](https://arxiv.org/abs/2610.29162), 21 October 2026. It is a preprint.
+The skill applies one study: Clark, Martin & Mahowald, "Why is AI-generated language so hard to understand?", [arXiv:2610.29162](https://arxiv.org/abs/2610.29162), 21 October 2026. It is a preprint.
 
 ## What the study did
 
-- It collected text from 14 models. Nine are frontier or near-frontier: Claude Sonnet 5, Opus 5, Opus 5.5 and Fable 5, GPT-5.6 Luna, Terra and Sol, GLM-5 and Kimi K2.5. Five are small open models: Llama 3.1 8B (base, Instruct) and Olmo 3 7B (base, Instruct, Think).
+- It collected text from 14 models. Nine frontier models: Claude Sonnet 5, Opus 5, Opus 5.5, Fable 5, GPT-5.6 Luna, Terra, Sol, GLM-5, and Kimi K2.5. Five small open models: Llama 3.1 8B (base, Instruct) and Olmo 3 7B (base, Instruct, Think).
 - It used three settings: 120 chat conversations of 12 turns, 45 coding sessions on five GitHub repositories, and 980 essays on seven school assignments.
 - It counted six kinds of construction that earlier reading studies tie to slower reading. [Constructions](constructions.md) lists them with those studies.
 - It compared each model with human text of the same kind. That text was film subtitles for chat, StackExchange posts for coding, and 2,934 student essays.
-- It also compared each model sentence with a paraphrase of itself, made by translating the sentence to Japanese and back. A construction that disappears in the paraphrase is one that the model chose over another way to say the same thing.
+- It also compared each model sentence with a paraphrase made by translating to Japanese and back. A construction that disappears in the paraphrase is one that the model selected over another wording.
 
 ## What it found
 
@@ -30,7 +30,7 @@ The skill implements one study: Clark, Martin & Mahowald, "Why is AI-generated l
 
 ## What the skill adds on its own
 
-- Step 1 of "Before you write" (choose the points first, then write each one in full) is our reading of the length-penalty experiment: pressure on the number of words compresses sentences, so the skill puts the pressure on the number of points.
+- Step 1 of "Before you write" (select the points first, then write each one in full) comes from the length-penalty experiment. Pressure on word count compresses sentences, so the skill puts pressure on point count instead.
 - The translator check in "After you write" turns the study's paraphrase method into a check for the writer. The study did not test it as one.
 
 ## How readcheck differs from the study's method
@@ -47,4 +47,4 @@ The skill implements one study: Clark, Martin & Mahowald, "Why is AI-generated l
 
 ## Not measured
 
-Nobody has measured whether this skill reduces the constructions, or whether people read its output faster. Such a measurement needs a lot of text, because each construction occurs only a few times per 1,000 words. It also needs long sessions, where the study found the largest effects.
+Nobody has measured whether this skill reduces the constructions, or whether persons read its output faster. Such a measurement needs a lot of text, because each construction occurs only a few times per 1,000 words. It also needs long sessions, where the study found the largest effects.

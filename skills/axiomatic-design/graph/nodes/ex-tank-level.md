@@ -2,14 +2,14 @@
 id: ex-tank-level
 type: example
 title: Example: tank level
-summary: A need to always know a tank level becomes one essential FR that carries the function, the input constraint and the design range: measure the level continuously within 10 to 50 ms.
+summary: One essential FR states the tank-level function. It also states the continuous input constraint and a design range from 10 ms to 50 ms.
 sources: homay-2026 p9 p10
 skills: axiomatic-formulate
 ---
 
 The paper uses this case to show when an essential FR is complete ([acceptance of essential FRs](fr-acceptance.md)).
 
-**The need.** A customer needs a system that continuously reports the tank level, so that the current level is always known. The system must update quickly enough, between 10 ms and 50 ms, to support monitoring and control without delay.
+**The need.** A customer needs a system that reports the tank level at all times, so the current level stays known. The system must update within 10 ms to 50 ms to support monitoring and control without delay.
 
 **Taken apart.**
 
@@ -23,9 +23,9 @@ The paper uses this case to show when an essential FR is complete ([acceptance o
 
 "FR1: Measure the tank level continuously within 10 ms to 50 ms."
 
-The FR names no sensor, no bus and no display. It says what must be achieved and how well. The statement holds one function, and the constraint and the range qualify that one function.
+The FR names no sensor, bus, or display. It states what the system must do and the permitted result. The statement contains one function. The constraint and range add conditions to that function.
 
-**What comes next.** The FRs of the next level are formulated from the design parameters that the designer selects, and they may take in [system constraints](system-constraint.md). The paper notes that, in principle, every higher-level design decision generates system constraints.
+**What comes next.** The selected DPs set the next-level FRs, and those FRs absorb [system constraints](system-constraint.md). At a higher level, each design decision in principle creates system constraints, according to the paper.
 
 ## Links
 

@@ -1,23 +1,37 @@
 ---
 name: axiomatic-decompose
-description: Design from agreed requirements with Axiomatic Design. Choose one design parameter per functional requirement, write the design matrix at every level, keep it uncoupled or decoupled, and decompose by zigzagging. Use when turning requirements into an architecture, module boundaries, interfaces, a data model or a work breakdown, when deciding the order in which to build, tune or migrate parts, or when a planned design should be checked for coupling before it is built.
+description: Build a design from confirmed functional requirements with Axiomatic Design. Select one design parameter per functional requirement, check the design matrix at every level, keep it uncoupled or decoupled, and decompose by zigzagging. Use when building an architecture, module boundaries, interfaces, a data model, or a build order, or when checking a planned design for coupling.
 ---
 
 # Decompose by zigzagging
 
-You know the method. These are the moves that get skipped without a reminder.
+Do these six steps in order:
 
-1. **Start from confirmed requirements.** With none, use `axiomatic-formulate` first. With unconfirmed ones, design one level and call it provisional.
-2. **One DP per requirement,** named as a noun. Where several candidates could serve, choose with `axiomatic-select`.
-3. **Write the matrix as a Markdown table** of X and 0, requirements as rows. An X means: a change to this DP can push this requirement out of its range. Use `?` for a cell nobody checked, and give the reason for each X off the diagonal.
-4. **Let the tool classify it:** `python3 tools/adx.py` (path relative to this file; resolve it first, the shell starts in the user's project), as `adx.py matrix <file>`. Do not reorder by hand.
-   - Uncoupled: go on.
-   - Decoupled: fine. Write the sequence into the record. It is the order to build, tune and change.
-   - Coupled: repair before going deeper. Remove a mark the tool names by redefining a DP, or add or split a DP, or choose another DP. If nothing works, take the requirements back to the person.
-5. **Derive the next level only from the chosen DP,** and note the constraints it puts on its children. Repeat steps 2 to 4 there. Stop where a DP can be built without another design decision.
-6. **Check upward.** When a child DP affects a requirement in another branch, add that X to the parent matrix and classify the parent again.
+1. **Start from confirmed requirements.** Without confirmed requirements, run `axiomatic-formulate` first. With unconfirmed requirements, design one level and label it provisional.
+2. **Select one DP per FR.** Name each DP as a noun. When multiple candidates fit, select one with `axiomatic-select`.
+3. **Write the design matrix.** Use a Markdown table of `X` and `0` with FRs as rows. Put `?` for unchecked cells, and write the reason for each off-diagonal `X`.
+4. **Classify with the tool.** Run `python3 tools/adx.py matrix <file>` (resolve the path relative to this file). Do not reorder rows or columns by hand.
+5. **Decompose to the next level.** Derive child FRs only from the selected DP, and record the system constraints. Stop when you can build a DP without another design decision.
+6. **Check upward.** When a child DP changes an FR in another branch, add `X` to the parent matrix and classify again.
 
-Answer first, in the person's own words and at the length the question deserves. Keep FR, DP and other method terms out unless the person uses them. Put the tables after the answer or in the file asked for, and leave no other file behind.
+Act on the matrix class from step 4:
+
+- **Uncoupled design:** continue to step 5.
+- **Decoupled design:** permitted. Record the build and tuning sequence from the tool.
+- **Coupled design:** repair before decomposition. Remove a coupling mark by changing, adding, splitting, or replacing a DP, or return the FRs to the person.
+
+## Writing rules
+
+Write all output text in strict ASD-STE100:
+
+- Use active voice, simple tenses, and one topic per sentence.
+- Keep procedural sentences to 20 words or less, and descriptive sentences to 25 words or less.
+- Keep paragraphs to 6 sentences or less, and noun clusters to 3 words or less.
+- Use no em dashes, no contractions, and no Latin abbreviations.
+- Use only approved ASD-STE100 words, with [GLOSSARY.md](GLOSSARY.md) as the only list of permitted Axiomatic Design terms.
+- Answer first in the person's own words. Keep `FR`, `DP`, and other glossary terms out of the primary answer unless the person uses them.
+- Put tables after the answer or in the requested file, and leave no extra files.
+- For saved files, run `python3 tools/adx.py stelint <file>`.
 
 ## Record
 
@@ -27,7 +41,9 @@ Answer first, in the person's own words and at the length the question deserves.
 <matrix>
 Class: decoupled. Sequence: DP1, then DP2.
 Why (FR2, DP1): <reason>
-Constraints from DP1: <what lower levels must respect>
+Constraints from DP1: <limits on lower levels>
 ```
 
-Number children with a dot (FR1.1). A worked design over two levels: [documentation search](examples/decompose-doc-search.md). When a repair moves a module boundary, check it with `ousterhout-review`.
+Number child FRs with a dot (`FR1.1`).
+Worked example over two levels: [documentation search](examples/decompose-doc-search.md).
+When a repair moves a module boundary, run `ousterhout-review`.

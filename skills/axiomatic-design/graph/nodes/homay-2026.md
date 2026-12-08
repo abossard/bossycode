@@ -2,19 +2,19 @@
 id: homay-2026
 type: source
 title: Source: Homay, "A Deep Dive into Axiomatic Design, Part I: Problem Formulation" (2026)
-summary: A 14-page paper on the first step of Axiomatic Design. It names the first-level FRs essential FRs and argues that they are solution-neutral, the same for every designer, and hard for LLMs to find.
+summary: This 14-page paper covers problem formulation in Axiomatic Design. It names first-level FRs essential FRs. It says that they stay solution-neutral and that language models find them hard to select.
 sources: homay-2026 p1-p14
 ---
 
-Aydin Homay, Technische Universität Dresden. arXiv:2605.25735v1 [cs.AI], 25 May 2026. 14 pages with 22 references. Locators in this graph are page numbers, written `p1` to `p14`.
+Aydin Homay, Technische Universität Dresden. arXiv:2605.25735v1 [cs.AI], 2026-05-25. The paper has 14 pages and 22 references. This graph uses page numbers `p1` to `p14`.
 
 **The argument in five sentences.**
 
-1. [Problem formulation](problem-formulation.md), the step from customer needs to first-level FRs, is the most critical step of the method and the one that the axioms do not help with, because the axioms evaluate and formulation has to infer ([inference modes](inference-modes.md)).
-2. The first-level FRs deserve their own name, [essential FRs](essential-fr.md); all others are [derived FRs](derived-fr.md).
-3. Essential FRs come from the needs alone, are solution-neutral and cannot be substituted, so every designer should arrive at the same ones ([designer invariance](designer-invariance.md)).
-4. Dependence runs one way: essential FRs shape the DPs and everything below, never the reverse, so an error or a coupling at the top cannot be repaired below ([ontological asymmetry](ontological-asymmetry.md), [Theorem S3](theorem-s3.md)).
-5. Finding essential FRs takes abstract thinking at the [right level](abstraction-level.md) and abductive inference, which current language models do poorly ([limits of LLMs](llm-limits.md)).
+1. [Problem formulation](problem-formulation.md) moves from customer needs to first-level FRs. The paper calls it the most critical step. The axioms check designs but do not infer these FRs ([inference modes](inference-modes.md)).
+2. The paper gives first-level FRs a separate name, [essential FRs](essential-fr.md). It calls all lower FRs [derived FRs](derived-fr.md).
+3. Essential FRs come from needs alone. They stay solution-neutral and cannot have a substitute. The paper says that each designer gets the same set ([designer invariance](designer-invariance.md)).
+4. Essential FRs shape the DPs and all lower levels. A lower-level change cannot reshape an essential FR. No lower decision can repair a top error or coupling ([ontological asymmetry](ontological-asymmetry.md), [Theorem S3](theorem-s3.md)).
+5. A designer finds essential FRs through abstract thinking at the [right level](abstraction-level.md) and abduction. The paper says that current language models do this poorly ([limits of LLMs](llm-limits.md)).
 
 | Pages | Section | Start at |
 |-------|---------|----------|
@@ -30,8 +30,8 @@ The paper has two figures: the mapping between the domains ([four domains](fig-f
 
 **Limits.**
 
-- It is a position paper. It argues from Suh's three books (1990, 2001, 2005) and from examples, and it reports no experiment and no study with designers.
+- It is a position paper. It uses Suh's three books (1990, 2001, 2005) and examples. It reports no experiment and no study with designers.
 - Its claim about language models rests on cited work, not on a test of its own.
-- It covers only the first level. Decomposition and the influence of essential FRs on modular design are left to future work.
-- Its examples are short. Most give a list of FRs without ranges or a design matrix.
+- It covers only the first level. Future work will cover decomposition and the effect of essential FRs on modular design.
+- Its examples are short. Most examples give a list of FRs without ranges or a design matrix.
 - It differs from the deck in wording: "business domain" for the customer domain, and an upper triangle for the decoupled matrix.

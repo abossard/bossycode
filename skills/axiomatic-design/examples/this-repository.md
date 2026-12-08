@@ -1,6 +1,7 @@
-# Worked example: the axiomatic skills themselves
+# Worked example: the axiomatic skills
 
-The method applied to the part of this repository that it describes. The matrix also tells a maintainer in which order to change things.
+This example applies Axiomatic Design to the axiomatic skillset in this repository.
+The design matrix shows the order in which a maintainer changes parts.
 
 <!-- adx matrix: decoupled -->
 
@@ -8,11 +9,11 @@ The method applied to the part of this repository that it describes. The matrix 
 
 | FR | DP |
 |----|----|
-| FR1 Give an agent as much of the theory as one question needs (a term is answered from at most 3 notes, each with its source) | DP1 Knowledge graph: one cited note per idea in `graph/nodes/` |
-| FR2 Compute what can be computed the same way every time (matrix class, sequence, bits) | DP2 The `adx` tool |
-| FR3 Lead an agent in each kind of design task (all 5 kinds have steps that end on a test for done: formulate, decompose, select, review, explain) | DP3 The five skills in `skills/axiomatic-*` |
-| FR4 Show whether a skill changes what an agent produces (a pass rate for every case, with the skill and without it) | DP4 Eval cases in each skill's `evals/` |
-| FR5 Show a person the ideas (every main idea has a drawing and a reading path) | DP5 Drawings, `MAP.md` and the explorer page |
+| FR1 Give an agent exact theory from sources (answer any term from at most 3 cited notes) | DP1 Knowledge graph: one cited note per idea in `graph/nodes/` |
+| FR2 Calculate matrix class, sequence, and bits the same way every time | DP2 The `adx` tool |
+| FR3 Guide an agent in all 5 design tasks (formulate, decompose, select, review, explain) | DP3 The five skills in `skills/axiomatic-*` |
+| FR4 Show how a skill changes agent output (pass rate with and without each skill) | DP4 Eval cases in each skill's `evals/` |
+| FR5 Show a person the theory (one drawing and reading path for each primary idea) | DP5 Drawings, `MAP.md`, and `explorer.html` |
 
 |     | DP1 | DP2 | DP3 | DP4 | DP5 |
 |-----|-----|-----|-----|-----|-----|
@@ -22,16 +23,18 @@ The method applied to the part of this repository that it describes. The matrix 
 | FR4 | 0   | X   | X   | X   | 0   |
 | FR5 | X   | 0   | 0   | 0   | X   |
 
-Class: decoupled. Sequence: the graph and the tool in either order, then the skills and the drawings, then the eval cases.
+Class: decoupled. Sequence: the graph and the tool in either order, then the skills and drawings, then the eval cases.
 
-Why each mark off the diagonal is there:
+Reason for each off-diagonal mark:
 
-- (FR3, DP1): the skills point at nodes by file name. Renaming or splitting a node can leave a skill with a dead pointer.
-- (FR3, DP2): the skills tell the agent to run the tool and to read its output. A changed command or output format changes what the agent does.
-- (FR4, DP2): several graders compare an answer with what the tool computes.
-- (FR4, DP3): the eval cases describe what a skill's output must contain. A changed record format can fail a grader.
-- (FR5, DP1): the explorer and the index are built from the nodes.
+- `(FR3, DP1)`: skills point to nodes by file name. Renaming or splitting a node breaks links in a skill.
+- `(FR3, DP2)`: skills tell the agent to run `adx.py`. A changed command or output changes what the agent does.
+- `(FR4, DP2)`: graders compare an answer with what `adx.py` calculates.
+- `(FR4, DP3)`: eval cases check what a skill output contains. A changed record format fails a grader.
+- `(FR5, DP1)`: `adx.py` builds `explorer.html` and `INDEX.md` from `nodes/`.
 
-What follows for maintenance: after a change to a node, check the skills that name it and rebuild the graph. After a change to the tool, check the skills and run the eval cases again. A change to an eval case or to a drawing disturbs nothing else.
+After you edit a node, check skills that link to it and rebuild the graph.
+After you edit `adx.py`, check the skills and run the eval cases again.
+A change to an eval case or a drawing changes nothing else.
 
-Input constraint: the tool uses only the Python standard library, so a skill can run it wherever Python is present.
+Input constraint: `adx.py` uses only the Python standard library, so any skill runs it where Python is installed.

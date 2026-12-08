@@ -2,17 +2,17 @@
 id: concurrent-engineering-matrix
 type: concept
 title: Concurrent engineering matrix
-summary: [C] = [A][B] carries the FRs straight to the process variables. Product and process fit together only when both matrices are diagonal or both are triangular of the same kind.
+summary: The product [C] = [A][B] links functional requirements to process variables. A diagonal or triangular result keeps the requirements independent through the process.
 sources: suh-ch10 s10 s13 s70
 ---
 
-The [design equation](design-equation.md) relates FRs to DPs through [A]. The [process design equation](process-design-equation.md) relates DPs to PVs through [B]. Putting the second into the first relates the FRs directly to the process variables:
+The [design equation](design-equation.md) links FRs to DPs through [A]. The [process design equation](process-design-equation.md) links DPs to PVs through [B]. Put the second equation into the first to link FRs directly to process variables:
 
 ```
 {FRs} = [A] {DPs} = [A][B] {PVs} = [C] {PVs}
 ```
 
-Slide 70, "Requirements for Concurrent Engineering", gives Table 1.3 with "the characteristic of concurrent engineering matrix [C]" for six pairs of [A] and [B]:
+Slide 70, "Requirements for Concurrent Engineering", gives Table 1.3. The title calls it "the characteristic of concurrent engineering matrix [C]" for six pairs of [A] and [B]:
 
 | Case | [A] | [B] | [C] = [A][B] |
 |------|-----|-----|--------------|
@@ -25,15 +25,15 @@ Slide 70, "Requirements for Concurrent Engineering", gives Table 1.3 with "the c
 
 The deck gives the table and no comment. Read with the [three forms of the matrix](design-matrix.md), it says the following:
 
-- The FRs stay independent all the way to the process only in cases 1, 3 and 4, where [C] is diagonal or triangular.
-- A good product design is not enough. In case 2 the product design is uncoupled and a coupled process design spoils it.
-- Two decoupled designs can make a coupled whole. In case 5 the two triangles point in opposite directions, and their product is full.
+- The FRs stay independent through the process only in cases 1, 3 and 4. In these cases, [C] is diagonal or triangular.
+- A good product design does not suffice by itself. Case 2 has an uncoupled product design, but the coupled process design makes the result coupled.
+- Two decoupled designs can make a coupled result. Case 5 has triangles that point in opposite directions, and their product is full.
 
-The product design and the process design must therefore be judged together, which is the point of the slide's title.
+The designer must judge the product design and the process design together. This rule matches the slide title.
 
 The same table, redrawn in the deck's own notation, is in [its figure node](fig-concurrent-engineering-table.md).
 
-**Deck erratum.** The header of the table prints "[C] = [A] {B]". Read [C] = [A][B]. The slide does not print the chained equation above; it follows from slides 10 and 13.
+**Deck erratum.** The table header prints "[C] = [A] {B]". Read [C] = [A][B]. The slide does not print the chained equation above. The equation follows from slides 10 and 13.
 
 ## Links
 

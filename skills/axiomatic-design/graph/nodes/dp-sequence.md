@@ -2,12 +2,12 @@
 id: dp-sequence
 type: method
 title: DP sequence
-summary: In a decoupled design, set the DPs in the order of the triangular matrix: start with the FR whose row has a single X, then go down row by row.
+summary: Set the DPs in the order of a triangular matrix. Start with the FR whose row has one X, then move down the rows.
 sources: suh-ch10 s12 s22 s66
 skills: axiomatic-decompose axiomatic-review
 ---
 
-A [decoupled design](decoupled-design.md) keeps its FRs independent only when the DPs are set in the right order. For the lower triangular matrix of slide 12 the order can be read from the rows:
+A [decoupled design](decoupled-design.md) keeps its FRs independent only when the designer sets the DPs in a fixed order. The lower triangular matrix on slide 12 gives that order:
 
 ```
 | FR1 |   | A11  0   0  | | DP1 |
@@ -15,15 +15,15 @@ A [decoupled design](decoupled-design.md) keeps its FRs independent only when th
 | FR3 |   | A31 A32 A33 | | DP3 |
 ```
 
-1. Row 1 has one element. Set DP1 so that FR1 is met.
-2. Row 2 holds DP1 and DP2. DP1 is now fixed, so set DP2 so that FR2 is met.
-3. Row 3 holds all three. DP1 and DP2 are fixed, so set DP3 so that FR3 is met.
+1. Row 1 has one X. Set DP1 to meet FR1.
+2. Row 2 has DP1 and DP2. DP1 stays fixed, so set DP2 to meet FR2.
+3. Row 3 has all three DPs. DP1 and DP2 stay fixed, so set DP3 to meet FR3.
 
-The formulas of slide 22 follow the same order. The line for ΔDP2 uses ΔDP1, and the line for ΔDP3 uses ΔDP1 and ΔDP2.
+The formulas on slide 22 use the same order. The line for ΔDP2 uses ΔDP1. The line for ΔDP3 uses ΔDP1 and ΔDP2.
 
-The matrix also shows what a later change costs. A change to DP1 can move FR2 and FR3, so DP2 and DP3 must be set again. A change to DP3 moves nothing else.
+The matrix also shows the cost of a later change. A change to DP1 moves FR2 and FR3, so set DP2 and DP3 again. A change to DP3 moves no other FR.
 
-**Finding the order.** The triangle may be hidden. Rows and columns can be moved freely, because the order in which FRs and DPs are written carries no meaning. Slide 66 does this for the freezer of the [refrigerator](ex-refrigerator.md). With FR12 and DP12 put first, the matrix is lower triangular:
+**Finding the order.** The triangle can stay hidden. A designer can move rows and columns because their written order has no meaning. Slide 66 moves FR12 and DP12 to the first position for the [refrigerator](ex-refrigerator.md) freezer. The matrix then has a lower triangle:
 
 |      | DP12 | DP11 | DP13 |
 |------|------|------|------|
@@ -31,11 +31,11 @@ The matrix also shows what a later change costs. A change to DP1 can move FR2 an
 | FR11 | X    | X    | 0    |
 | FR13 | X    | 0    | X    |
 
-The deck concludes that "the design is a decoupled design." The sequence is DP12 (the air circulation) first. DP11 and DP13 follow in either order, because neither affects the other's FR.
+The deck concludes that "the design is a decoupled design." The sequence starts with DP12, the air circulation. DP11 and DP13 then follow in either order because neither changes the other FR.
 
-When no reordering gives a triangle, the design is [coupled](coupled-design.md).
+If no row and column order gives a triangle, the design is [coupled](coupled-design.md).
 
-The tool searches for the order: `python3 ../../tools/adx.py matrix <file>`.
+The tool finds the order: `python3 ../../tools/adx.py matrix <file>`.
 
 ## Links
 

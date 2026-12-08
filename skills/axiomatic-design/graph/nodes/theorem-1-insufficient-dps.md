@@ -2,21 +2,21 @@
 id: theorem-1-insufficient-dps
 type: theorem
 title: Theorem 1: too few DPs give a coupled design
-summary: When a design has fewer DPs than FRs, it is always coupled. The deck lists this as the first common mistake of designers.
+summary: With fewer DPs than FRs, a design always becomes coupled. The deck calls this count error the first common mistake.
 sources: suh-ch10 s50 s52 s71 s81
 skills: axiomatic-decompose axiomatic-review
 ---
 
-Slide 71 states the theorem as the first of three cases, under the heading "Case 1: Number of DPs < Number of FRs: Coupled Design". The text reads: "When the number of design parameters is less than the number of functional requirements, we always have a coupled design. This is stated as Theorem 1."
+Slide 71 gives the theorem as the first of three cases. The heading states: "Case 1: Number of DPs < Number of FRs: Coupled Design". The text reads: "When the number of design parameters is less than the number of functional requirements, we always have a coupled design. This is stated as Theorem 1."
 
-The deck gives no proof. The [design matrix](design-matrix.md) shows the reason in the smallest case. With two FRs and one DP the matrix has two rows and one column:
+The deck gives no proof. The [design matrix](design-matrix.md) shows the reason in the smallest case. With two FRs and one DP, the matrix has two rows and one column:
 
 |     | DP1 |
 |-----|-----|
 | FR1 | X   |
 | FR2 | X   |
 
-Every change of DP1 moves both FRs. The designer cannot set one of them without the other.
+Every DP1 change moves the two FRs. The designer cannot set one FR without moving the other.
 
 Slide 81 names the same thing as mistake i of the [common mistakes](common-mistakes.md): "Coupling Due to Insufficient Number of DPs (Theorem 1)".
 
@@ -30,7 +30,7 @@ The count of DPs gives three cases in all (slides 71 and 72):
 | more | [redundant](redundant-design.md) |
 | equal | [ideal](ideal-design.md), provided that independence holds |
 
-The first check on any design is therefore a count: one DP for each FR.
+Thus, the first design check is a count. Use one DP for each FR.
 
 ## Links
 

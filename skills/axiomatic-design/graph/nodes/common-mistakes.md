@@ -2,12 +2,12 @@
 id: common-mistakes
 type: pitfall
 title: Common mistakes made by designers
-summary: The deck's closing list of five: too few DPs, a decoupled design that is not recognized, more DPs than FRs, no robust design, and work on symptoms instead of the FRs.
+summary: The deck closes with five mistakes. They cover too few DPs, a missed decoupled design, too many DPs, no robust design, and work on symptoms instead of FRs.
 sources: suh-ch10 s81
 skills: axiomatic-review
 ---
 
-The last slide of the deck is headed "1.8 Common Mistakes Made by Designers" and lists five. The slide is a bare list. Each mistake has a node that gathers what the rest of the deck says about it.
+The final slide has the heading "1.8 Common Mistakes Made by Designers". It lists five mistakes. Each mistake has a node that collects the related facts from the deck.
 
 | No. | Wording of slide 81 | Node |
 |-----|---------------------|------|
@@ -19,13 +19,13 @@ The last slide of the deck is headed "1.8 Common Mistakes Made by Designers" and
 
 The five fall into three groups:
 
-- Mistakes i, ii and iii concern the [Independence Axiom](independence-axiom.md). Two are about the number of DPs and one is about reading the [design matrix](design-matrix.md).
+- Mistakes i, ii and iii concern the [Independence Axiom](independence-axiom.md). Two mistakes concern the DP count. One concerns how a designer reads the [design matrix](design-matrix.md).
 - Mistake iv concerns the [Information Axiom](information-axiom.md).
 - Mistake v concerns the [functional requirements](functional-requirement.md) themselves.
 
-The paper adds mistakes that are made while the first FRs are written. They extend mistake v: [premature detail](premature-detail.md), [how in what](how-in-what.md), [compound FR](compound-fr.md), [narrative restatement](narrative-restatement.md) and [FRs from user requirements](frs-from-user-requirements.md).
+The paper adds mistakes that occur when a designer writes the first FRs. The list expands mistake v: [premature detail](premature-detail.md), [how in what](how-in-what.md), [compound FR](compound-fr.md), [narrative restatement](narrative-restatement.md) and [FRs from user requirements](frs-from-user-requirements.md).
 
-A review of an existing design can use the five as a checklist: count the DPs against the FRs, try to reorder the matrix, look for DPs that no FR needs, compare the system range with the design range, and ask which FR each reported problem belongs to.
+A reviewer can use the five mistakes as a list. Count the DPs against the FRs. Try a new order for the matrix. Find DPs that no FR needs. Compare the system range with the design range. Match each reported problem to one FR.
 
 ## Links
 

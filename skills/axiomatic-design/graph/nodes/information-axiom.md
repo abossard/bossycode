@@ -2,28 +2,28 @@
 id: information-axiom
 type: axiom
 title: Information Axiom (Axiom 2)
-summary: Minimize the information content of the design. Among the designs that satisfy the Independence Axiom, the best one has the highest probability of meeting its FRs.
+summary: Minimize the information content of the design. Among designs that obey the Independence Axiom, the best design gives the highest probability of success for its FRs.
 sources: suh-ch10 s8 s15 s73 s81; homay-2026 p3
 skills: axiomatic-select
 ---
 
 The second axiom reads: "Minimize the information content of the design." (slide 8)
 
-[Information content](information-content.md) is defined through the probability P of satisfying an FR (slide 73):
+[Information content](information-content.md) comes from the probability P that a design meets an FR (slide 73):
 
 ```
 I = log2(1/P) = −log2 P
 ```
 
-A design that always meets its FR has P = 1 and an information content of zero. The less likely the design is to meet the FR, the more information it needs. Minimizing the information content is therefore the same as maximizing the probability of success. The paper says it in those words: the axiom "chooses the best design (i.e., the design with the highest probability of success) among candidate designs (i.e., sets of DPs)" (page 3).
+A design that always meets its FR has P = 1 and an information content of zero. A lower chance of success gives a higher information content. Thus, a low information content gives a high probability of success. The paper states the idea as follows: the axiom "chooses the best design (i.e., the design with the highest probability of success) among candidate designs (i.e., sets of DPs)" (page 3).
 
-The probability comes from two ranges for each FR. The [design range](design-range.md) is the band that the requirement allows. The [system range](system-range.md) is the spread that the chosen design delivers. Their overlap is the [common range](common-range.md), and its share of the system range is P.
+The probability comes from two ranges for each FR. The [design range](design-range.md) is the band of permitted values. The [system range](system-range.md) is the spread from the selected design. Their overlap is the [common range](common-range.md), and its share of the system range equals P.
 
-The deck names two ways to lower the information content: "elimination of bias and reduction of variance" (slide 81). See [bias and variance](bias-and-variance.md) and [robust design](robust-design.md).
+The deck names two ways to lower the information content: "elimination of bias and reduction of variance" (slide 81). Refer to [bias and variance](bias-and-variance.md) and [robust design](robust-design.md).
 
-The axiom is applied after the [Independence Axiom](independence-axiom.md). The first axiom decides which designs are acceptable, and the second axiom ranks the acceptable ones.
+The designer applies this axiom after the [Independence Axiom](independence-axiom.md). The first axiom selects the designs that pass, and the second axiom ranks them.
 
-The deck's worked case is [buying a house](ex-buying-a-house.md): three towns, four FRs, and a total in bits for each town. For the reading in software see [information content in software](sw-information-content.md).
+The deck gives a worked case about [buying a house](ex-buying-a-house.md). It compares three towns, four FRs, and a total in bits for each town. For software, refer to [information content in software](sw-information-content.md).
 
 ## Links
 

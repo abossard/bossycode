@@ -2,14 +2,14 @@
 id: abstraction-level
 type: heuristic
 title: The right level of abstraction
-summary: Formulate at the level that yields independent essential FRs. One level too concrete freezes a solution into the FRs; one level too coarse only repeats the customer's story.
+summary: Set the abstraction level that gives independent essential FRs. Too much detail adds a solution; too little detail only restates the customer need.
 sources: homay-2026 p10 p11 p12
 skills: axiomatic-formulate
 ---
 
-The paper gives abstract thinking the central role in [problem formulation](problem-formulation.md). Abstract thinking attends to the general, superordinate characteristics of a thing. At this stage abstract information is worth more than concrete details, which may become irrelevant once the design has progressed.
+The paper places abstract thinking at the center of [problem formulation](problem-formulation.md). Abstract thinking looks at the general properties of a thing. It leaves details for later. At this level, abstract information matters more than details that can lose value as the design advances.
 
-The question is how far to go. The paper names an error on each side.
+The paper gives one error on each side.
 
 | Level | What happens | Node |
 |-------|--------------|------|
@@ -17,16 +17,16 @@ The question is how far to go. The paper names an error on each side.
 | Right | The needs are decomposed into independent functions, and detailed considerations are deferred. | [essential FR](essential-fr.md) |
 | Too coarse | One FR that merely restates the business narrative, or that mixes the what and the how of the business domain and the functional domain. | [narrative restatement](narrative-restatement.md) |
 
-The paper states the target in one sentence: "The only acceptable level at this stage is the level that results in capturing essential FRs." (page 11) The goal is to decompose the customer attributes into independent FRs, and rephrasing them does not reach it.
+The paper states the target: "The only acceptable level at this stage is the level that results in capturing essential FRs." (page 11) The designer must split the customer attributes into independent FRs. A reworded need does not meet that target.
 
 **Check.**
 
-1. Does the list only repeat the need in other words? Then it is too coarse: decompose it.
-2. Does an FR exist only because of one way of building the system? Then it is too concrete: it is a [derived FR](derived-fr.md), and it will appear later under the DP that causes it.
+1. Does the list only restate the need? The level is too coarse, so split the need into functions.
+2. Does an FR come from one method that builds the system? The level is too concrete. The FR is a [derived FR](derived-fr.md) that comes later under its DP.
 
-**The paper's example.** A flying object needs lift, thrust and maneuver. Landing is left out at this level because it comes from decomposing lift ([flying object](ex-flying-object.md)).
+**The paper's example.** A flying object needs lift, thrust and maneuver. Landing comes later when the designer decomposes lift ([flying object](ex-flying-object.md)).
 
-The paper compares this with identifying fundamental properties in physics and chemistry, such as what makes a substance behave as a fluid whatever it is made of. It cites Suh for the judgment that this step is the most difficult part of the design process.
+The paper compares this work with the study of basic properties in physics and chemistry. It asks what makes a substance act as a fluid, no matter what it contains. Suh calls this step the hardest part of the design process.
 
 ## Links
 

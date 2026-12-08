@@ -2,14 +2,18 @@
 id: sw-related-lenses
 type: bridge
 title: How Axiomatic Design works with the other review skills
-summary: Our reading. The design matrix shows where requirements disturb each other. Ousterhout's information hiding and Grokking Simplicity's actions and calculations explain how an X got there and how to remove it.
+summary: The design matrix shows where FRs change together. Information hiding and action order can show how an X appears and how to remove it.
 sources: bridge
 skills: axiomatic-review axiomatic-design
 ---
 
-This node is our reading. It says how the axiomatic skills hand work to the other skills in this repository. Neither source mentions those books.
+This node gives our reading. It shows how the Axiomatic Design skills pass work to other skills in this repository. Neither source mentions those books.
 
-**Ousterhout: deep modules and information hiding** (`ousterhout-review`). Axiomatic Design says which requirements must stay independent and shows the cells where they do not. It does not say how to shape a module. Ousterhout's lens does. A module that hides a decision behind a small interface turns marks into zeros: its callers depend on the interface, so a change inside cannot disturb their FRs. Three of his terms map onto the matrix.
+**Ousterhout: deep modules and information hiding** (`ousterhout-review`).
+
+Axiomatic Design names the requirements that must stay independent and marks where they fail. It does not state how to shape a module. Ousterhout's lens covers that step. A small interface can hide a decision and turn a mark into 0. A caller changes with the interface, not with the code inside.
+
+Three Ousterhout terms map to the matrix.
 
 | Ousterhout | In the matrix |
 |------------|---------------|
@@ -17,15 +21,19 @@ This node is our reading. It says how the axiomatic skills hand work to the othe
 | Pass-through method, shallow layer | A [DP that no FR needs](mistake-excess-dps.md). |
 | A change that stays local | A column with one mark. |
 
-Hand over to `ousterhout-review` when the review finds an X that travels through an interface, or when a proposed fix adds a module boundary.
+Pass the case to `ousterhout-review` when an X travels through an interface. Do the same when a fix adds a module boundary.
 
-**Grokking Simplicity: actions, calculations and data** (`simplicity-review`). Some coupling travels through time and not through a call. Two features disturb each other when they write the same mutable state or depend on which one runs first, although no interface connects them. A calculation cannot couple this way, because its result depends only on its inputs. An action that two FRs both depend on is a shared DP. The [DP sequence](dp-sequence.md) of a decoupled design is an order that the actions must keep.
+**Grokking Simplicity: actions, calculations and data** (`simplicity-review`).
 
-Hand over to `simplicity-review` when an X exists because of shared state, effect ordering, retries or timing.
+Some coupling travels through time instead of a call. Two features can change each other when they write the same mutable state. They can also change with their run order, even when no interface links them.
 
-**stop-slop.** Each of these skills ends in a report that a person reads. Write it with `stop-slop`.
+A calculation cannot couple in this way because its inputs alone set its result. When two FRs use one action, that action is a shared DP. The [DP sequence](dp-sequence.md) sets the action order for a decoupled design.
 
-The order of work that follows from this: state the FRs ([problem formulation](problem-formulation.md)), fill in and classify the matrix ([reading a design matrix for software](sw-design-matrix.md)), and only then ask the two lenses how to remove a mark. Starting with the lenses improves modules without knowing which requirements they must keep apart.
+Pass the case to `simplicity-review` when shared state, effect order, retries, or timing cause an X.
+
+**stop-slop.** Each skill ends with a report for a reader. Use `stop-slop` to edit that report.
+
+Start by stating the FRs ([problem formulation](problem-formulation.md)). Then fill and classify the matrix ([reading a design matrix for software](sw-design-matrix.md)). After that, ask the two lenses how to remove a mark. A lens can improve a module before the review knows which requirements must stay apart.
 
 ## Links
 

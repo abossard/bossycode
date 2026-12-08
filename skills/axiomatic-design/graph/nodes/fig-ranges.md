@@ -2,24 +2,28 @@
 id: fig-ranges
 type: figure
 title: Figure: design range, system range and common range
-summary: One FR on the horizontal axis. A band marks the values that are accepted, a density curve shows what the design delivers, and the curve's area inside the band is the common range.
+summary: A band marks the permitted values of one FR. A density curve shows the design output. The curve area inside the band is the common range.
 sources: suh-ch10 s17-s19 s73-s75
 skills: axiomatic-select
 ---
 
 ![A density curve of the system range, a band for the design range, and the shaded common range where they overlap](../../visuals/ranges.svg)
 
-The horizontal axis is the value of one FR. The vertical axis is probability density.
+The horizontal axis shows the value of one FR. The vertical axis shows probability density.
 
-- The blue band is the [design range](design-range.md): the values of the FR that the designer accepts. The target sits in the middle of the band.
-- The orange curve is the [system range](system-range.md): how often the chosen design delivers each value.
-- The hatched area under the curve and inside the band is the [common range](common-range.md). Its share of the whole area under the curve is the probability that the design satisfies the FR.
+- The blue band shows the [design range](design-range.md), which holds the permitted FR values. The target sits in the middle of the band.
+- The orange curve shows the [system range](system-range.md), which gives the frequency of each value from the selected design.
+- The hatched area under the curve and inside the band shows the [common range](common-range.md). Its share of the total area gives the probability that the design meets the FR.
 
-Two arrows name the two ways in which a design misses. The bias is the distance from the target to the peak of the curve. The variation is the spread of the curve around its peak; the deck takes it as the square root of the variance. A design gains common range when its bias gets smaller or its variation gets smaller. See [bias and variance](bias-and-variance.md).
+Two arrows name the two ways that a design misses. The bias equals the distance from the target to the curve peak. The variation equals the spread around the peak. The deck takes this spread as the square root of the variance. The common range grows when the bias or the variation gets smaller. Refer to [bias and variance](bias-and-variance.md).
 
-The box on the right gives the formulas that turn the picture into a number. P is the area of the common range divided by the area of the system range, and the [information content](information-content.md) is log2(1 / P) in bits. The area under a density curve is 1, so P is the area of the common range itself.
+The right box gives formulas that turn the picture into a number. P equals the common range area divided by the system range area. The [information content](information-content.md) equals log2(1 / P) in bits. A density curve has an area of 1, so P equals the common range area.
 
-**What is redrawn.** The deck builds this picture in three slides: the design range alone (slide 17), the system range added (slide 18), and the full figure with target, bias, common range and variation (slide 19, shown again on slide 74). This drawing is the full figure. The brackets under the axis are added so that the two ranges can be told apart without colour. The formulas in the box are from slides 73 and 75. The deck's caption says that the design range is treated as a uniform distribution when the common range is determined.
+**What we redraw.** The deck starts the picture with the design range on slide 17. Slide 18 adds the system range, and slide 19 adds the target, bias, common range, and variation. Slide 74 shows the full figure again. This drawing uses the full figure.
+
+The brackets under the axis help a reader tell the two ranges apart without colour.
+
+Slides 73 and 75 give the formulas in the box. The deck caption says that the common range calculation treats the design range as a uniform distribution.
 
 ## Links
 

@@ -2,23 +2,23 @@
 id: ex-refrigerator-door
 type: example
 title: Example: refrigerator door
-summary: The deck shows only a drawing of a vertically hung refrigerator door. In the book the case asks whether access to food and low energy loss stay independent with such a door.
+summary: The deck shows a vertical refrigerator door and gives no text. The book tests whether food access and low energy loss stay independent.
 sources: suh-ch10 s44; suh-2001 ex1.1
 ---
 
 Slide 44 has the title "Example: Refrigerator Door Design" and one drawing with the caption "Figure ex.1.1.a Vertically hung refrigerator door." The deck says nothing more about it.
 
-The slide follows the two slides that define [design](design.md) as an interplay between what we want to achieve and how we want to achieve it. The door is the first object on which the reader can try that split.
+The two earlier slides set [design](design.md) as work between what a person wants and how the system gets it. The door gives the reader the first object for that split.
 
-This case is a different one from the [refrigerator example](ex-refrigerator.md) later in the deck, which is about the freezer and the chiller sections.
+This case differs from the later [refrigerator example](ex-refrigerator.md), which covers the freezer and chiller sections.
 
 ## From the book (not in the deck)
 
-This part is written from memory of Suh 2001, Example 1.1. Check the book before relying on it.
+This text comes from memory of Suh 2001, Example 1.1. Check the book before you use it.
 
-The door has two FRs. FR1 is to provide access to the items stored in the refrigerator. FR2 is to minimize energy loss. The DPs are the vertically hung door (DP1) and the thermal insulation material in the door (DP2).
+The door has two FRs. FR1 gives access to items in the refrigerator. FR2 keeps energy loss low. The DPs are the vertical door (DP1) and the door's thermal insulation material (DP2).
 
-The door is chosen for access, and it also affects energy loss: each time it is opened, the cold air flows out. So DP1 has an effect on FR2. A door that opens upward, as on a chest freezer, lets the cold air stay inside when it is open. With that door, access no longer disturbs energy loss.
+The designer selects the door for access, but the door also changes energy loss. Each opening releases cold air, so DP1 changes FR2. The door on a chest freezer opens upward and keeps cold air inside. That door keeps access independent from energy loss.
 
 ## Links
 

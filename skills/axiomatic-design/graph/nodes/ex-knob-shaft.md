@@ -2,11 +2,13 @@
 id: ex-knob-shaft
 type: example
 title: Example: knob on a shaft
-summary: The deck shows a slotted injection molded knob on a shaft with a milled flat, in two variants, and asks which is the better design. It gives no answer.
+summary: Slides 29 to 31 show a slotted knob on a shaft with a milled flat. They ask which of two designs is better, but give no answer.
 sources: suh-ch10 s29-s31
 ---
 
-Slides 29 and 30 show an injection molded knob that is pressed onto a metal shaft. The end of the shaft has a flat milled on it. The hub of the knob has a slot along its axis. A section through the hub (Section A-A) shows the shaft with its flat inside the ring of the hub, and the slot as a gap in the ring. Two surfaces are labelled A and B. The deck does not say what they are for. The slide asks: "Is this knob a good design or a poor design?"
+Slides 29 and 30 show an injection molded knob on a metal shaft. The shaft end has a milled flat. The knob hub has a slot along its axis. Section A-A shows the flat inside the hub ring and the slot as a ring gap.
+
+Labels A and B mark two surfaces. The deck gives no purpose for them. The slide asks: "Is this knob a good design or a poor design?"
 
 Slide 31 puts two variants side by side and asks: "Which is a better design?"
 
@@ -15,7 +17,7 @@ Slide 31 puts two variants side by side and asks: "Which is a better design?"
 
 The deck gives no answer and names no FRs for the knob.
 
-The slides come shortly after the deck has judged the electrical connector with the [Independence Axiom](independence-axiom.md). That placement suggests how the reader is meant to work: write down the FRs of the knob, name the DP that serves each FR in each variant, and see whether one DP disturbs two FRs. A variant in which this happens is a [coupled design](coupled-design.md). This paragraph is our reading of the placement. The deck does not state it.
+The slides follow the deck's use of the [Independence Axiom](independence-axiom.md) on the electrical connector. For each variant, write the knob FRs and one DP for each FR. Then check whether one DP changes two FRs. If so, that variant is a [coupled design](coupled-design.md). This paragraph states our reading of the placement. The deck does not state this conclusion.
 
 ## Links
 

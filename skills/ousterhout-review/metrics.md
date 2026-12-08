@@ -1,30 +1,35 @@
 # Metric interpretation
 
-Use measurements to locate relationships worth reviewing and to compare a design change. Conformance checks establish a declared rule; diagnostic metrics need interpretation against the boundary's purpose.
+Use measurements to find links worth a review and to compare a design change.
+Conformance checks test a declared rule.
+Diagnostic metrics need judgment against the purpose of the boundary.
 
 ## Select evidence
 
-State the node unit, edge meaning, analyzed scope, and omitted or unresolved relationships. Keep type-only references, runtime imports, possible calls, observed traces, and co-change distinct.
-
-Package-manager graphs can describe workspace components or external packages; they do not automatically reveal internal code boundaries.
-
-For before/after comparison, keep the same scope, grouping, and filters. Explain correspondence when boundaries themselves change.
+State the node unit, edge meaning, scope, and missing links.
+Keep type-only links, runtime imports, possible calls, traces, and co-change separate.
+Package graphs show workspace components or external packages, not internal code boundaries.
+For before-and-after checks, keep the same scope, grouping, and filters.
+Tell how old and new parts map when boundaries change.
 
 ## Read the signals
 
-| Signal | Investigate | Limit |
-|--------|-------------|-------|
-| Dependency rules | A forbidden or required relationship | The rule must come from the intended architecture |
-| Cycles / strongly connected components | Mutual dependencies between intended owners | Function recursion and workflow loops are different questions |
-| Fan-in / fan-out | Direct consumers and dependencies | A useful shared module can legitimately have high fan-in |
-| Reverse reachability | Consumers potentially affected by a supplier change | Reachability is exposure, not a count of required edits |
-| Public interface surface | Concepts, preconditions, ordering, and errors callers must know | Export or parameter count alone does not measure depth |
-| Cohesion / representation leakage | Unrelated responsibilities or details crossing a boundary | Class-specific metrics need an appropriate class/state model |
-| Churn / co-change | Maintenance hotspots and implicit coordination | Bulk commits, generated code, and expected test/schema changes confound it |
-| Function complexity | Branching that makes local behavior harder to reason about | It does not assess module placement or public contracts |
+| Signal | Check | Limit |
+|--------|-------|-------|
+| Dependency rules | A forbidden or mandatory link | The rule must come from the planned architecture |
+| Cycles or strong components | Mutual links between owners | Recursion and workflow loops are separate questions |
+| Fan-in and fan-out | Direct callers and callees | A useful shared module can have high fan-in |
+| Reverse reachability | Callers exposed to a supplier change | Reachability shows exposure, not edit count |
+| Public interface surface | Rules, order, and errors callers must know | Export or parameter count alone misses depth |
+| Cohesion and leaked data | Unrelated duties or details crossing a boundary | Class metrics need a class model |
+| Churn and co-change | Hotspots and hidden coordination | Bulk commits and generated code add noise |
+| Function complexity | Branches that make local code hard to read | It misses module placement and public contracts |
 
-With edges directed from consumer to supplier, follow incoming edges for supplier-change impact. A static graph describes possible relationships under its extraction assumptions, not every runtime execution.
+When edges point from caller to supplier, trace incoming edges for supplier-change impact.
+A static graph shows possible links under its parser rules, not every runtime path.
 
-When tools report CBO, LCOM, instability, or abstractness, inspect their definitions and counting units. Treat undefined cases explicitly. Apply class-based measurements only where that model fits.
+When tools report CBO, LCOM, instability, or abstractness, read their definitions and counting units.
+Mark undefined cases explicitly, and apply class metrics only where a class model fits.
 
-Smaller scores, fewer files, or an extra wrapper alone do not establish improvement. Use thresholds only for justified project rules; report tradeoffs instead of inventing an overall design score.
+Smaller scores, fewer files, or an extra wrapper alone do not prove an improvement.
+Use thresholds only for justified project rules, and report costs instead of inventing one score.

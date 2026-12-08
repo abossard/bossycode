@@ -432,6 +432,127 @@ class Repository(unittest.TestCase):
             with self.subTest(path=os.path.relpath(path, SKILLS)):
                 self.assertEqual(adx.read_input(path), source, "copy tools/adx.py of axiomatic-design over it")
 
+    def test_glossary_is_valid(self):
+        glossary_path = os.path.join(ROOT, "GLOSSARY.md")
+        repo_root = os.path.normpath(os.path.join(SKILLS, ".."))
+        deck = os.path.join(repo_root, ".work", "7956138e737f6cb1e9fb744fcc6c48ef_ch10_axiomatic.pdf")
+        paper = os.path.join(repo_root, ".work", "2605.25735v1.pdf")
+        pdf_texts = None
+        if os.path.isfile(deck) and os.path.isfile(paper):
+            pdf_texts = {"suh-ch10": adx._load_pdf_pages(deck), "homay-2026": adx._load_pdf_pages(paper)}
+        entries, errors = adx.lint_glossary(adx.read_input(glossary_path), pdf_texts=pdf_texts)
+        self.assertEqual(errors, [])
+        self.assertGreaterEqual(len(entries), 50)
+
+    def test_every_skill_copy_of_glossary_is_this_one(self):
+        """Root and each axiomatic skill carry identical copies of GLOSSARY.md."""
+        source = adx.read_input(os.path.join(ROOT, "GLOSSARY.md"))
+        repo_root = os.path.normpath(os.path.join(SKILLS, ".."))
+        targets = [
+            os.path.join(repo_root, "GLOSSARY.md"),
+            os.path.join(SKILLS, "axiomatic-formulate", "GLOSSARY.md"),
+            os.path.join(SKILLS, "axiomatic-decompose", "GLOSSARY.md"),
+            os.path.join(SKILLS, "axiomatic-select", "GLOSSARY.md"),
+            os.path.join(SKILLS, "axiomatic-review", "GLOSSARY.md"),
+        ]
+        for path in targets:
+            with self.subTest(path=os.path.relpath(path, repo_root)):
+                self.assertTrue(os.path.isfile(path), f"{path} is missing")
+                self.assertEqual(adx.read_input(path), source, "copy GLOSSARY.md of axiomatic-design over it")
+
+    def test_skills_docs_and_graph_follow_ste100(self):
+        """All skills, docs, worked examples, and graph nodes pass ASD-STE100 checks."""
+        repo_root = os.path.normpath(os.path.join(SKILLS, ".."))
+        glossary_terms = {e["term"].lower() for e in adx.parse_glossary(adx.read_input(os.path.join(ROOT, "GLOSSARY.md")))}
+        paths = [
+            os.path.join(repo_root, "README.md"),
+            os.path.join(repo_root, "axiomatic", "evals", "README.md"),
+            os.path.join(ROOT, "CORE.md"),
+            os.path.join(ROOT, "GLOSSARY.md"),
+            os.path.join(ROOT, "graph", "MAP.md"),
+            os.path.join(ROOT, "graph", "SCHEMA.md"),
+            os.path.join(SKILLS, "ousterhout-review", "metrics.md"),
+            os.path.join(SKILLS, "ousterhout-review", "visual-design.md"),
+            os.path.join(SKILLS, "stop-slop", "references", "constructions.md"),
+            os.path.join(SKILLS, "stop-slop", "references", "research.md"),
+        ]
+        for skill in sorted(os.listdir(SKILLS)):
+            skill_md = os.path.join(SKILLS, skill, "SKILL.md")
+            if os.path.isfile(skill_md):
+                paths.append(skill_md)
+        paths.extend(example_paths())
+        node_dir = os.path.join(ROOT, "graph", "nodes")
+        for name in sorted(os.listdir(node_dir)):
+            if name.endswith(".md"):
+                paths.append(os.path.join(node_dir, name))
+        for path in paths:
+            with self.subTest(path=os.path.relpath(path, repo_root)):
+                self.assertEqual(adx.ste_lint(adx.read_input(path), glossary_terms=glossary_terms), [])
+
+
+class GlossaryAndSteLint(unittest.TestCase):
+    def test_ste_lint_catches_each_violation(self):
+        cases = [
+            ("dash", "Keep one topic — not two."),
+            ("length", "1. " + " ".join(["word"] * 21) + "."),
+            ("length", " ".join(["word"] * 26) + "."),
+            ("paragraph", " ".join(["Short sentence."] * 7)),
+            ("phrase", "Use this tool in order to check."),
+            ("phrase", "Check files via Python."),
+            ("contraction", "Do not use can't in text."),
+            ("see-ref", "See [design](design.md) for more."),
+            ("word", "The tool provides fast output."),
+            ("tense", "The matrix has been checked."),
+            ("passive", "The file is written to disk."),
+            ("tense", "The server is running now."),
+        ]
+        for expected_kind, sample in cases:
+            with self.subTest(kind=expected_kind, sample=sample[:40]):
+                kinds = [f["kind"] for f in adx.ste_lint(sample)]
+                self.assertIn(expected_kind, kinds, sample)
+
+    def test_ste_lint_allows_clean_ste_quotes_code_and_dates(self):
+        sample = (
+            'Published on 25 May 2026.\n\n'
+            'Suh wrote "Maintain the independence of FRs" on slide 8.\n'
+            'Run `adx.py matrix` to classify a design matrix.\n\n'
+            '```\nHowever, this code block is ignored — even with passive voice.\n```\n'
+        )
+        self.assertEqual(adx.ste_lint(sample, glossary_terms={"design matrix"}), [])
+
+    def test_glossary_lint_catches_bad_entries(self):
+        good = (
+            "# Glossary\n\n"
+            "## Alpha\n\nSources: `suh-ch10 s1`\n\nLinks to [Beta](#beta).\n\n"
+            "## Beta\n\nSources: `homay-2026 p1`\n\nSimple term.\n"
+        )
+        self.assertEqual(adx.lint_glossary(good)[1], [])
+        cases = {
+            "missing Sources line": good.replace("Sources: `suh-ch10 s1`\n\n", ""),
+            "must be suh-ch10 or homay-2026": good.replace("suh-ch10 s1", "bridge"),
+            "outside suh-ch10": good.replace("suh-ch10 s1", "suh-ch10 s99"),
+            "broken glossary anchor": good.replace("#beta", "#missing"),
+            "must point to a term in GLOSSARY.md": good.replace("#beta", "https://example.com"),
+            "duplicate anchor": good + "\n## Alpha\n\nSources: `suh-ch10 s2`\n\nDuplicate.\n",
+            "unapproved word": good.replace("Simple term.", "Provides simple output."),
+        }
+        for expected, text in cases.items():
+            with self.subTest(expected=expected):
+                _, errors = adx.lint_glossary(text)
+                self.assertTrue(any(expected in e for e in errors), (expected, errors))
+
+    def test_cli_glossary_and_stelint_exit_codes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            clean_path = os.path.join(tmp, "clean.md")
+            bad_path = os.path.join(tmp, "bad.md")
+            with open(clean_path, "w", encoding="utf-8") as handle:
+                handle.write("Run the tool now.\n")
+            with open(bad_path, "w", encoding="utf-8") as handle:
+                handle.write("This tool utilizes passive voice — bad.\n")
+            self.assertEqual(run("stelint", clean_path)[0], 0)
+            self.assertEqual(run("stelint", bad_path)[0], 1)
+            self.assertEqual(run("glossary", os.path.join(ROOT, "GLOSSARY.md"))[0], 0)
+
 
 class Cli(unittest.TestCase):
     def test_graph_commands_on_a_temporary_graph(self):

@@ -2,12 +2,12 @@
 id: customer-attribute
 type: concept
 title: Customer attribute (CA)
-summary: What the customer wants from the design, stated in the customer's terms. CAs fill the first domain and are translated into functional requirements.
+summary: A customer attribute states what the customer wants in the customer's words. Customer attributes fill the customer domain and lead to functional requirements.
 sources: suh-ch10 s3 s4 s41; homay-2026 p3
 skills: axiomatic-formulate
 ---
 
-Customer attributes are the content of the first of the [four domains](four-domains.md). The deck's table (slide 4) says what they are in each field:
+Customer attributes form the content of the first of the [four domains](four-domains.md). The deck table on slide 4 gives the content for each field:
 
 | Field | Customer attributes |
 |-------|---------------------|
@@ -18,11 +18,11 @@ Customer attributes are the content of the first of the [four domains](four-doma
 | Systems | attributes desired of the overall system |
 | Business | return on investment (ROI) |
 
-The paper uses the name business domain for the customer domain, and it speaks of customer needs and business needs for the content. The design process starts there. The needs "are captured as customer attributes (CAs)" and are then translated into [functional requirements](functional-requirement.md) in a [solution-neutral](solution-neutral.md) environment, subject to the [input constraints](input-constraint.md) (page 3).
+The paper calls the customer domain the business domain. It uses customer needs and business needs as names for the content. The design process starts there. The needs "are captured as customer attributes (CAs)". The designer then writes them as [functional requirements](functional-requirement.md) in a [solution-neutral](solution-neutral.md) form. The [input constraints](input-constraint.md) set limits on that work (page 3).
 
-The [design process](design-process.md) begins and ends with the CAs. Its first step is to know the customers' needs, and its last step checks whether the finished design meets them (slide 41).
+The [design process](design-process.md) starts and ends with the CAs. The first step finds the customer needs. The last step checks the final design against them (slide 41).
 
-The translation from CAs to FRs is [problem formulation](problem-formulation.md).
+[problem formulation](problem-formulation.md) writes CAs as FRs.
 
 ## Links
 

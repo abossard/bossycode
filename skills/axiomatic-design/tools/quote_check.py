@@ -41,12 +41,24 @@ def normalize(text):
 HEADER = re.compile(r"^\s*(\d+\s+Aydin Homay|A Deep Dive into Axiomatic Design.*\d+)\s*$", re.M)
 
 
+def _raw_pdf_pages(pdf):
+    """Extract raw page strings using pdftotext when installed, else pypdf."""
+    try:
+        whole = subprocess.run(["pdftotext", "-layout", pdf, "-"], capture_output=True, text=True, check=True).stdout
+        raw = [HEADER.sub("", page) for page in whole.split("\f")]
+        if raw and not raw[-1].strip():
+            raw.pop()
+        return raw
+    except FileNotFoundError:
+        import pypdf
+
+        reader = pypdf.PdfReader(pdf)
+        return [HEADER.sub("", page.extract_text() or "") for page in reader.pages]
+
+
 def pages_of(pdf):
-    """Text of each page, 1-based, from pdftotext."""
-    whole = subprocess.run(["pdftotext", "-layout", pdf, "-"], capture_output=True, text=True, check=True).stdout
-    raw = [HEADER.sub("", page) for page in whole.split("\f")]
-    if raw and not raw[-1].strip():
-        raw.pop()
+    """Text of each page, 1-based, from pdftotext or pypdf."""
+    raw = _raw_pdf_pages(pdf)
     pages = {k: normalize(page) for k, page in enumerate(raw, 1)}
     # A sentence can run over a page break: page k also answers for the text that continues on page k + 1.
     spans = {k: normalize(raw[k - 1] + " " + raw[k]) for k in range(1, len(raw))}

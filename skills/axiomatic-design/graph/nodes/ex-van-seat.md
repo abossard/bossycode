@@ -2,15 +2,15 @@
 id: ex-van-seat
 type: example
 title: Example: van seat assembly
-summary: One FR depends on ten linkage lengths: a 340 mm span between front leg and rear latch. The deck sets the usual sensitivity analysis against a robust design that makes the variation of the span zero.
+summary: One FR changes with ten linkage lengths, and the seat span must equal 340 mm. The deck compares the usual sensitivity method with a robust design that sets span change to zero.
 sources: suh-ch10 s53-s56 s81
 ---
 
-A van seat can be removed and installed with a pin and latch mechanism. The deck takes the case from Oh (1997) and points to Example 2.6 of Suh 2001. The drawing of the seat is not in the deck.
+A pin and latch mechanism lets a person remove and install a van seat. The deck takes the case from Oh (1997) and points to Example 2.6 of Suh 2001. The deck does not show the seat drawing.
 
-**The FR (slide 54).** When the seat engages the pins, the distance between the front leg and the rear latch must equal the distance between the pins, which is 340 mm. The linkages of the seat determine this distance, which the deck calls F.
+**The FR (slide 54).** When the seat engages the pins, the front-leg to rear-latch distance must equal the pin distance. That distance is 340 mm. The seat linkages set the distance, which the deck calls F.
 
-**The traditional approach (slide 55).** Under the heading "Traditional SPC Approach to Reliability and Quality" the deck shows the first step of the usual method: analyze the linkage to find how sensitive the error in F is to each length.
+**The traditional approach (slide 55).** Under the heading "Traditional SPC Approach to Reliability and Quality", the deck shows step 1 of the usual method. The step checks how each link length changes the error in F.
 
 | Link | Nominal length (mm) | Sensitivity (mm/mm) |
 |------|---------------------|---------------------|
@@ -25,7 +25,7 @@ A van seat can be removed and installed with a pin and latch mechanism. The deck
 | L56 | 83.00 | 12.06 |
 | L67 | 334.70 | 3.71 |
 
-An error of 1 mm in L56 moves F by about 12 mm. The deck shows only this step (a) of the traditional approach.
+An error of 1 mm in L56 moves F by about 12 mm. The deck shows only step (a) of the traditional method.
 
 **The robust design (slide 56).** The design has one FR and ten DPs, the ten linkages:
 
@@ -34,9 +34,9 @@ F  = f(DP1, DP2, ..., DP10)                                        (e)
 δF = (∂f/∂DPx) δDPx + sum over the other nine i of (∂f/∂DPi) δDPi   (f)
 ```
 
-"What we want to do is to make δF=0." Equation (f) sets one linkage, DPx, apart from the other nine. The deck stops there and does not say how DPx is chosen or used.
+"What we want to do is to make δF=0." Equation (f) sets one linkage, DPx, apart from the other nine. The deck stops there and gives no rule for selecting or using DPx.
 
-With more DPs than FRs this is a [redundant design](redundant-design.md) by the deck's own definition on slide 71. The deck later lists "Having more DPs than the number of FRs" among the common mistakes ([mistake iii](mistake-excess-dps.md)).
+This design has more DPs than FRs, so the deck's definition on slide 71 makes it a [redundant design](redundant-design.md). The deck later lists "Having more DPs than the number of FRs" among the common mistakes ([mistake iii](mistake-excess-dps.md)).
 
 ## Links
 

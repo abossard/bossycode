@@ -2,7 +2,7 @@
 id: ex-face-seal
 type: example
 title: Example: face seal
-summary: The deck asks for the FRs of a face seal and answers only that there are many and that they must be defined in a solution-neutral environment.
+summary: The deck asks for the face-seal FRs. It says only that the seal has many FRs and that solution-neutral wording must state them.
 sources: suh-ch10 s28
 ---
 
@@ -10,11 +10,11 @@ Slide 28 asks: "What are the FRs of a face seal that must isolate the lubricated
 
 It answers in two sentences: "There are many FRs. They must be defined in a solution neutral environment."
 
-The deck lists none of the FRs of the seal. The slide is there for the rule in its last sentence: [functional requirements](functional-requirement.md) are written in a [solution-neutral](solution-neutral.md) environment.
+The deck lists no FRs for the seal. The last sentence states the rule: a designer writes [functional requirements](functional-requirement.md) in a [solution-neutral](solution-neutral.md) setting.
 
-The deck does not explain the term on this slide. The question itself is phrased in that way. It names what the seal must do (isolate the lubricated section from the abrasives outside) and says nothing about how a seal is built.
+The deck does not tell the reader what the term means on this slide. The question uses the rule. It states what the seal must do, but it says nothing about seal construction. The function is to isolate the lubricated section from the abrasives outside.
 
-This is the only place where the deck uses the term. The paper builds a large part of its argument on it.
+The deck uses the term only here. The paper builds much of its argument on the term.
 
 ## Links
 

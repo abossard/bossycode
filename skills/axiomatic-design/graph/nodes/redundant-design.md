@@ -2,12 +2,12 @@
 id: redundant-design
 type: concept
 title: Redundant design
-summary: A design with more DPs than FRs. It may or may not violate the Independence Axiom, and the deck lists having more DPs than FRs as a common mistake.
+summary: A redundant design has more DPs than FRs. It can obey or break the Independence Axiom. The deck treats excess DPs as a common mistake.
 sources: suh-ch10 s56 s71 s72 s81
 skills: axiomatic-decompose axiomatic-review
 ---
 
-Slide 71 defines the term as the second of three cases, under the heading "Case 2: Number of DPs > Number of FRs: Redundant Design". The text reads: "When there are more design parameters than the functional requirements, the design is called a redundant design. A redundant design may or may not violate the Independence Axiom."
+Slide 71 gives the second of three cases under the heading "Case 2: Number of DPs > Number of FRs: Redundant Design". The text reads: "When there are more design parameters than the functional requirements, the design is called a redundant design. A redundant design may or may not violate the Independence Axiom."
 
 Slide 72 gives an example with two FRs and five DPs and refers to "Theorem 3 in Appendix 1-A" of Suh's book. The deck does not print the theorem.
 
@@ -18,16 +18,16 @@ Slide 72 gives an example with two FRs and five DPs and refers to "Theorem 3 in 
 
 The deck adds no comment. The matrix itself shows why the answer is "may or may not":
 
-- DP2 affects only FR2. DP3 and DP5 affect only FR1.
-- DP1 and DP4 affect both FRs.
+- DP2 changes only FR2. DP3 and DP5 change only FR1.
+- DP1 and DP4 change the two FRs.
 
-A designer who holds DP1, DP4 and DP5 fixed and works with DP3 and DP2 has a diagonal matrix. A designer who works with DP1 and DP4 has a full one. Whether the FRs stay independent depends on which DPs are varied and which are held.
+A designer can fix DP1, DP4, and DP5, then work with DP3 and DP2 to get a diagonal matrix. A designer who works with DP1 and DP4 gets a full matrix. The active and fixed DP sets control the independence of the FRs.
 
 The [van seat](ex-van-seat.md) is a redundant design in the deck's own words: "This design has one FR ... This is a function of 10 DPs" (slide 56).
 
-Slide 81 lists "Having more DPs than the number of FRs" as mistake iii of the [common mistakes](common-mistakes.md). See [more DPs than FRs](mistake-excess-dps.md).
+Slide 81 lists "Having more DPs than the number of FRs" as mistake iii among the [common mistakes](common-mistakes.md). Refer to [more DPs than FRs](mistake-excess-dps.md).
 
-The three cases by count are fewer DPs ([Theorem 1](theorem-1-insufficient-dps.md)), more DPs (this node) and equal numbers (the [ideal design](ideal-design.md)).
+The three count cases are fewer DPs ([Theorem 1](theorem-1-insufficient-dps.md)), more DPs (this node), and equal counts (the [ideal design](ideal-design.md)).
 
 ## Links
 

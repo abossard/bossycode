@@ -1,6 +1,7 @@
 # Worked example: buying a house
 
-The deck's example for the Information Axiom (slides 76 to 80), written as the table that `adx info` reads. The node [buying a house](../graph/nodes/ex-buying-a-house.md) explains it.
+This table sets up the presentation's Information Axiom example (slides 76 to 80) for `adx info`.
+The node [buying a house](../graph/nodes/ex-buying-a-house.md) gives the full story.
 
 <!-- adx info best: B -->
 
@@ -26,4 +27,4 @@ Best: B with 1.32 bits (probability of meeting every FR 0.40).
 A cannot meet FR3 Days of good air in a year: its system range and the design range do not overlap.
 ```
 
-The totals are the ones on slide 80 of the deck: infinite for A, 1.32 bits for B and 5.0 bits for C.
+The totals match slide 80 of the presentation: infinite for A, 1.32 bits for B, and 5.0 bits for C.

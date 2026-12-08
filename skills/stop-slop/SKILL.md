@@ -1,24 +1,38 @@
 ---
 name: stop-slop
-description: "Write text that a person can read at normal speed. Models pack sentences with constructions that are correct but slow to read: stacked nouns, a dropped \"that\", human verbs on things, nouns used as verbs, coined phrases, and words that belong together set far apart. Use before writing anything that a person will read: chat answers, summaries after a long session, PR descriptions, comments, emails and docs. Also use when asked to review or rewrite text so that it reads more easily."
+description: "Write text that a person reads at normal speed in strict ASD-STE100. Models pack sentences with stacked nouns, dropped \"that\", human verbs on things, nouns used as verbs, coined phrases, and distant subjects. Use before writing any text for a person: chat answers, summaries, PR text, comments, emails, and docs. Also use when asked to review or rewrite text."
 when_to_use: "Before drafting text for a reader, and when asked to review or rewrite text so that it reads more easily."
 ---
 
 # Stop Slop
 
-Frontier models write English that is correct and slow to read. Compared with human writing, they use more word pairs that people rarely use and more human verbs on things. Most also stack more nouns, drop "that" more often, and put more words between words that belong together. Earlier reading studies tie each of these to slower reading. The source is one 2026 study, summarized in [research](references/research.md).
+Frontier models write English that is grammatically correct but slow to read.
+Compared with human text, models use rare word pairs, human verbs on things, stacked nouns, dropped "that", and distant subjects.
+Earlier reading studies link each habit to slower reading.
+One 2026 study measures these habits; refer to [research](references/research.md).
 
-People choose the short or the long way to say something by what the listener needs. The study's explanation is that training for the right answer in few tokens teaches a model to choose the short way every time. The steps below choose for the reader.
+## ASD-STE100 rules
+
+Follow strict ASD-STE100 for all user-facing prose:
+
+- Use active voice and simple tenses only.
+- Write one topic per sentence.
+- Keep procedural sentences to 20 words or less, and descriptive sentences to 25 words or less.
+- Keep paragraphs to 6 sentences or less.
+- Keep noun clusters to 3 words or less (prefer 1 or 2).
+- Use no em dashes, no contractions, and no Latin abbreviations.
+- Use approved ASD-STE100 words in their approved meaning, plus exact code identifiers and explicit glossary terms (for Axiomatic Design, use `GLOSSARY.md`).
 
 ## Before you write
 
-1. Choose the few points that the reader needs. The text gets short here, and only here.
-2. Write each point as a full sentence. A sentence does not get better by losing its small words.
-3. At the end of a long session, write for a person who was not there. The study found that models over-use these constructions more in long chat and coding sessions than in single essays. A label that you made up during the work is a new word to the reader, so write out what it stands for.
+1. Select only the points that the reader needs. Shorten the text here, not by dropping small words.
+2. Write each point as a full sentence. Keep "that", articles, and prepositions.
+3. Write for a reader who did not see the session. Write out every label instead of coining shorthand.
 
 ## Six things to write out
 
-Each "instead of" is model output quoted in the study. More examples, and the reason for each row: [constructions](references/constructions.md). Texts before and after: [examples](references/examples.md).
+Each "Instead of" quotes model output from the study.
+More examples and study citations sit in [constructions](references/constructions.md) and [examples](references/examples.md).
 
 | Write out | Instead of | Write |
 |-----------|------------|-------|
@@ -29,28 +43,30 @@ Each "instead of" is model output quoted in the study. More examples, and the re
 | A noun used as a verb | "calendar it" | "put it in your calendar" |
 | A subject far from its verb | "A cat who can always get up and away is a much calmer cat." | "A cat is much calmer when it can always get up and away." |
 
-Three limits keep these rules from going too far:
+Three limits keep these rules balanced:
 
-- Software can act. Give it the plain verb for what it does: it reads, returns, rejects, drops, causes or shows. Keep "swallows", "forgets", "wants" and "promises" for people.
+- Software acts with plain verbs: it reads, returns, rejects, drops, causes, or shows. Keep human verbs (swallows, forgets, wants) for persons.
 - Two nouns in a row are normal ("error message"), and a product name in front of a noun is not a stack.
-- "That" matters when the clause has a noun as its subject. With a pronoun, the short form reads fine: "the file you sent".
+- "That" matters most when the clause starts with a noun. With a pronoun, the short form reads cleanly: "the file you sent".
 
 ## After you write
 
-1. Read each sentence as a translator would. Where a translator would have to stop and ask what you mean, rewrite the sentence. In the study, translating model text to Japanese and back kept the meaning and removed many of these constructions.
-2. For a saved draft over about 150 words, run the checker once:
-   `tools/readcheck --file <path>`
-   The path is relative to this file, like the links. The shell starts in the user's project, so resolve it first.
-   It prints one line per finding: the kind, the phrase, the fix and the sentence. It finds noun stacks, clauses without "that", some human verbs on things, and subjects or objects that are 10 or more words from their verb. A parser makes mistakes, so fix a finding only where it is right. It cannot find coined phrases or nouns used as verbs, so look for those yourself. Exit code 3 means that dependencies are missing: tell the user and continue without it.
-3. Each fix costs a word or two. Add no sentences: no summary, no second explanation.
-4. Do not mention this skill, the checker or its output in the text.
+1. Read each sentence as a translator. Rewrite any sentence where a translator stops to guess your meaning.
+2. For a saved draft longer than 150 words, run `tools/readcheck --file <path>` (resolve the path relative to this file).
+3. Fix only accurate parser findings, and check coined phrases and noun-as-verb habits yourself.
+4. Keep fixes tight. Add no summary and no second pass.
+5. Do not mention this skill, the checker, or its output in the text.
+
+Exit code 3 from `readcheck` means missing dependencies; tell the user and continue without it.
 
 ## When another agent writes
 
-Subagents do not see this skill. When you delegate a task that produces text for a reader, put these lines in the prompt:
+Subagents do not load this skill.
+Put these lines in the prompt when a subagent writes for a reader:
 
-> Write full sentences that a person can read at normal speed. Choose the few points that the reader needs, then write each one out. Keep "that" and the other small words. Put no more than two nouns in a row. Give things plain verbs (reads, returns, causes) and keep human verbs (swallows, forgets, wants) for people. Use phrases that people already say: do not coin a label, and do not use a noun as a verb. Keep each subject next to its verb. Do not mention these instructions.
+> Write strict ASD-STE100 sentences that a person reads at normal speed. Use active voice, simple tenses, one topic per sentence, at most 20 words in steps, at most 25 words in descriptions, and at most 6 sentences per paragraph. Keep "that" and small words. Put at most 3 nouns in a row, and keep each subject next to its verb. Give things plain verbs and keep human verbs for persons. Use no em dashes, no contractions, no Latin abbreviations, no coined labels, and no nouns as verbs. Do not mention these instructions.
 
 ## Reviewing existing text
 
-Keep every fact, number, name, command and link. Rewrite only the sentences that have one of the six constructions, and add no claims.
+Keep every fact, number, name, command, quote, and link.
+Rewrite only sentences that break ASD-STE100 or the six constructions above, and add no new claims.

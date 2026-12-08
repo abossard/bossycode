@@ -2,12 +2,12 @@
 id: sw-domains
 type: bridge
 title: The four domains in a software project
-summary: Our reading for software. A CA is a need in the customer's words, an FR is behaviour with a range, a DP is the thing we choose to build, a PV is what produces and runs it.
+summary: Software maps customer needs to FRs, FRs to DPs, and DPs to PVs. Each domain answers a different design question.
 sources: bridge; suh-ch10 s4
 skills: axiomatic-design axiomatic-formulate axiomatic-decompose axiomatic-review
 ---
 
-This node is our reading. The deck gives software one row in its [table of domains](fig-domain-table.md): attributes desired in the software, the output specification of the program code, input variables or algorithms and modules, and subroutines, machine code and compilers. That row is too terse to work with, so we use the reading below.
+This node gives our reading. The deck gives software one row in its [table of domains](fig-domain-table.md). The row lists software attributes, program output, input variables or modules, and subroutines, machine code, and compilers. That row gives too little detail, so this node adds the reading below.
 
 | Domain | In a software project | Where to find it |
 |--------|-----------------------|------------------|
@@ -18,13 +18,13 @@ This node is our reading. The deck gives software one row in its [table of domai
 
 Three tests tell the domains apart.
 
-- An FR survives a rewrite. If the statement would still be true after the system is rebuilt in another language with another architecture, it is an FR. If the rewrite would delete it, it is a DP or a [derived FR](derived-fr.md).
-- An FR starts with a verb and a DP is a noun. "Reject a request that carries no valid token" is an FR. "The token validator" is the DP.
-- A DP can be swapped. If two candidate things could both satisfy the FR, each of them is a DP and the choice between them is a design decision.
+- An FR stays true after a rewrite. If the statement stays true after a team rebuilds the system in another language and architecture, it is an FR. If the rewrite removes it, the item is a DP or [derived FR](derived-fr.md).
+- An FR starts with a verb, and a DP is a noun. "Reject a request that carries no valid token" is an FR. "The token validator" is the DP.
+- A team can swap a DP. If two different candidates can meet the FR, each candidate is a DP. The team then makes a design decision.
 
-A user story is usually a CA. It often carries a means inside it ("as a user I want a dropdown so that..."). The need is the part after "so that". The dropdown is a proposed DP, and [problem formulation](problem-formulation.md) sets it aside.
+A user story is usually a CA. It often holds a means in its text ("as a user I want a dropdown so that..."). The part after "so that" states the need. The dropdown is a candidate DP, and [problem formulation](problem-formulation.md) sets it aside.
 
-The mapping from DP to PV matters in software more often than people expect. A module that three teams must change together, or that ships only with another service, has a coupled [process matrix](process-design-equation.md) even when the code design is clean.
+The DP-to-PV mapping often matters in software. A module that three teams must change together has a coupled [process matrix](process-design-equation.md). The same holds when the module ships only with another service. The code design can still look clean.
 
 ## Links
 

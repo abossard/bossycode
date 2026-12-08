@@ -1,10 +1,10 @@
 # Constructions that slow a reader
 
-Six constructions that frontier models use more often than people do. Each example is model output quoted in Clark, Martin & Mahowald (2026, [arXiv:2610.29162](https://arxiv.org/abs/2610.29162)), with the model and the setting. The rewrites are ours. Sources and limits are in [research](research.md).
+Six constructions that frontier models use more often than persons do. Each example is model output quoted in Clark, Martin & Mahowald (2026, [arXiv:2610.29162](https://arxiv.org/abs/2610.29162)), with the model and the setting. The rewrites are ours. Sources and limits are in [research](research.md).
 
 ## 1. Unusual word pairs
 
-Two words in a row that people rarely put together. Often the pair is a label or a compound that the model coined.
+Two words in a row that persons rarely put together. Often the pair is a label or a compound that the model coined.
 
 A reader predicts the next word, and reading time grows as a word gets harder to predict (Levy 2008; Smith & Levy 2013). All nine frontier and near-frontier models used rare sequences of words more often than human text does.
 
@@ -14,7 +14,7 @@ A reader predicts the next word, and reading time grows as a word gets harder to
 | "it's the part most internet advice glosses over" (Fable 5, chat) | "most advice on the internet skips this part" |
 | "the existing xfailed lazy-intermediate Lookup behavior" (GPT-5.6 Terra, coding) | Name the test and say in a clause what it does. |
 
-Use the phrase that people already say for the thing. When no such phrase exists, spend a clause on it. `readcheck` does not measure this: it needs a large reference corpus.
+Use the phrase that persons already say for the thing. When no such phrase fits, spend a clause on it. `readcheck` does not measure this: it needs a large reference corpus.
 
 ## 2. Human verbs on things
 
@@ -47,9 +47,9 @@ Put the verb next to its subject and the object next to its verb. Move a long co
 
 ## 4. Noun stacks
 
-Three or more nouns in a row, where each one modifies a later one.
+Three or more nouns in a row, where each noun changes the meaning of a later noun.
 
-The reader has to work out which noun belongs to which, as in the headline "Squad Helps Dog Bite Victim". New compounds disrupt reading (Staub et al. 2007; Cohen & Staub 2014). Most frontier models stacked more nouns than human text.
+The reader must work out which noun belongs to which, as in the headline "Squad Helps Dog Bite Victim". New compounds disrupt reading (Staub et al. 2007; Cohen & Staub 2014). Most frontier models stacked more nouns than human text.
 
 | Instead of | Write |
 |------------|-------|
@@ -63,7 +63,7 @@ Say how the nouns relate, with "of", "for" or a clause. Two nouns in a row are n
 
 An object relative clause with no "that" or "which" in front of it.
 
-Object relative clauses are harder than subject relative clauses (Staub 2010). The gap is smaller for frequent forms, such as a clause with a pronoun as its subject (Reali & Christiansen 2007). Speakers add an optional "that" where the next words are hard to predict (Levy & Jaeger 2007; Jaeger 2010). Frontier models used the form without "that" more often than paraphrases of their own text, and the form with "that" less often.
+Object relative clauses are harder than subject relative clauses (Staub 2010). The gap is smaller for frequent forms, for example a clause with a pronoun as its subject (Reali & Christiansen 2007). Speakers add an optional "that" where the next words are hard to predict (Levy & Jaeger 2007; Jaeger 2010). Frontier models used the form without "that" more often than paraphrases of their own text, and the form with "that" less often.
 
 | Instead of | Write |
 |------------|-------|
@@ -74,7 +74,7 @@ Add "that" when the clause has a noun as its subject. With a pronoun the short f
 
 ## 6. Nouns used as verbs
 
-A word that people use as a noun, used as a verb for the occasion.
+A word that persons use as a noun, used as a verb for the occasion.
 
 Changing a word's part of speech makes the reader re-evaluate the sentence (Thierry et al. 2008). Frontier models did this more often than paraphrases of their own text.
 

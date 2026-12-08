@@ -1,51 +1,76 @@
 # Axiomatic Design on one page
 
-The shared terms of the five axiomatic skills. Each term links to its node in the [knowledge graph](graph/INDEX.md), where the sources are cited by slide and page.
+This page summarizes the shared terms of the five axiomatic skills.
+Every permitted Axiomatic Design term is in [GLOSSARY.md](GLOSSARY.md).
+Each link below opens its note in the [knowledge graph](graph/INDEX.md), with slide and page sources.
 
 ## What and how
 
-[Design](graph/nodes/design.md) is the interplay between what we want to achieve and how we achieve it. The work passes through [four domains](graph/nodes/four-domains.md), and each one is the "how" of the one before it.
+[Design](graph/nodes/design.md) is the back-and-forth work between what we want to get and how we get it.
+The work moves across [four domains](graph/nodes/four-domains.md).
+Each domain on the right is the "how" for the domain to its left.
 
 | Domain | Holds | In software ([our reading](graph/nodes/sw-domains.md)) |
-|--------|-------|-------------|
+|--------|-------|--------------------------------------------------------|
 | Customer | [CA](graph/nodes/customer-attribute.md): what the customer wants | A need in the customer's words |
-| Functional | [FR](graph/nodes/functional-requirement.md): what the design must do | Behaviour seen from outside, with a range |
-| Physical | [DP](graph/nodes/design-parameter.md): what is chosen so that the FR holds | A module, interface, data structure, algorithm or setting |
-| Process | [PV](graph/nodes/process-variable.md): what produces the DP | Code, pipeline, infrastructure, owning team |
+| Functional | [FR](graph/nodes/functional-requirement.md): what the design must do | External behavior with a design range |
+| Physical | [DP](graph/nodes/design-parameter.md): what you select for one FR | A module, interface, data structure, algorithm, or setting |
+| Process | [PV](graph/nodes/process-variable.md): what makes the DP | Code, pipeline, infrastructure, or owning team |
 
-- An **FR** starts with a verb, holds one function, names no means, and carries a [design range](graph/nodes/design-range.md): the bounds within which it counts as satisfied. The FRs of one level are a minimum set and are independent of each other.
-- A **DP** is a noun: the thing chosen for one FR. Each FR gets one DP.
-- A [constraint](graph/nodes/constraint.md) bounds the acceptable solutions and gets no DP. An input constraint comes with the task. A system constraint comes from a DP chosen earlier.
-- An [essential FR](graph/nodes/essential-fr.md) is on the first level. It comes straight from the needs, before any solution exists, and a person confirms it ([human gate](graph/nodes/human-gate.md)). A [derived FR](graph/nodes/derived-fr.md) is on a lower level and exists because of a chosen DP.
+- An **FR** starts with a verb, holds one function, names no solution, and carries a [design range](graph/nodes/design-range.md). The FRs at one level form a minimum independent set.
+- A **DP** is a noun that answers one FR. Give each FR one DP.
+- A [constraint](graph/nodes/constraint.md) limits permitted solutions and gets no DP. An input constraint comes with the task. A system constraint comes from an earlier DP.
+- An [essential FR](graph/nodes/essential-fr.md) sits on the first level before any solution. A person confirms it ([person approval](graph/nodes/human-gate.md)). A [derived FR](graph/nodes/derived-fr.md) sits on a lower level and comes from a selected DP.
 
 ## Axiom 1: keep the FRs independent
 
-Write the [design matrix](graph/nodes/design-matrix.md) with FRs as rows and DPs as columns. Put an X where a change to that DP can push that FR out of its range, and a 0 elsewhere.
+Write the [design matrix](graph/nodes/design-matrix.md) with FRs as rows and DPs as columns.
+Put an `X` where a change to that DP can push that FR out of its design range, and `0` elsewhere.
 
 | Form | Class | Meaning |
 |------|-------|---------|
-| Diagonal | [uncoupled](graph/nodes/uncoupled-design.md) | Each DP sets its own FR. Any order works. Acceptable. |
-| Triangular | [decoupled](graph/nodes/decoupled-design.md) | Independent when the DPs are set in one [sequence](graph/nodes/dp-sequence.md). Acceptable, and the sequence must be recorded. |
-| Anything else | [coupled](graph/nodes/coupled-design.md) | Setting one FR disturbs another. Violates the axiom. |
+| Diagonal | [uncoupled design](graph/nodes/uncoupled-design.md) | Each DP sets its own FR. Any order works. Permitted. |
+| Triangular | [decoupled design](graph/nodes/decoupled-design.md) | Independent when you set the DPs in one fixed order. Permitted when you record the order. |
+| Anything else | [coupled design](graph/nodes/coupled-design.md) | Setting one FR changes another. Breaks the axiom. |
 
-Fewer DPs than FRs is always coupled ([Theorem 1](graph/nodes/theorem-1-insufficient-dps.md)). More DPs than FRs is [redundant](graph/nodes/redundant-design.md). Equal numbers with independence is [ideal](graph/nodes/ideal-design.md).
+Fewer DPs than FRs always gives a coupled design ([Theorem 1](graph/nodes/theorem-1-insufficient-dps.md)).
+More DPs than FRs gives a [redundant design](graph/nodes/redundant-design.md).
+Equal counts with independence give an [ideal design](graph/nodes/ideal-design.md).
 
-## Axiom 2: minimize the information content
+## Axiom 2: minimize information content
 
-For each FR compare the design range with the [system range](graph/nodes/system-range.md): what the chosen design delivers, as a distribution. The probability P of success is the share of the system range inside the design range. The [information content](graph/nodes/information-content.md) is `I = log2(1/P)` bits, summed over independent FRs. Among designs that pass Axiom 1, the one with the fewest bits is best. No overlap means infinite bits: the design cannot work.
+For each FR, compare the design range with the [system range](graph/nodes/system-range.md) that the candidate delivers.
+The probability `P` of success is the share of the system range inside the design range.
+The [information content](graph/nodes/information-content.md) is `I = log2(1 / P)` bits, summed over independent FRs.
+Among designs that obey Axiom 1, the candidate with the fewest bits is best.
+Zero overlap gives infinite bits, so the design cannot work.
 
 ## Zigzagging
 
-[Zigzag](graph/nodes/zigzagging.md) between the domains: choose the DPs for one level of FRs, check the matrix, and only then write the next level of FRs, which follow from the chosen DPs. Check the matrix at every level.
+[Zigzag](graph/nodes/zigzagging.md) between the domains.
+Select the DPs for one level of FRs, check the design matrix, and then write the next level of derived FRs.
+Check the design matrix at every level.
 
-## Answering a person
+## Writing rules for answers
 
-Lead with the answer to what was asked, in the person's own words for things, and at the length that the question deserves. The method is how you got there. Keep its terms (FR, DP, bits, the names of the tests) out of the answer unless the person uses them or needs them to check your work. Put the matrix, the tool's output or the full record after the answer, or in the file that was asked for, and leave no other file behind.
+Write every answer in strict ASD-STE100: active voice, simple tenses, short sentences, and no em dashes.
+Use only terms from [GLOSSARY.md](GLOSSARY.md) as Axiomatic Design exceptions.
+Lead with the answer in the person's own words.
+Keep method terms (`FR`, `DP`, `bits`) out of the primary answer unless the person uses them or needs them to check your work.
+Put the design matrix, tool output, or full record after the answer, or in the file that the person asked for.
 
-A person who asks about their own design needs evidence from their own files. Cite a slide or a page only when the person asked about the theory, because they cannot open a slide that you name.
-
-When you do explain the theory, keep the voices apart. A statement about it comes from a node and carries that node's citation, such as "deck, slide 22" or "Homay 2026, page 8". A node of type `bridge` is this repository's reading for software, so present it as ours. Where the sources are silent, say so.
+A person who asks about their own design needs evidence from their own files.
+Cite a slide or page only when the person asks about the theory.
+When you answer about the theory, keep the sources apart from our software notes (`bridge` type).
+When the sources give no answer, tell the person that.
 
 ## Tool
 
-`python3 tools/adx.py` next to this file: `matrix` classifies a design matrix, `info` computes bits, `frlint` asks questions about FR statements, `graph search <words>` and `graph neighbors <id>` look things up in the graph. Each reads Markdown tables, so a table in a design document is also the tool's input.
+Run `python3 tools/adx.py` next to this file:
+
+- `matrix`: classify a design matrix and find the DP sequence.
+- `info`: calculate information content in bits.
+- `frlint`: check FR statements for missing bounds or hidden solutions.
+- `stelint`: check Markdown files against ASD-STE100 rules.
+- `glossary`: check `GLOSSARY.md` anchors, citations, and ASD-STE100 rules.
+- `graph search <words>` and `graph neighbors <id>`: query the knowledge graph.

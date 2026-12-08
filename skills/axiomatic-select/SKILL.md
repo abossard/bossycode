@@ -1,26 +1,41 @@
 ---
 name: axiomatic-select
-description: Choose between candidate designs with the Information Axiom. For each requirement compare the range that is acceptable with the range that each candidate delivers, and prefer the candidate with the least information content in bits. Use when comparing libraries, vendors, architectures, configurations or plans against requirements with tolerances, service levels or budgets, when a decision needs more than a list of pros and cons, or when the user asks which option is most likely to meet the requirements.
+description: Select from candidate designs with the Information Axiom. For each functional requirement, compare the design range with each candidate system range and select the candidate with the lowest information content in bits. Use when comparing libraries, vendors, architectures, settings, or plans against tolerances, service levels, or budgets, or when the user asks which option is most likely to meet all requirements.
 ---
 
 # Select with the Information Axiom
 
-You know the method. These are the moves that get skipped without a reminder.
+Do these five steps in order:
 
-1. **One row per requirement with its acceptable range.** Ask for a missing range. Mark one you had to assume.
-2. **Label where each candidate's range comes from:** `measured` (own test, own load), `stated` (vendor or author) or `estimated`.
-3. **Set aside a coupled candidate,** or say that its total understates the difficulty. Bits add only for independent requirements.
-4. **Compute with the tool, not by hand:** `python3 tools/adx.py` (path relative to this file; resolve it first, the shell starts in the user's project), as `adx.py info <file>`.
+1. **List one row per FR with its design range.** Ask for any missing design range, and mark every assumed range.
+2. **Label the evidence source for each candidate range.** Use `measured` (own test, own load), `stated` (vendor or author), or `estimated`.
+3. **Set aside coupled candidates.** If you keep one, tell the user that its total understates the risk because bits add only for independent FRs.
+4. **Calculate with the tool, not by hand.** Run `python3 tools/adx.py info <file>` (resolve the path relative to this file).
+5. **Select the winner and list reversal thresholds.** Use no weights. Name the second-best option, the costliest FR, and every `stated` or `estimated` cell that reverses the rank.
 
-   ```markdown
-   | FR              | Design range | A           | B        | Evidence             |
-   |-----------------|--------------|-------------|----------|----------------------|
-   | Render time (s) | <= 3         | N(2.4, 0.5) | 0.8..4.0 | A measured, B stated |
-   ```
+Use this Markdown table format for `adx.py info`:
 
-   Ranges: `a..b` (read as uniform), `<= x`, `>= x`, `x +/- t`, `N(mean, sd)`. Use `N` or a measured share for anything with a long tail.
-5. **Decide and say what would change the decision.** Fewest bits wins. No overlap on one requirement rules a candidate out. Use no weights. Then name the runner-up, the requirement that costs the winner most, and each `stated` or `estimated` cell that would reverse the ranking, with the value at which it does.
+```markdown
+| FR              | Design range | A           | B        | Evidence             |
+|-----------------|--------------|-------------|----------|----------------------|
+| Render time (s) | <= 3         | N(2.4, 0.5) | 0.8..4.0 | A measured, B stated |
+```
 
-Answer first, in the person's own words: which option, how likely it is to meet everything, and what could reverse it. Give probabilities; mention bits only if the person uses them. Put the table after the answer.
+Supported range formats: `a..b` (uniform), `<= x`, `>= x`, `x +/- t`, and `N(mean, sd)`.
+Use `N(mean, sd)` or a measured share for values with a long tail.
+Fewest bits wins, and zero overlap on one FR removes a candidate.
 
-A worked choice: [rendering invoices](examples/select-invoice-renderer.md).
+## Writing rules
+
+Write all output text in strict ASD-STE100:
+
+- Use active voice, simple tenses, and one topic per sentence.
+- Keep procedural sentences to 20 words or less, and descriptive sentences to 25 words or less.
+- Keep paragraphs to 6 sentences or less, and noun clusters to 3 words or less.
+- Use no em dashes, no contractions, and no Latin abbreviations.
+- Use only approved ASD-STE100 words, with [GLOSSARY.md](GLOSSARY.md) as the only list of permitted Axiomatic Design terms.
+- Answer first in the person's own words: which option wins, its overall probability, and what reverses the decision. Give probabilities, and mention bits only when the person uses them.
+- Put the table after the answer, and leave no extra files.
+- For saved files, run `python3 tools/adx.py stelint <file>`.
+
+Worked example: [rendering invoices](examples/select-invoice-renderer.md).

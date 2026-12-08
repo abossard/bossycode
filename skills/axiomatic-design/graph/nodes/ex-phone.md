@@ -2,7 +2,7 @@
 id: ex-phone
 type: example
 title: Example: phone and mobile phone
-summary: A phone has two essential FRs, receive a call and make a call. Mobility is a third that a new technology added. Writing the medium into the FRs is the paper's model of a bad formulation.
+summary: A phone has two essential FRs: receive a call and make a call. Mobility adds a third essential FR. The transmission medium belongs outside the FRs.
 sources: homay-2026 p10
 skills: axiomatic-formulate
 ---
@@ -14,22 +14,22 @@ The paper uses the phone twice.
 1. Receive a call.
 2. Make a call.
 
-"If a device does not satisfy both FRs, it cannot be categorized as a phone." This is the [non-substitutability test](non-substitutability-test.md) applied.
+"If a device does not satisfy both FRs, it cannot be categorized as a phone." This statement applies the [non-substitutability test](non-substitutability-test.md).
 
-**As a case of creativity.** Advances in the transmission medium, above all the adoption of electromagnetic waves, added a third essential FR:
+**As a case of creativity.** Progress added a third essential FR, especially through the use of electromagnetic waves:
 
 3. Mobility.
 
-With it the phone became a mobile phone. The paper takes this as a case in which [creativity](creativity.md) yields a truly new essential FR. The original FRs remain, as a subset of the larger set.
+With this FR, the phone became a mobile phone. The paper calls this a case where [creativity](creativity.md) adds a new essential FR. The original FRs remain as a subset of the larger set.
 
-**As a case of bad formulation.** A designer who wants to design a mobile phone might rewrite the first two FRs as "receive a call over electromagnetic waves" and "make a call over electromagnetic waves". The paper lists what is wrong with these statements:
+**As a case of bad formulation.** A designer can rewrite the first two FRs for a mobile phone as "receive a call over electromagnetic waves" and "make a call over electromagnetic waves". The paper lists four errors in these statements:
 
-- They move a contingent design choice, the transmission medium, into the functional domain ([how in the what](how-in-what.md)).
-- They constrain the solution space too early.
+- They move the transmission medium into the functional domain ([how in the what](how-in-what.md)). The medium is a contingent choice.
+- They limit the solution space too early.
 - They put more than one FR into one statement ([compound FR](compound-fr.md)).
-- They hide the more general essential FRs that define the phone and the mobile phone.
+- They hide the more general essential FRs that set the phone and the mobile phone.
 
-Note how the paper treats the same technology in the two cases. Electromagnetic waves made a new FR possible (mobility). The waves themselves stay out of every FR.
+The paper treats the same technology differently in the two cases. Electromagnetic waves made a new FR, mobility, possible. The writer keeps the waves out of every FR.
 
 ## Links
 

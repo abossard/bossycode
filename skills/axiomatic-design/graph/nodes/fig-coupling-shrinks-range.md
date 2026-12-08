@@ -2,20 +2,24 @@
 id: fig-coupling-shrinks-range
 type: figure
 title: Figure: one change moves two system ranges
-summary: Two density plots. When a change moves the system range of FR1 into its design range, it also moves the system range of FR2 out of its own.
+summary: One DP change moves the system range of FR1 into its design range. The same change moves the system range of FR2 out of its design range.
 sources: suh-ch10 s21 s22
 skills: axiomatic-review
 ---
 
 ![Two plots: the system range of FR1 moves into its design range while the system range of FR2 moves out of its design range](../../visuals/coupling-range.svg)
 
-Each plot is one FR, drawn as in [the ranges figure](fig-ranges.md): a band for the design range and a curve for the system range. A dashed curve is the system range before the change and a solid curve is the system range after it.
+Each plot shows one FR and uses the form in [the ranges figure](fig-ranges.md). A band shows the design range, and a curve shows the system range. A dashed curve shows the range before the change. A solid curve shows the range after the change.
 
-In the left plot the designer changes a DP to repair FR1. The system range moves left into the design range, and FR1 gains a common range. In the right plot the same DP also acts on FR2. Its system range was partly inside the design range, and the change pushes it out. FR2 loses its common range.
+In the left plot, the designer changes a DP to repair FR1. The system range moves left into the design range, and FR1 gains a common range. In the right plot, the same DP changes FR2. Its system range starts partly inside the design range. The DP change moves it out, and FR2 loses its common range.
 
-This is what a [coupled design](coupled-design.md) does: one DP acts on two FRs, so an adjustment that helps one FR harms the other. The designer is left with less room to satisfy both, which is the deck's claim that [coupling shrinks the design range](coupling-shrinks-design-range.md).
+This is what a [coupled design](coupled-design.md) does. One DP changes two FRs, so a change that helps one FR harms the other. The designer then has less room to meet the two FRs. The deck calls this result [coupling shrinks the design range](coupling-shrinks-design-range.md).
 
-**What is redrawn.** Slide 21 of the deck shows the two plots under the heading "If FRs are not independent from each other, the following situation may exist." It marks the movement with one arrow on each curve: a black arrow toward the design range for FR1 and a red arrow away from it for FR2. The deck does not explain the arrows in words; the reading above is ours and agrees with the heading of slide 22. This drawing shows each curve before and after the change, so that the movement can be seen without the arrows, and adds the two lines of result under the plots.
+**What is redrawn.** Slide 21 shows the two plots under the heading "If FRs are not independent from each other, the following situation may exist."
+
+Each curve has one arrow. A black arrow points toward the design range for FR1. A red arrow points away from the design range for FR2.
+
+The deck gives no words for the arrows. The reading above states our view and agrees with the heading of slide 22. This drawing shows each curve before and after the change, so the reader can see the movement. The drawing also adds two result lines under the plots.
 
 ## Links
 

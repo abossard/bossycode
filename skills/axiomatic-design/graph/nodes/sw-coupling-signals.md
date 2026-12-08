@@ -2,12 +2,12 @@
 id: sw-coupling-signals
 type: bridge
 title: Signs of coupling in code
-summary: Our reading for software. Symptoms that suggest a coupled design, the matrix pattern behind each, and the kind of change that removes it. A sign is a reason to fill in the matrix, not a finding.
+summary: Software signs can point to a coupled design. Use each sign to prompt a design matrix, then base the finding on evidence.
 sources: bridge
 skills: axiomatic-review
 ---
 
-This node is our reading. The deck lists five [common mistakes](common-mistakes.md) and the paper adds mistakes in the first FRs. The table says where each one tends to show in a codebase. Treat a sign as a prompt to fill in the [design matrix](sw-design-matrix.md). The matrix, with evidence for each mark, is the finding.
+This node gives our reading. The deck lists five [common mistakes](common-mistakes.md), and the paper adds mistakes in the first FRs. The table shows where each mistake can appear in code. Treat a sign as a prompt to fill the [design matrix](sw-design-matrix.md). The matrix and its evidence form the finding.
 
 | Sign in the code or the history | Pattern in the matrix | Source idea | Change that removes it |
 |---------------------------------|-----------------------|-------------|------------------------|
@@ -22,7 +22,7 @@ This node is our reading. The deck lists five [common mistakes](common-mistakes.
 | Two features write the same mutable state, or one depends on when the other runs. | An X that no interface shows. | [Coupled design](coupled-design.md) | Give the state one owner. See [related lenses](sw-related-lenses.md). |
 | A requirement names a technology, so every design has to contain it. | An FR that is really a DP. | [How inside what](how-in-what.md) | Restate the FR. Keep the technology as a candidate DP or as an input constraint. |
 
-Two cautions. Shared code is not coupling when the FRs that use it cannot disturb each other through it: a pure function with a stable contract is a 0, not an X. And a decoupled design is acceptable. Reordering work is cheaper than restructuring code, so check for a triangle before proposing a redesign.
+Two cautions apply. Shared code does not cause coupling when FRs cannot change each other through it. A pure function with a stable contract gives a 0, not an X. A decoupled design obeys the Independence Axiom when the DPs follow its order. Reordering work costs less than restructuring code, so check for a triangle before a redesign.
 
 ## Links
 

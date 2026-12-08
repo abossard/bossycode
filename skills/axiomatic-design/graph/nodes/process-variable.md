@@ -2,13 +2,13 @@
 id: process-variable
 type: concept
 title: Process variable (PV)
-summary: How a DP is produced. PVs are the key variables in the process domain that characterize the process that can generate the specified DPs.
+summary: A process variable is a primary variable in the process domain. It makes or controls one or more DPs.
 sources: suh-ch10 s4 s7 s13
 ---
 
-The deck defines the term on slide 7: "Process variables (PVs) are the key variables (or other equivalent term in the case of software design, etc.) in the process domain that characterizes the process that can generate the specified DPs."
+The deck gives the term on slide 7: "Process variables (PVs) are the key variables (or other equivalent term in the case of software design, etc.) in the process domain that characterizes the process that can generate the specified DPs."
 
-PVs fill the last of the [four domains](four-domains.md). In this last step the [design parameters](design-parameter.md) are the what and the PVs are the how.
+PVs fill the last of the [four domains](four-domains.md). In this last step, the [design parameters](design-parameter.md) state what, and the PVs state how.
 
 The deck's table (slide 4) says what PVs are in each field:
 
@@ -27,7 +27,7 @@ The relation between DPs and PVs has its own equation, the [process design equat
 {DPs} = [B] {PVs}
 ```
 
-The product and the process must fit together. The [concurrent engineering matrix](concurrent-engineering-matrix.md) joins the two equations and shows which pairs of product design and process design keep the FRs independent.
+The product and the process must fit together. The [concurrent engineering matrix](concurrent-engineering-matrix.md) joins the two equations. It shows which product and process design pairs keep the FRs independent.
 
 ## Links
 

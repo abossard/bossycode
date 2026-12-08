@@ -2,22 +2,22 @@
 id: mistake-symptoms-not-cause
 type: pitfall
 title: Mistake v: symptoms instead of cause
-summary: The designer treats what goes wrong with a design instead of asking which FR it should satisfy. The deck's answer is to establish the FRs and keep attention on them.
+summary: The designer looks at symptoms instead of causes. The deck says to set the FRs and use them to judge the design.
 sources: suh-ch10 s23 s81; homay-2026 p9
 skills: axiomatic-review axiomatic-formulate
 ---
 
 Slide 81 lists the mistake as "Concentrating on Symptoms rather than Cause -- Importance of Establishing and Concentrating on FR".
 
-The deck gives this one line. The line sets symptoms against cause and then says where to look for the cause: in the [functional requirements](functional-requirement.md). Two things are asked of the designer. The first is to establish the FRs, which means to write them down. The second is to concentrate on them, which means to judge each problem by the FR that it belongs to.
+The deck gives only this line. It compares symptoms with cause, then directs attention to the [functional requirements](functional-requirement.md). The designer has two tasks. First, the designer writes the FRs. Second, the designer judges each problem through its FR.
 
 The deck's own treatment of the [electrical connector](ex-electrical-connector.md) follows this advice. Slide 23 asks: "What is wrong with conventional connectors?" The answer is not a list of defects. It is one statement about the FRs: "It violates the Independence Axiom ... It is a coupled design."
 
-The paper gives the reason why the FRs come first. If the first-level FRs are formulated incorrectly, "the error cannot be rectified through lower-level design decisions" (page 9). That is [Theorem S3](theorem-s3.md). Work on symptoms is work at the lower levels, and it cannot repair a fault at the top.
+The paper gives the reason for the FR priority. If the first-level FRs are incorrect, "the error cannot be rectified through lower-level design decisions" (page 9). This rule is [Theorem S3](theorem-s3.md). Work on symptoms stays at lower levels, so it cannot repair a top fault.
 
-How to write the top FRs well is the subject of [problem formulation](problem-formulation.md).
+Refer to [problem formulation](problem-formulation.md) for the work of writing the top FRs.
 
-**Check.** For each reported problem, name the FR that is not being met. If no FR can be named, the FRs are not yet established.
+**Check.** For each reported problem, name the FR that the design does not meet. If you cannot name an FR, you still need to set the FRs.
 
 ## Links
 

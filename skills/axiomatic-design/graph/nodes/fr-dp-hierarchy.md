@@ -2,12 +2,12 @@
 id: fr-dp-hierarchy
 type: concept
 title: FR and DP hierarchy
-summary: The two trees that zigzagging builds: FRs in the functional domain and DPs in the physical domain, with one DP for each FR at every level.
+summary: Zigzagging builds two trees. The functional domain holds the FR tree, and the physical domain holds the DP tree. Each FR has one DP at every level.
 sources: suh-ch10 s14 s15 s57 s67; homay-2026 p4 p7
 skills: axiomatic-decompose
 ---
 
-[Zigzagging](zigzagging.md) leaves two trees behind. Slide 14 calls them the "hierarchical FR-DP structure", and slide 57 draws them side by side: the FR hierarchy in the functional domain and the DP hierarchy in the physical domain.
+[Zigzagging](zigzagging.md) builds two trees. Slide 14 calls them the "hierarchical FR-DP structure". Slide 57 draws them side by side. It places the FR hierarchy in the functional domain and the DP hierarchy in the physical domain.
 
 The tree of slide 57:
 
@@ -26,13 +26,13 @@ FR                          DP
 
 The figures show three properties:
 
-- The trees mirror each other. Every FR has a DP with the same index.
-- The depth is uneven. A branch ends where, in the paper's words, "no further breakdown is needed" (page 4). On slide 57, FR2 and FR11 have no children.
-- The index tells the place. A child adds one digit to the index of its parent, so FR12 is the second child of FR1. The paper writes the same with dots: FR1.1, FR1.2 (page 7).
+- The trees mirror each other. Each FR has one DP with the same index.
+- The depth is uneven. A branch ends where the paper states that "no further breakdown is needed" (page 4). On slide 57, FR2 and FR11 have no child.
+- The index tells the place. A child adds one digit to the parent index, so FR12 is the second child of FR1. The paper uses dots for the same numbers: FR1.1 and FR1.2 (page 7).
 
-The paper names the levels. The [essential FRs](essential-fr.md) "appear at the very top" (page 7), and every FR below them is a [derived FR](derived-fr.md).
+The paper names the levels. The [essential FRs](essential-fr.md) "appear at the very top" (page 7). Each FR below them is a [derived FR](derived-fr.md).
 
-Each level has its own [design matrix](design-matrix.md). The leaves can also be put into one full matrix for the whole design, as slide 67 does for the five leaf FRs and DPs of the [refrigerator](ex-refrigerator.md).
+Each level has its own [design matrix](design-matrix.md). Slide 67 places the leaves in one full matrix for the whole design. It shows the five leaf FRs and DPs of the [refrigerator](ex-refrigerator.md).
 
 Two designs with the same top FRs and different trees are [equivalent designs](equivalent-and-identical-designs.md).
 

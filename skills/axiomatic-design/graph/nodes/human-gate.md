@@ -2,30 +2,30 @@
 id: human-gate
 type: bridge
 title: The human gate at the essential FRs
-summary: Our rule for agents. An agent proposes essential FRs and a person confirms them before any decomposition, because the paper argues that this step needs abduction and that its errors cannot be repaired below.
+summary: An agent recommends essential FRs. A person confirms them before decomposition. The paper says that this step needs abduction and that lower levels cannot repair its errors.
 sources: bridge; homay-2026 p9 p10 p12
 skills: axiomatic-formulate axiomatic-decompose axiomatic-design
 ---
 
-This node is our rule. It follows from three things that the paper says.
+This node states our rule. Three facts in the paper support the rule.
 
-- Writing the [essential FRs](essential-fr.md) is inference to the best explanation of what the customer needs. The paper argues that current language models are weak at this kind of inference and often fall short on essential FRs, while they help with DPs and derived FRs ([limits of LLMs](llm-limits.md)).
+- A designer writes [essential FRs](essential-fr.md) by inferring the best explanation of the customer need. The paper says that current language models do this weakly and often miss essential FRs. They help with DPs and derived FRs ([limits of LLMs](llm-limits.md)).
 - If the first FRs are wrong, no decision on a lower level can correct the error ([Theorem S3](theorem-s3.md)).
-- A change to an essential FR ripples through every level below it, and nothing below can change it back ([ontological asymmetry](ontological-asymmetry.md)).
+- A change to an essential FR changes every lower level. Nothing below it can change the essential FR back ([ontological asymmetry](ontological-asymmetry.md)).
 
-The cost of a wrong essential FR is therefore the whole design, and the party least reliable at writing it is the agent. So the agent does not decide this step alone.
+The whole design pays for a wrong essential FR. The agent has the least skill for writing that FR, so it cannot decide this step alone.
 
 What the agent does:
 
-1. Propose the essential FRs as candidates. For each one show the need that it answers, the tests that it passed, and what was guessed.
-2. Put the questions that would change an FR first, before any design.
-3. Ask the person to confirm or correct the list. Decompose only after that.
+1. Recommend the essential FRs as candidates. State the need that each FR answers, the test results, and each guess.
+2. Put first the questions whose answers can change an FR.
+3. Ask the person to confirm or correct the list. Start decomposition after confirmation.
 
-When no person can answer, as in an unattended run, mark every essential FR `unconfirmed`, keep the decomposition to one level, and open the report with the list and its open questions.
+When no person can answer, mark each essential FR `unconfirmed`. Keep the decomposition at one level. Start the report with the list and its open questions.
 
-Below the first level the balance changes. [Derived FRs](derived-fr.md) follow from chosen DPs, and judging a matrix is deduction. The agent can work there on its own and show its evidence.
+Below the first level, the balance changes. [Derived FRs](derived-fr.md) follow from selected DPs, and matrix checks use deductive inference. The agent can work there alone and show its evidence.
 
-Two limits of this rule. The paper's claim about language models is an argument with citations, dated May 2026, and not a measurement of this skill. And a person can also write a poor FR, so the gate comes with the [tests for an FR](non-substitutability-test.md) and does not replace them.
+The rule has two limits. The paper gives an argument with citations, dated 2026-05. It does not measure this skill. A person can write a poor FR, so the rule uses the [tests for an FR](non-substitutability-test.md) and does not replace them.
 
 ## Links
 

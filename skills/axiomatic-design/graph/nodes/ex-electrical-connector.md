@@ -2,24 +2,24 @@
 id: ex-electrical-connector
 type: example
 title: Example: electrical connector
-summary: The deck calls the conventional pin connector a coupled design and shows a woven connector as the solution, with twice the power density and under 5 % of the insertion force.
+summary: The deck calls the conventional pin connector a coupled design. A woven connector gives twice the power density and less than 5 % of the insertion force.
 sources: suh-ch10 s2 s23-s26
 ---
 
-The deck opens with this case and returns to it after it has introduced the two axioms.
+The deck opens with this case and returns to it after the two axioms.
 
-Slide 2 draws a conventional connector. A male pin slides into a sprung female contact. Both are held in plastic overmolding, and a compliant pin makes the permanent connection. Several layers are stacked to obtain a whole connector.
+Slide 2 draws a conventional connector. A male pin slides into a sprung female contact. Plastic overmolding holds the two contacts, and a compliant pin makes the permanent connection. The design stacks some layers to form one connector.
 
-Slide 23 gives the verdict in three lines. The conventional connector violates the [Independence Axiom](independence-axiom.md), and "It is a coupled design." The deck does not list the FRs and DPs of the connector, so it does not show which FRs disturb each other.
+Slide 23 gives the verdict in three lines. The conventional connector breaks the [Independence Axiom](independence-axiom.md), and "It is a coupled design." The deck lists no FRs or DPs for the connector. It does not show which FRs one DP changes.
 
-Slide 24 names the solution: the Tribotek connector, a woven connector. Slide 25 shows it as wires woven over a curved contact surface. Slide 26 reports how the woven power connector performs:
+Slide 24 names the solution: the Tribotek connector, a woven connector. Slide 25 shows wires over a curved contact surface. Slide 26 gives these results for the woven power connector:
 
 - Power density: 200 % of conventional connectors.
 - Insertion force: less than 5 % of conventional connectors.
 - Electric contact resistance: 5 milliohms.
 - Manufacturing cost and capital investment: listed without numbers.
 
-The deck uses the case as a frame for the theory. A product that everyone knows is judged with the first axiom, found to be [coupled](coupled-design.md), and replaced by a design that the deck reports as better on several measures at once.
+The case gives the theory a frame. The deck checks a common product with the first axiom. It calls the product [coupled](coupled-design.md) and presents a replacement that scores better on some measures at the same time.
 
 ## Links
 

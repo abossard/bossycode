@@ -1,20 +1,21 @@
 # Worked example: reviewing a retry policy
 
-A made-up review, in the shape that `axiomatic-review` returns. The complaint: "every time we tune the retries for checkout, something else breaks."
+This example shows a sample review from `axiomatic-review`.
+The complaint: "every time we tune the retries for checkout, something else breaks."
 
 <!-- adx matrix: coupled, decoupled -->
 
 ## 1. FRs and DPs
 
-The client that calls the inventory service has two settings, `MAX_RETRIES = 5` and `BACKOFF_BASE_MS = 200` (`client/retry.py:8-9`).
+The inventory client has two settings, `MAX_RETRIES = 5` and `BACKOFF_BASE_MS = 200` (`client/retry.py:8-9`).
 
-| FR | Found in | DP that people change |
-|----|----------|-----------------------|
-| FR1 Give the caller an answer or an error (within 2 s) | stated: `docs/slo.md:12` | both settings |
-| FR2 Add little load to a failing inventory service (at most 20 % extra requests) | stated: postmortem `docs/incidents/2026-03.md:40` | both settings |
-| FR3 Hide a transient failure from the caller (99 % of calls succeed while 5 % of attempts fail) | inferred from `tests/test_retry.py:31` | both settings |
+| FR | Found in | DP that persons change |
+|----|----------|------------------------|
+| FR1 Give the caller an answer or an error (within 2 s) | stated: `docs/slo.md:12` | the two settings |
+| FR2 Add little load to a failing inventory service (at most 20 % extra requests) | stated: postmortem `docs/incidents/2026-03.md:40` | the two settings |
+| FR3 Hide a brief failure from the caller (99 % success while 5 % of tries fail) | inferred from `tests/test_retry.py:31` | the two settings |
 
-## 2. The matrix as found
+## 2. Design matrix as found
 
 |     | MAX_RETRIES | BACKOFF_BASE_MS |
 |-----|-------------|-----------------|
@@ -22,28 +23,30 @@ The client that calls the inventory service has two settings, `MAX_RETRIES = 5` 
 | FR2 | X           | X               |
 | FR3 | X           | X               |
 
-Evidence, all `read` from `client/retry.py:22-41`: the loop sleeps `BACKOFF_BASE_MS * 2**attempt` up to `MAX_RETRIES` times, so the total wait (FR1), the number of extra requests (FR2) and the chance that one attempt succeeds (FR3) each depend on both settings. `history`: four commits in a year changed one of the two settings, and each names a different FR as its reason.
+Evidence (`read` from `client/retry.py:22-41`): the loop sleeps `BACKOFF_BASE_MS * 2**attempt` up to `MAX_RETRIES` times.
+Thus total wait (FR1), extra requests (FR2), and call success rate (FR3) change with the two settings.
+History: four commits in one year changed one setting, and each commit named a different FR.
 
 ```
-Matrix 1: 2. The matrix as found, 3 FRs x 2 DPs
+Matrix 1: 2. Design matrix as found, 3 FRs x 2 DPs
   class     coupled (violates the Independence Axiom)
   why       2 DPs for 3 FRs. Fewer DPs than FRs always gives a coupled design (Theorem 1).
 ```
 
 ## 3. Mistakes that apply
 
-- Too few DPs: three FRs, two settings. No tuning of two numbers can set three requirements.
-- Symptom treated, cause left: each past commit moved one number to cure the latest incident. FR2 was first written down in a postmortem.
+- Too few DPs: three FRs and two settings. Two numbers cannot set three independent requirements.
+- Symptom treated, cause left: each past commit moved one setting after an incident. The team first recorded FR2 in a postmortem.
 
-## 4. Proposed repair
+## 4. Recommended repair
 
-Give each FR a DP of its own, chosen so that it speaks the FR's language.
+Give each FR its own DP that matches that requirement directly.
 
 | FR | New DP |
 |----|--------|
-| FR1 | DP1 Deadline for the whole call: stop and return an error at 2 s, however many attempts were made |
-| FR2 | DP2 Retry budget: retries may be at most 20 % of the requests sent in the last 10 s |
-| FR3 | DP3 Backoff schedule with jitter, used inside the deadline and the budget |
+| FR1 | DP1 Call deadline: stop and return an error at 2 s regardless of try count |
+| FR2 | DP2 Retry budget: cap retries at 20 % of requests sent in the last 10 s |
+| FR3 | DP3 Backoff schedule with jitter inside the deadline and budget |
 
 |     | DP1 | DP2 | DP3 |
 |-----|-----|-----|-----|
@@ -52,17 +55,19 @@ Give each FR a DP of its own, chosen so that it speaks the FR's language.
 | FR3 | X   | X   | X   |
 
 ```
-Matrix 2: 4. Proposed repair, 3 FRs x 3 DPs
+Matrix 2: 4. Recommended repair, 3 FRs x 3 DPs
   class     decoupled (satisfies the Independence Axiom when the DPs are set in sequence)
   sequence  1. DP1, DP2   2. DP3
 ```
 
-The deadline alone decides FR1, and the budget alone decides FR2. The backoff schedule is tuned last, inside the other two, and changing it can no longer break them. The two old settings disappear into DP3.
+The deadline alone sets FR1, and the budget alone sets FR2.
+Tune the backoff schedule last, inside the deadline and budget, so it cannot break FR1 or FR2.
+The two old settings move inside DP3.
 
-Handed over: the budget is state that every call shares, so `simplicity-review` should look at who owns it and how concurrent calls update it.
+Handed over: every call shares the retry budget, so run `simplicity-review` on ownership and concurrent updates.
 
 ## 5. What stays uncertain
 
-- FR3 and its range are inferred from one test. The owner of the checkout should confirm them.
-- Whether 20 % is the right bound for FR2 comes from one postmortem.
-- The other callers of the inventory service were not examined.
+- One test implies FR3 and its design range. The checkout owner must confirm them.
+- One postmortem sets the 20 % limit for FR2.
+- This review did not examine other callers of the inventory service.

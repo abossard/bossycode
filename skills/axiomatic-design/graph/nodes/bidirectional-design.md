@@ -2,21 +2,21 @@
 id: bidirectional-design
 type: concept
 title: Bidirectional design process
-summary: Designers analyze the what and synthesize the how together. Where the what points to one known best how, design is mostly synthesis; elsewhere both are found step by step.
+summary: Designers do analysis of the what and synthesis of the how at the same time. They build the two forms of design knowledge step by step when the map is not direct.
 sources: homay-2026 p5
 ---
 
-In a bidirectional design process, designers carry out analysis and synthesis together. The paper takes the term from Takeda, Tomiyama and Yoshikawa.
+In a bidirectional design process, designers do analysis and synthesis together. The paper takes the term from Takeda, Tomiyama and Yoshikawa.
 
 The paper separates two cases.
 
-**The mapping is straightforward.** There is a linear causality between the "what" and the "how". The design knowledge is already there: the designer understands clearly what needs to be achieved, and a best solution is known. The paper's example: if a vehicle is meant to operate on British motorways, problem formulation must result in an FR that specifies a right-hand steering configuration. In this case design is mainly synthesis and can proceed deductively.
+**The map is direct.** The "what" points straight to the "how". The designer already knows what the system must do, and one best solution comes from that knowledge. The paper gives an example. A vehicle for British motorways needs an FR that states a right-hand steering configuration. In this case, design mainly uses synthesis and deductive inference.
 
-**The mapping is not straightforward.** The designer must analyze the "what" and synthesize a plausible "how" jointly. The knowledge of the what and the knowledge of the how are discovered incrementally. The paper models this growth of knowledge with [KW, KH and KD](design-knowledge.md).
+**The map is not direct.** The designer must analyze the "what" and build a possible "how" at the same time. The designer learns the two forms of knowledge step by step. The paper models this growth with [KW, KH and KD](design-knowledge.md).
 
-The paper places this after its remark on [inference](inference-modes.md). Formulating the first FRs is a combination of synthesis and analysis with little certainty. Once the design has moved from the functional domain to the physical domain, it becomes more of a deductive matter and can be continued bidirectionally.
+The paper places this after its remark on [inference](inference-modes.md). The first FRs come from analysis and synthesis with little certainty. After the design moves from the functional domain to the physical domain, deductive inference plays a larger part. The designer can continue the two-way work.
 
-The deck describes the same two activities as separate steps of the [design process](design-process.md): conceptualize the solution through synthesis, then perform analysis to optimize it.
+The deck puts the two actions in separate steps of the [design process](design-process.md). The designer first forms a solution through synthesis, then does analysis to improve it.
 
 ## Links
 

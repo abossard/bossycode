@@ -1,20 +1,22 @@
-# Worked example: decomposing a documentation search
+# Worked example: decomposing documentation search
 
-A made-up design, taken through the steps of `axiomatic-decompose` over two levels. It shows a decoupled level, a system constraint, and the upward check that adds a mark to the parent matrix.
+This example takes a sample design through two levels of `axiomatic-decompose`.
+It shows a decoupled level, a system constraint, and an upward check that adds a mark to level 1.
 
 <!-- adx matrix: decoupled, decoupled, decoupled -->
 
 # Design: documentation search
 
-Essential FRs confirmed by the docs team lead. Input constraint C1: the search runs inside the existing docs server, with no new service to operate.
+The docs team lead confirmed these essential FRs.
+Input constraint C1: the search runs inside the existing docs server, with no new service.
 
 ## Level 1
 
 | FR | DP |
 |----|----|
-| FR1 Return the pages that answer a query (the right page is in the top 5 for 90 % of the 200 test queries) | DP1 Ranking function over title, headings and body |
-| FR2 Show a published change in the results (within 5 minutes) | DP2 Indexer that runs on each publish |
-| FR3 Answer a query without a noticeable wait (p95 under 200 ms) | DP3 Inverted index held in memory |
+| FR1 Return pages that answer a query (right page in top 5 for 90 % of 200 test queries) | DP1 Ranking function over title, headings, and body |
+| FR2 Show a published change in results (within 5 minutes) | DP2 Indexer that runs on each publish |
+| FR3 Answer a query without a noticeable wait (p95 less than 200 ms) | DP3 Inverted index held in memory |
 
 |     | DP1 | DP2 | DP3 |
 |-----|-----|-----|-----|
@@ -24,21 +26,23 @@ Essential FRs confirmed by the docs team lead. Input constraint C1: the search r
 
 Class: decoupled. Sequence: DP1 and DP2 in either order, then DP3.
 
-Why (FR3, DP1): a ranking function that scores more fields takes longer for each query, so the index has to be sized after the ranking is fixed. Evidence: guess from the algorithm, to be measured.
+Why (FR3, DP1): a ranking function that scores more fields takes longer per query. Size the index after you fix the ranking function.
 
-System constraints: C2 (from DP3): the whole index fits in the memory of the docs server, 2 GB. C3 (from DP1): the index stores title, headings and body as separate fields.
+System constraints:
+- C2 (from DP3): the full index fits inside the 2 GB memory of the docs server.
+- C3 (from DP1): the index stores title, headings, and body as separate fields.
 
-FR1 and FR3 need no further design decisions at this level of detail. FR2 does.
+FR1 and FR3 need no more design decisions at this level. FR2 does.
 
 ## Level 2 under FR2 / DP2
 
-Now that an indexer on each publish is chosen, what must it do?
+Because you selected an indexer on each publish, write its derived FRs:
 
 | FR | DP |
 |----|----|
 | FR2.1 Notice a published change (within 1 minute) | DP2.1 Publish hook of the docs build |
-| FR2.2 Rebuild the index entries of the changed page (within 3 minutes) | DP2.2 One index segment per page |
-| FR2.3 Switch queries to the new entries (0 failed queries during a switch) | DP2.3 Atomic swap of the segment pointer |
+| FR2.2 Rebuild index entries of the changed page (within 3 minutes) | DP2.2 One index segment per page |
+| FR2.3 Switch queries to the new entries (0 failed queries during switch) | DP2.3 Atomic swap of the segment pointer |
 
 |       | DP2.1 | DP2.2 | DP2.3 |
 |-------|-------|-------|-------|
@@ -48,11 +52,13 @@ Now that an indexer on each publish is chosen, what must it do?
 
 Class: decoupled. Sequence: DP2.1 and DP2.2 in either order, then DP2.3.
 
-Why (FR2.3, DP2.2): the swap replaces whole segments, so its design depends on how large a segment is.
+Why (FR2.3, DP2.2): the swap replaces full segments, so segment size sets the swap design.
 
 ## Check upward
 
-DP2.2 puts one segment per page into the index. A query then reads many small segments, which affects FR3, the wait for an answer. That effect crosses from the branch of FR2 into FR3, so the level 1 matrix needs an X at (FR3, DP2).
+DP2.2 puts one segment per page into the index.
+A query reads many small segments, which increases query time for FR3.
+Because that effect crosses from FR2 into FR3, add `X` at `(FR3, DP2)` in the level 1 design matrix.
 
 |     | DP1 | DP2 | DP3 |
 |-----|-----|-----|-----|
@@ -60,6 +66,8 @@ DP2.2 puts one segment per page into the index. A query then reads many small se
 | FR2 | 0   | X   | 0   |
 | FR3 | X   | X   | X   |
 
-Class: still decoupled, with the same sequence. The record now says why DP3 comes last: both the ranking function and the segment layout must be fixed before the index is sized and measured against 200 ms.
+Class: decoupled with the same sequence.
+Fix the ranking function and the segment layout before you size the index and measure against 200 ms.
 
-Had the new mark been at (FR2, DP3) instead, FR2 and FR3 would form a loop, and step 5 would apply: find what causes one of the two effects and redefine a DP so that it goes away.
+If the new mark sat at `(FR2, DP3)`, FR2 and FR3 would form a loop.
+You would then find the cause and change a DP to remove one mark.
