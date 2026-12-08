@@ -1,7 +1,7 @@
 {
   "name": "bossycode",
   "description": "Design skills for coding agents: an Axiomatic Design skillset over a cited knowledge graph (formulate, decompose, select, review), plus the Ousterhout and Grokking Simplicity reviews and stop-slop for readable text.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "abossard"
   },
