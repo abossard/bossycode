@@ -49,7 +49,7 @@ Install one skill with `--skill axiomatic-review`, for example.
 Axiomatic Design, by Nam P. Suh, judges a design by two axioms.
 Keep the functional requirements independent.
 Among designs that do, select the candidate most likely to meet them.
-[One page](skills/axiomatic-design/CORE.md) summarizes the method, and [GLOSSARY.md](GLOSSARY.md) lists every permitted Axiomatic Design term from the two PDF sources.
+[One page](skills/axiomatic-design/CORE.md) summarizes the method, and [GLOSSARY.md](GLOSSARY.md) lists every permitted Axiomatic Design term from the two PDF sources (not shared publicly).
 
 ```mermaid
 flowchart LR
