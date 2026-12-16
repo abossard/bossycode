@@ -9,14 +9,14 @@ skills: axiomatic-select
 
 The deck uses the term in three places.
 
-Slide 81 states the term through its opposite. The fourth common mistake is "not creating a robust design -- not minimizing the information content through elimination of bias and reduction of variance". A robust design has low [information content](information-content.md). Its [system range](system-range.md) stays inside its [design range](design-range.md). The same line names the two means. Refer to [bias and variance](bias-and-variance.md).
+Slide 81 gives the opposite as the fourth common mistake: "not creating a robust design -- not minimizing the information content through elimination of bias and reduction of variance". A robust design has low [information content](information-content.md). Its [system range](system-range.md) stays inside its [design range](design-range.md). Refer to [bias and variance](bias-and-variance.md) for the two methods.
 
 Slide 22 links robustness to the design matrix: "Coupling decreases the design range and thus robustness!!" Refer to [coupling shrinks the design range](coupling-shrinks-design-range.md).
 
-Slides 55 and 56 set two approaches side by side in the [van seat example](ex-van-seat.md). The seat has one FR, the span F between the front leg and the rear latch, and ten linkages as DPs.
+Slides 55 and 56 compare two approaches in the [van seat example](ex-van-seat.md). The seat has one FR: the span F between the front leg and rear latch. It has ten linkages as DPs.
 
-- The traditional approach uses statistical process control. It starts with step (a): "Analyze the linkage to determine the sensitivity of the error." Slide 55 lists the sensitivity of each link. The deck shows no next step.
-- Slide 56 presents robust design as a "New Manufacturing Paradigm". It writes the FR as a function of the ten DPs, then gives its variation:
+- The traditional approach uses statistical process control. Step (a) says: "Analyze the linkage to determine the sensitivity of the error." Slide 55 lists the sensitivity of each link but gives no next step.
+- Slide 56 presents robust design as a "New Manufacturing Paradigm". It writes the span as a function of the ten DPs and gives the variation in the span:
 
 ```
 F = f(DP1, DP2, … DP10)                                           (e)
@@ -25,7 +25,7 @@ F = f(DP1, DP2, … DP10)                                           (e)
 
 The slide ends: "What we want to do is to make δF=0".
 
-Equation (f) takes DPx out of the sum over the other nine DPs. The deck stops there and does not state the role of DPx. The equation suggests that DPx cancels the total variation from the other DPs.
+Equation (f) separates DPx from the sum for the other nine DPs. The deck gives no reason. The equation suggests that DPx cancels the total variation from the other DPs.
 
 ## Links
 

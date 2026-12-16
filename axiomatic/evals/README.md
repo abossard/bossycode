@@ -1,17 +1,15 @@
 # Eval record
 
-Each skill keeps eval cases in `skills/<skill>/evals/<case>/`: `prompt.md`, `case.yaml`, one file per statement in `graders/`, and inputs in `files/`.
-That layout matches `claude plugin eval`.
-Subagents ran Iteration 1 instead of that command.
+Each eval case in `skills/<skill>/evals/<case>/` contains `prompt.md`, `case.yaml`, one file per statement in `graders/`, and inputs in `files/`.
+The layout matches `claude plugin eval`, but subagents ran Iteration 1 instead.
 
-`triggers/` holds ten queries per skill for description tuning.
-We have not run that tuning yet.
+`triggers/` contains ten queries per skill to help tune its description. We have not run that tuning.
 
 ## Iteration 1, 2026-11-28
 
-We ran five cases, one per skill, once with its skill and once without, on the same model.
-One fresh subagent per case graded the two runs against the case statements.
-Outputs, grades, and timings sit in [`iteration-1/`](iteration-1/), with summary numbers in [`benchmark.md`](iteration-1/benchmark.md).
+We used the same model for five cases, one per skill. Each case ran once with its skill and once without.
+A fresh subagent graded each pair of runs against the statements for that case.
+See [`iteration-1/`](iteration-1/) for outputs, grades, and timings, and [`benchmark.md`](iteration-1/benchmark.md) for totals and averages.
 Open `iteration-1/review.html` in a browser to compare the two answers side by side.
 
 | Case | Skill | With skill | Without | Tokens, with and without | Seconds, with and without |
@@ -25,32 +23,32 @@ Open `iteration-1/review.html` in a browser to compare the two answers side by s
 
 ### What it shows
 
-- Three of the five cases do not separate the two arms. Without any skill, the model found the order, calculated probabilities, and cited web sources.
-- The requirements case separates them. With the skill, the answer has 3 requirements and stops for confirmation. Without it, the answer has 21 requirements and asks nobody.
+- Three of the five cases show no difference in grades. Without a skill, the model found the order, calculated probabilities, and cited web sources.
+- In the requirements case, the answer with the skill gives 3 requirements and stops for confirmation. The other gives 21 requirements and does not ask for confirmation.
 - The review case differs by one word: only the skill run names the repaired matrix class.
 - A skill costs approximately 57 % more tokens and 70 % more time.
-- Skill answers ran up to twice as long. Graders noted unrequested method terms, tool output, and slide citations in all five cases.
+- Answers with skills were up to twice as long. In all five cases, graders noted method terms, tool output, and slide citations that nobody requested.
 
 ### What the grades miss
 
-Skill runs reproduced every tool number, got one break-even value right (18.5 % against 17 %), and kept sources apart from software notes.
+Runs with skills reproduced every number from the tool and got one break-even value right (18.5 % against 17 %). They kept source claims separate from software notes.
 
-Baseline runs wrote shorter answers, resolved a race condition that the skill run left open, and flagged a technology risk against the range.
+Without skills, the model wrote shorter answers. It resolved a race condition that the skill run left open and flagged a technology risk against the range.
 
 ### Limits of this run
 
-- One run per case and arm gives no variance estimate.
-- The baseline had web access, so citation checks did not separate the arms.
-- Skill runs saw their `evals/` folder; three reported seeing it without opening it.
-- Graders knew which arm was which.
-- Some grading statements are weak. Each `grading.json` holds grader notes on its statements.
+- We cannot estimate variance from one run per case in each group.
+- The model could use the web without a skill, so the citation checks showed no difference.
+- Runs with skills could see the `evals/` folder. Three reported seeing it without opening it.
+- Graders knew which runs used a skill.
+- Some statements give weak evidence. See `grading.json` for the grader's notes on each statement.
 
 ### Changes after this run, not measured again
 
-- All skills now enforce strict ASD-STE100 and list permitted Axiomatic Design terms in `GLOSSARY.md`.
+- All skills require strict ASD-STE100. `GLOSSARY.md` lists the permitted Axiomatic Design terms.
 - `skills/axiomatic-design/CORE.md` adds answer rules: lead in plain words, hide glossary terms unless needed, and leave no extra files.
-- `adx frlint` no longer reads "each" or "continuously" as a range, flags "reliably", and flags product names inside FRs.
+- `adx frlint` no longer treats "each" or "continuously" as a range. It flags "reliably" and product names in functional requirements.
 
 ### Next
 
-[Issue 8](https://github.com/abossard/bossycode/issues/8) lists harder cases per skill, three runs per arm, no web tools, and calibrated graders.
+[Issue 8](https://github.com/abossard/bossycode/issues/8) lists harder cases for each skill, three runs with and without the skill, no web tools, and calibrated graders.

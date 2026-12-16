@@ -7,7 +7,7 @@ sources: suh-ch10 s76-s80
 skills: axiomatic-select
 ---
 
-The deck uses this case to show the [Information Axiom](information-axiom.md) with numbers. The Wade family has four FRs, each with a [design range](design-range.md):
+The deck uses the [Information Axiom](information-axiom.md) to compare towns for the Wade family. The family has four FRs, each with a [design range](design-range.md):
 
 | FR | Design range |
 |----|--------------|
@@ -24,9 +24,9 @@ Each town offers a [system range](system-range.md) for each FR:
 | B | 20 to 30 | 50 to 75 | 340 to 350 | 450k to 650k |
 | C | 25 to 45 | 50 to 80 | 350 and up | 600k to 800k |
 
-The deck assumes a uniform distribution inside every system range. To get the probability of meeting an FR, divide the [common range](common-range.md) by the system range. The [information content](information-content.md) equals log2(1 / P).
+The deck assumes a uniform distribution within each system range. To find the probability P of meeting an FR, divide the width of the [common range](common-range.md) by the width of the system range. The [information content](information-content.md) equals log2(1 / P).
 
-For town A, the system range for the commute spans 20 minutes. 10 minutes, from 20 to 30, lie in the design range. Thus, P = 0.5 and I = 1.0 bit. For town B, 10 of 25 school points lie above 65 %. Thus, P = 0.4 and I = 1.32 bits.
+For town A, the commute range is 20 minutes wide. The overlap covers 10 minutes, from 20 to 30, so P = 0.5 and I = 1.0 bit. For town B, 10 of the 25 percentage points in the school range lie above 65 %. Thus, P = 0.4 and I = 1.32 bits.
 
 | Town | I1 | I2 | I3 | I4 | Total (bits) |
 |------|----|----|----|----|--------------|
@@ -34,7 +34,7 @@ For town A, the system range for the commute spans 20 minutes. 10 minutes, from 
 | B | 0 | 1.32 | 0 | 0 | 1.32 |
 | C | 2.0 | 1.0 | 0 | 2.0 | 5.0 |
 
-The air range of town A never enters the good range. Its system range does not overlap its design range. The probability is zero, so the information content is infinite. Good values for the other FRs cannot offset that result. Town B has the least information content and is the best choice.
+For air quality in town A, the system range does not overlap the design range. The probability is zero, so the information content is infinite. Good values for the other FRs cannot offset that result. Town B has the lowest information content, so it is the best choice.
 
 Use the same table as the tool input: `python3 ../../tools/adx.py info ../../examples/select-house.md`.
 

@@ -1,6 +1,6 @@
 {
   "name": "bossycode",
-  "description": "Design skills for coding agents: an Axiomatic Design skillset over a cited knowledge graph (formulate, decompose, select, review), plus the Ousterhout and Grokking Simplicity reviews and stop-slop for readable text.",
+  "description": "Design skills for coding agents: use Axiomatic Design to formulate, decompose, select, and review with a cited graph. Build code theories with Naur (1985), review with Ousterhout and Grokking Simplicity, and write clear text with stop-slop.",
   "version": "0.1.1",
   "author": {
     "name": "abossard"
@@ -10,6 +10,8 @@
   "license": "MIT",
   "keywords": [
     "axiomatic-design",
+    "theory-building",
+    "domain-storytelling",
     "design-review",
     "requirements",
     "agent-skills",

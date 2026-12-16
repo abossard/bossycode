@@ -7,21 +7,21 @@ sources: homay-2026 p1 p11
 skills: axiomatic-formulate
 ---
 
-The paper opens with a sentence that Jackson gives as a crisper version of a quote by John von Neumann: "There is no sense in being precise when you don't know what you are talking about."
+The paper opens with Jackson's shorter version of a quote by John von Neumann: "There is no sense in being precise when you don't know what you are talking about."
 
-The paper applies the quote to requirements. Too much detail at the start of problem formulation has three effects (page 1):
+Too much detail at the start of problem formulation has three effects (page 1):
 
 - It hides uncertainty.
 - It fixes design decisions too early.
-- It creates a false belief that the team knows what the design must do.
+- It leads the team to think that it knows what the design must do when it does not.
 
-Together, these effects raise the risk of wrong goals and costly changes during development.
+These effects make wrong goals and costly changes during development more likely.
 
-**What the paper sets against it.** The process starts with abstract requirements in a [solution-neutral](solution-neutral.md) environment. It then uses decomposition and moves between the problem and solution. Each design decision helps the team write the next requirements in clearer steps ([zigzagging](zigzagging.md)).
+**What to do instead.** Start with abstract requirements in a [solution-neutral](solution-neutral.md) environment. Move between the problem and solution as you decompose. Use each design decision to state the requirements for the next level more clearly ([zigzagging](zigzagging.md)).
 
-The section on abstract thinking returns to this point. Details can lose relevance as the design moves forward, and "jumping into design details too early can introduce what Suh calls imaginary complexity" (page 11). Refer to [imaginary complexity](imaginary-complexity.md).
+Details that matter at the start can lose importance later. In the section on abstract thinking, the paper says that "jumping into design details too early can introduce what Suh calls imaginary complexity" (page 11). Refer to [imaginary complexity](imaginary-complexity.md).
 
-The opposite error stays too general: [narrative restatement](narrative-restatement.md). The graph calls the correct level [right level of abstraction](abstraction-level.md).
+The opposite error is to stay too general: [narrative restatement](narrative-restatement.md). Refer to [right level of abstraction](abstraction-level.md) for the distinction.
 
 ## Links
 

@@ -1,14 +1,13 @@
 # Worked example: decomposing documentation search
 
-This example takes a sample design through two levels of `axiomatic-decompose`.
-It shows a decoupled level, a system constraint, and an upward check that adds a mark to level 1.
+Use `axiomatic-decompose` to work through two levels. Check the decoupled design and its system constraints. Then check if a child DP adds a mark to level 1.
 
 <!-- adx matrix: decoupled, decoupled, decoupled -->
 
 # Design: documentation search
 
-The docs team lead confirmed these essential FRs.
-Input constraint C1: the search runs inside the existing docs server, with no new service.
+The lead of the documentation team confirmed these essential FRs.
+Input constraint C1: Run search on the existing documentation server. Add no new service.
 
 ## Level 1
 
@@ -26,17 +25,17 @@ Input constraint C1: the search runs inside the existing docs server, with no ne
 
 Class: decoupled. Sequence: DP1 and DP2 in either order, then DP3.
 
-Why (FR3, DP1): a ranking function that scores more fields takes longer per query. Size the index after you fix the ranking function.
+Why (FR3, DP1): Scoring more fields takes longer per query. Set the ranking function before you size the index.
 
 System constraints:
-- C2 (from DP3): the full index fits inside the 2 GB memory of the docs server.
-- C3 (from DP1): the index stores title, headings, and body as separate fields.
+- C2 (from DP3): Fit the full index in the server's 2 GB of memory.
+- C3 (from DP1): Store the title, headings, and body in separate fields.
 
-FR1 and FR3 need no more design decisions at this level. FR2 does.
+Only FR2 needs another design decision at this level.
 
 ## Level 2 under FR2 / DP2
 
-Because you selected an indexer on each publish, write its derived FRs:
+The indexer runs each time someone publishes a change. Derive these FRs from that choice:
 
 | FR | DP |
 |----|----|
@@ -52,13 +51,13 @@ Because you selected an indexer on each publish, write its derived FRs:
 
 Class: decoupled. Sequence: DP2.1 and DP2.2 in either order, then DP2.3.
 
-Why (FR2.3, DP2.2): the swap replaces full segments, so segment size sets the swap design.
+Why (FR2.3, DP2.2): The swap replaces whole segments. Design the swap for the size of the segments that it replaces.
 
 ## Check upward
 
-DP2.2 puts one segment per page into the index.
-A query reads many small segments, which increases query time for FR3.
-Because that effect crosses from FR2 into FR3, add `X` at `(FR3, DP2)` in the level 1 design matrix.
+DP2.2 puts one segment per page in the index.
+The search reads many small segments to answer a query. This takes longer (FR3).
+The DP for FR2 now changes FR3, so add `X` at `(FR3, DP2)` in the level 1 design matrix.
 
 |     | DP1 | DP2 | DP3 |
 |-----|-----|-----|-----|
@@ -66,8 +65,8 @@ Because that effect crosses from FR2 into FR3, add `X` at `(FR3, DP2)` in the le
 | FR2 | 0   | X   | 0   |
 | FR3 | X   | X   | X   |
 
-Class: decoupled with the same sequence.
-Fix the ranking function and the segment layout before you size the index and measure against 200 ms.
+Class: decoupled, with the same sequence.
+Set the ranking function and segment layout before you size the index. Then measure query time against the 200 ms limit.
 
-If the new mark sat at `(FR2, DP3)`, FR2 and FR3 would form a loop.
-You would then find the cause and change a DP to remove one mark.
+If you put the new mark at `(FR2, DP3)`, FR2 and FR3 would form a loop.
+To break that loop, find the cause and change a DP to remove one mark.

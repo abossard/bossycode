@@ -6,7 +6,7 @@ summary: Knowledge of what a system must do joins with knowledge of how it works
 sources: homay-2026 p5 p6
 ---
 
-The paper puts a designer's knowledge into three sets.
+The paper defines three sets of design knowledge.
 
 | Symbol | Meaning |
 |--------|---------|
@@ -23,18 +23,18 @@ KH ∪ (KW ∩ Csys) ⊢ KD        the design knowledge after that step
 
 **How to read the model along the zigzag.**
 
-- [Problem formulation](problem-formulation.md) starts with only the initial KW. The designer gets this knowledge from customer attributes and input constraints through induction or abduction. The result is the set of [essential FRs](essential-fr.md).
-- The "zig" into the physical domain builds KH. The designer forms candidate solutions and selects DPs.
-- The "zag" back can add to KH. The selected DPs bring system constraints. Those constraints limit the next "what" and add detail to it.
-- A [derived FR](derived-fr.md) thus uses all the design knowledge at its level. An essential FR does not.
+- [Problem formulation](problem-formulation.md) starts with only the initial KW. The designer uses induction or abduction to obtain this knowledge from customer attributes and input constraints. The result is the set of [essential FRs](essential-fr.md).
+- During the "zig" into the physical domain, the designer develops candidate solutions and selects DPs. This adds to KH.
+- The "zag" back can add to KH. The selected DPs impose system constraints that limit and add detail to the next "what".
+- The designer uses all the knowledge at that level to write a [derived FR](derived-fr.md). An essential FR uses only KW.
 
 **Why it matters.**
 
-KD grows step by step as the designer decomposes the design. Each step limits the what and the how, so fewer decisions stay open. The paper says that this growth curbs arbitrary work. It also decreases the "seductive flexibility" of software systems, a term that the paper takes from Booch. Certainty in the design decisions grows as the design advances.
+KD grows as the designer decomposes the design. Each step limits the what and the how, so fewer decisions remain open. The paper says that this process makes decisions less arbitrary and more certain. It also reduces the "seductive flexibility" of software systems, a term from Booch.
 
 ![KW and KH join into KD, and Csys narrows the next KW](../../visuals/knowledge-growth.svg)
 
-The paper gives formulas only. We drew the figure ([figure node](fig-knowledge-growth.md)).
+The paper gives only the formulas. See [the figure node](fig-knowledge-growth.md) for our drawing.
 
 ## Links
 

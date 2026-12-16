@@ -6,7 +6,7 @@ summary: Equivalent designs meet the same top-level FRs but use different hierar
 sources: suh-ch10 s58; homay-2026 p3 p8
 ---
 
-Slide 58 sets the two terms.
+Slide 58 defines both terms.
 
 Equivalent design: "When two different designs satisfy the same set of the highest-level FRs but have different hierarchical architecture, the designs are defined to be equivalent designs."
 
@@ -17,11 +17,11 @@ Identical design: "When two different designs satisfy the same set of FRs and ha
 | Equivalent | the same | different |
 | Identical | the same | the same |
 
-The difference sits in the [FR and DP hierarchy](fr-dp-hierarchy.md). Two designers can start with the same top FRs and select different DPs. During [zigzagging](zigzagging.md), the DPs give different derived FRs. Those FRs form different trees, and the designs are equivalent.
+The [FR and DP hierarchy](fr-dp-hierarchy.md) distinguishes the two. Two designers can start with the same top-level FRs and select different DPs. As they use [zigzagging](zigzagging.md), they get different derived FRs. The resulting trees differ, so the designs are equivalent, not identical.
 
-The paper states the same point. Different designers "may generate different design solutions for the same set of FRs", and this variability "does not extend to the essential FRs themselves" (page 8). Refer to [designer invariance](designer-invariance.md).
+The paper says that different designers "may generate different design solutions for the same set of FRs" but that this variability "does not extend to the essential FRs themselves" (page 8). Refer to [designer invariance](designer-invariance.md).
 
-Equivalent designs form the set that the [Information Axiom](information-axiom.md) compares. The paper says that the axiom selects the best "among candidate designs (i.e., sets of DPs)" (page 3).
+The [Information Axiom](information-axiom.md) compares equivalent designs. The paper says that it selects the best "among candidate designs (i.e., sets of DPs)" (page 3).
 
 ## Links
 

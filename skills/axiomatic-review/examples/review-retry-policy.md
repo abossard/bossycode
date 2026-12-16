@@ -1,6 +1,6 @@
 # Worked example: reviewing a retry policy
 
-This example shows a sample review from `axiomatic-review`.
+Use `axiomatic-review` to find why tuning retries for checkout changes other requirements.
 The complaint: "every time we tune the retries for checkout, something else breaks."
 
 <!-- adx matrix: coupled, decoupled -->
@@ -23,9 +23,9 @@ The inventory client has two settings, `MAX_RETRIES = 5` and `BACKOFF_BASE_MS = 
 | FR2 | X           | X               |
 | FR3 | X           | X               |
 
-Evidence (`read` from `client/retry.py:22-41`): the loop sleeps `BACKOFF_BASE_MS * 2**attempt` up to `MAX_RETRIES` times.
-Thus total wait (FR1), extra requests (FR2), and call success rate (FR3) change with the two settings.
-History: four commits in one year changed one setting, and each commit named a different FR.
+Evidence (`read` from `client/retry.py:22-41`): The loop waits for `BACKOFF_BASE_MS * 2**attempt` up to `MAX_RETRIES` times.
+The two settings change the total wait (FR1), extra requests (FR2), and the share of successful calls (FR3).
+History: In one year, four commits each changed one setting and named a different FR.
 
 ```
 Matrix 1: 2. Design matrix as found, 3 FRs x 2 DPs
@@ -35,12 +35,12 @@ Matrix 1: 2. Design matrix as found, 3 FRs x 2 DPs
 
 ## 3. Mistakes that apply
 
-- Too few DPs: three FRs and two settings. Two numbers cannot set three independent requirements.
-- Symptom treated, cause left: each past commit moved one setting after an incident. The team first recorded FR2 in a postmortem.
+- Too few DPs: You cannot meet three independent FRs with two settings.
+- Past fixes left the cause in place. Each commit changed one setting after an incident. The team first recorded FR2 in a postmortem.
 
 ## 4. Recommended repair
 
-Give each FR its own DP that matches that requirement directly.
+Give each FR a DP that meets it directly.
 
 | FR | New DP |
 |----|--------|
@@ -60,14 +60,14 @@ Matrix 2: 4. Recommended repair, 3 FRs x 3 DPs
   sequence  1. DP1, DP2   2. DP3
 ```
 
-The deadline alone sets FR1, and the budget alone sets FR2.
-Tune the backoff schedule last, inside the deadline and budget, so it cannot break FR1 or FR2.
-The two old settings move inside DP3.
+Only the deadline sets FR1. Only the budget sets FR2.
+Tune the backoff schedule last and keep it within the deadline and budget. This keeps FR1 and FR2 within range.
+Use the two old settings only in DP3.
 
-Handed over: every call shares the retry budget, so run `simplicity-review` on ownership and concurrent updates.
+All calls share the retry budget. Use `simplicity-review` to check who owns the budget and how calls update it at the same time.
 
 ## 5. What stays uncertain
 
-- One test implies FR3 and its design range. The checkout owner must confirm them.
+- One test suggests FR3 and its design range. Ask the checkout owner to confirm them.
 - One postmortem sets the 20 % limit for FR2.
-- This review did not examine other callers of the inventory service.
+- The review covers no other callers of the inventory service.

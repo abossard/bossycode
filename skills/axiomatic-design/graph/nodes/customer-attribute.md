@@ -7,7 +7,7 @@ sources: suh-ch10 s3 s4 s41; homay-2026 p3
 skills: axiomatic-formulate
 ---
 
-Customer attributes form the content of the first of the [four domains](four-domains.md). The deck table on slide 4 gives the content for each field:
+The first of the [four domains](four-domains.md) describes customer attributes. Slide 4 gives examples for each field:
 
 | Field | Customer attributes |
 |-------|---------------------|
@@ -18,11 +18,9 @@ Customer attributes form the content of the first of the [four domains](four-dom
 | Systems | attributes desired of the overall system |
 | Business | return on investment (ROI) |
 
-The paper calls the customer domain the business domain. It uses customer needs and business needs as names for the content. The design process starts there. The needs "are captured as customer attributes (CAs)". The designer then writes them as [functional requirements](functional-requirement.md) in a [solution-neutral](solution-neutral.md) form. The [input constraints](input-constraint.md) set limits on that work (page 3).
+The paper calls the customer domain the business domain. It uses customer needs and business needs for the same content. The design starts with those needs, which "are captured as customer attributes (CAs)". During [problem formulation](problem-formulation.md), the designer expresses them as [functional requirements](functional-requirement.md) in a [solution-neutral](solution-neutral.md) form. The [input constraints](input-constraint.md) set the limits (page 3).
 
-The [design process](design-process.md) starts and ends with the CAs. The first step finds the customer needs. The last step checks the final design against them (slide 41).
-
-[problem formulation](problem-formulation.md) writes CAs as FRs.
+In the [design process](design-process.md), the designer first identifies customer needs and then checks the final design against them (slide 41).
 
 ## Links
 

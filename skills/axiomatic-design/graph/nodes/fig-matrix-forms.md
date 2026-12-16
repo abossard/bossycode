@@ -9,17 +9,17 @@ skills: axiomatic-decompose axiomatic-review
 
 ![Three design matrices with FR rows and DP columns: uncoupled, decoupled and coupled](../../visuals/matrix-forms.svg)
 
-Each grid is a [design matrix](design-matrix.md). A row holds an FR, and a column holds a DP. An X shows that a DP change changes the FR. A 0 shows that the DP change does not change the FR.
+Each grid is a [design matrix](design-matrix.md), with one FR per row and one DP per column. X means that a change to the DP changes the FR. 0 means that it does not.
 
-- **Uncoupled.** The X marks sit only on the diagonal. Each FR has one DP, so the designer can set the DPs in any order. Refer to [uncoupled design](uncoupled-design.md).
-- **Decoupled.** The X marks fill a triangle, and DP1 also changes FR2 and FR3. Set DP1 first so that DP2 can correct FR2 without changing FR1 again. The repository calls the fixed order DP1, DP2, DP3 the [DP sequence](dp-sequence.md). Refer to [decoupled design](decoupled-design.md).
-- **Coupled.** X marks sit on the two sides of the diagonal. A designer who sets a DP last changes an FR that an earlier DP met, so no order works. Refer to [coupled design](coupled-design.md).
+- **Uncoupled.** Only the diagonal has X marks. Each FR has one DP, so you can set the DPs in any order. Refer to [uncoupled design](uncoupled-design.md).
+- **Decoupled.** The X marks form a triangle. DP1 also changes FR2 and FR3. Set DP1 first so that DP2 can correct FR2 without changing FR1 again. The repository calls the fixed order DP1, DP2, DP3 the [DP sequence](dp-sequence.md). Refer to [decoupled design](decoupled-design.md).
+- **Coupled.** X marks appear above and below the diagonal. In this example, no order works: the last setting changes an FR that an earlier setting already met. Refer to [coupled design](coupled-design.md).
 
-The colours match the information from the positions. A green X on the diagonal marks the DP that the designer selects for that FR. An orange X marks a side effect that the order absorbs. A red, hatched X marks a side effect that no order absorbs.
+The colours reinforce what the positions show. A green X on the diagonal pairs a DP with its FR. An orange X marks a side effect that the correct order accounts for. A red, hatched X marks a side effect that no order can account for.
 
-**What we redraw.** Slide 12 of the deck shows the three forms with elements A11 to A33. It uses only "all other design matrices" for the coupled case. Slide 15 shows 2 by 2 matrices with X and O. The equations on slide 22 give the order.
+**What we redraw.** Slide 12 shows the three forms with elements A11 to A33. Its only label for the coupled case is "all other design matrices". Slide 15 shows 2 by 2 matrices with X and O. The equations on slide 22 give the order.
 
-Eq. 3 in the paper (page 5) gives the coupled example. The paper draws the decoupled matrix as an upper triangle, and the deck draws it as a lower triangle. Each triangle shows a decoupled design. This drawing uses the deck's form. We selected the cell colours and the legend.
+Equation 3 in the paper (page 5) gives the coupled example. The paper uses an upper triangle for the decoupled matrix. The deck uses a lower triangle. Either form shows a decoupled design. This drawing uses the deck's form, with our cell colours and legend.
 
 ## Links
 

@@ -11,17 +11,17 @@ skills: axiomatic-select
 
 The horizontal axis shows the value of one FR. The vertical axis shows probability density.
 
-- The blue band shows the [design range](design-range.md), which holds the permitted FR values. The target sits in the middle of the band.
+- The blue band shows the [design range](design-range.md): the permitted FR values. The target is in the middle of the band.
 - The orange curve shows the [system range](system-range.md), which gives the frequency of each value from the selected design.
 - The hatched area under the curve and inside the band shows the [common range](common-range.md). Its share of the total area gives the probability that the design meets the FR.
 
-Two arrows name the two ways that a design misses. The bias equals the distance from the target to the curve peak. The variation equals the spread around the peak. The deck takes this spread as the square root of the variance. The common range grows when the bias or the variation gets smaller. Refer to [bias and variance](bias-and-variance.md).
+The arrows show two ways that values can miss the target. Bias is the distance from the target to the peak. Variation is the spread around the peak. The deck uses the square root of the variance for this spread. Less bias or variation increases the common range. Refer to [bias and variance](bias-and-variance.md).
 
-The right box gives formulas that turn the picture into a number. P equals the common range area divided by the system range area. The [information content](information-content.md) equals log2(1 / P) in bits. A density curve has an area of 1, so P equals the common range area.
+The box on the right gives the formulas. Divide the common range area by the system range area to get P. The [information content](information-content.md) equals log2(1 / P) in bits. A density curve has an area of 1, so P equals the common range area.
 
-**What we redraw.** The deck starts the picture with the design range on slide 17. Slide 18 adds the system range, and slide 19 adds the target, bias, common range, and variation. Slide 74 shows the full figure again. This drawing uses the full figure.
+**What we redraw.** Slide 17 shows the design range. Slide 18 adds the system range. Slide 19 adds the target, bias, common range, and variation. Our drawing uses the full figure from slide 74.
 
-The brackets under the axis help a reader tell the two ranges apart without colour.
+The brackets under the axis show which range is which without colour.
 
 Slides 73 and 75 give the formulas in the box. The deck caption says that the common range calculation treats the design range as a uniform distribution.
 

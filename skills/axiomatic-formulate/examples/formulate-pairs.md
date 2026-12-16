@@ -1,11 +1,11 @@
 # Weak and better FR statements
 
-These pairs show the six checks of `axiomatic-formulate`.
-Rows marked "paper" restate an example from Homay 2026 and link to its node.
+Compare weak and better statements for the six checks in `axiomatic-formulate`.
+Rows marked "paper" restate examples from Homay 2026 and link to the notes for them.
 The other rows show software examples.
 
-The test suite runs `adx frlint` on the first three tables.
-Every weak row must trigger the question of its table, and no better row can trigger it.
+The tests run `adx frlint` on the first three tables.
+For each pair, the tool must flag the weak statement for that table's check and accept the better statement.
 
 ## Neutral: a solution inside the FR
 

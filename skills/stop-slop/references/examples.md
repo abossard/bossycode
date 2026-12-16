@@ -1,6 +1,6 @@
 # Examples: from slop to no slop
 
-Each slop text below is an original, word for word. Each text under "No slop" follows [the skill](../SKILL.md): it keeps the facts of its original and adds none.
+Each example quotes the original word for word. The text under "No slop" follows [the skill](../SKILL.md): it keeps the facts and adds none.
 
 ## Short texts
 
@@ -16,8 +16,8 @@ No slop:
 
 What changed:
 
-- "Here's the thing" and "Let that sink in" hold no point, so they are gone.
-- "Not because the technology is complex. Because people are complex." were two fragments without a main verb. They are now parts of full sentences.
+- "Here's the thing" and "Let that sink in" add nothing.
+- "Not because the technology is complex. Because people are complex." are fragments without a main verb. The rewrite uses full sentences.
 
 ### Example 2: Teams and alignment
 
@@ -31,8 +31,8 @@ No slop:
 
 What changed:
 
-- "It turns out that", "The uncomfortable truth is that" and "And that's okay" hold no point, so they are gone.
-- The two statements keep every word.
+- "It turns out that", "The uncomfortable truth is that" and "And that's okay" add nothing.
+- The rewrite keeps every word of the two statements.
 
 ### Example 3: Competition
 
@@ -46,8 +46,8 @@ No slop:
 
 What changed:
 
-- "In today's fast-paced landscape" holds no point, so it is gone.
-- "Lean into discomfort" and "navigate uncertainty with clarity" are figures of speech, and a translator would have to ask what they mean. The rewrite uses plain verbs: accept and decide.
+- "In today's fast-paced landscape" adds nothing.
+- "Lean into discomfort" and "navigate uncertainty with clarity" make a translator guess the meaning. The rewrite uses plain verbs: accept and decide.
 
 ### Example 4: Speed, quality, cost
 
@@ -61,8 +61,8 @@ No slop:
 
 What changed:
 
-- "Speed. Quality. Cost." were three fragments. They are now part of one full sentence.
-- "That's it. That's the tradeoff." repeat the point, so they are gone.
+- "Speed. Quality. Cost." are three fragments. The rewrite puts all three in one sentence.
+- "That's it. That's the tradeoff." repeat the point.
 
 ### Example 5: The best teams
 
@@ -76,11 +76,11 @@ No slop:
 
 What changed:
 
-- The question, "Here's what I mean" and "Think about it" hold no point. The claim is now one statement.
+- The question, "Here's what I mean" and "Think about it" add nothing. The rewrite gives only the claim.
 
 ## Technical texts
 
-Each slop text in this part is real output, quoted word for word from a single message in an engineering blueprint or a chat transcript.
+Each original quotes one message from an engineering blueprint or chat transcript.
 
 ### Example 6: What a test asserts
 
@@ -94,8 +94,8 @@ No slop:
 
 What changed:
 
-- "Asserts bounded elapsed time against" packed a statement into a row of words. It is now a clause with a subject and a verb.
-- "Not merely that an error came back" became its own sentence.
+- "Asserts bounded elapsed time against" compresses a statement. The rewrite gives it a subject and a verb.
+- "Not merely that an error came back" gets its own sentence.
 
 ### Example 7: Why memory is not asserted
 
@@ -109,9 +109,9 @@ No slop:
 
 What changed:
 
-- "Self-disables across thread hops" used a coined phrase. The rewrite says when this happens: "when execution moves to another thread".
-- "Timeout + statement ceiling are the load-bearing limits" used a plus sign and a figure of speech. It is now "the limits that still apply".
-- "NOTE:" and the capitals in "NOT" are gone.
+- "Self-disables across thread hops" becomes "when execution moves to another thread".
+- "Timeout + statement ceiling are the load-bearing limits" uses a plus sign and a figure of speech. The rewrite names "the limits that still apply".
+- The rewrite drops "NOTE:" and the capitals in "NOT".
 
 ### Example 8: How to check a guard
 
@@ -125,9 +125,9 @@ No slop:
 
 What changed:
 
-- "A vacuous green" was a coined phrase. It is now "a pass proves nothing".
-- "A guard only ever run against an unchanged tree" became a clause with its own verb: "when a guard has only ever run against an unchanged tree".
-- "The mutate-and-rerun step is the load-bearing half" became a sentence that says what to do.
+- "A vacuous green" becomes "a pass proves nothing".
+- "A guard only ever run against an unchanged tree" gets its own verb: "when a guard has only ever run against an unchanged tree".
+- "The mutate-and-rerun step is the load-bearing half" becomes an instruction.
 
 ### Example 9: A required detail
 
@@ -141,9 +141,9 @@ No slop:
 
 What changed:
 
-- "Load-bearing" was a figure of speech. The sentence now says what depends on the detail.
-- "Not an optional nicety" repeats "required", so it is gone.
-- "C24/C29/C31" is written with commas and "and".
+- "Load-bearing" is a figure of speech. The rewrite says what depends on the detail.
+- "Not an optional nicety" repeats "required".
+- The rewrite replaces the slashes in "C24/C29/C31" with commas and "and".
 
 ### Example 10: Signals that the inspector observed
 
@@ -157,9 +157,9 @@ No slop:
 
 What changed:
 
-- "The external-state dependency driver" stacked three nouns. It is now the driver "dependency on external state".
-- "Was independently observed by this inspector" became "I myself observed".
-- The two dashes held a second statement. It is now its own sentence.
+- "The external-state dependency driver" stacks three nouns. The rewrite calls the driver "dependency on external state".
+- "Was independently observed by this inspector" becomes "I myself observed".
+- The words after the dash get their own sentence.
 
 ### Example 11: The state of the SQL
 
@@ -173,8 +173,8 @@ No slop:
 
 What changed:
 
-- "The key insight:" holds no point, so it is gone.
-- The dash joined two statements. Each one is now a sentence, and the plus sign is now "and".
+- "The key insight:" adds nothing.
+- The rewrite splits the statements at the dash and replaces the plus sign with "and".
 
 ### Example 12: A reproduced failure
 
@@ -188,8 +188,8 @@ No slop:
 
 What changed:
 
-- "`a->p`'s `corr(2, want=206)` call" put two names in front of the noun. It is now "the call `corr(2, want=206)` of `a->p`".
-- "Every" and "all 7" counted the same edges twice, and "exact" came twice. Each is said once.
+- "`a->p`'s `corr(2, want=206)` call" puts two names before one noun. The rewrite uses "the call `corr(2, want=206)` of `a->p`".
+- "Every" and "all 7" count the same edges twice, and "exact" occurs twice. The rewrite gives the count and the degree of precision once each.
 
 ### Example 13: The size of a diff
 
@@ -211,8 +211,8 @@ No slop:
 
 What changed:
 
-- Neither text had a verb in its first statement. Both are now full sentences.
-- "Clean" and "surgical" rated the diff and added no fact to the numbers, so they are gone.
+- Neither opening statement has a verb. Both rewrites use full sentences.
+- "Clean" and "surgical" rate the diff but add nothing to the numbers.
 
 ### Example 14: Three mistakes in criteria
 
@@ -226,14 +226,14 @@ No slop:
 
 What changed:
 
-- "A library the generator wrote" got its "that".
-- "Long-label containment" became "the containment of long labels".
-- The question to nobody became a statement, and "vacuous" became "pass without proving anything".
-- The three items of the list are now three sentences.
+- "A library the generator wrote" gets its "that".
+- "Long-label containment" becomes "the containment of long labels".
+- The rewrite answers the question directly and replaces "vacuous" with "pass without proving anything".
+- Each of the three items gets its own sentence.
 
 ## Texts from repositories
 
-Each slop text in this part is quoted word for word from the git history of a public repository. Each source line gives the two commits between which the owner edited the text.
+These originals come from the Git history of public repositories. Each source line lists the commits before and after the owner's edit.
 
 ### Example 15: When to run a skill
 
@@ -249,8 +249,8 @@ No slop:
 
 What changed:
 
-- "The coherent task or session boundary has been reached" put its nouns in a row and its verb in the passive. The task or the session is now the subject.
-- "Trigger:" became "Run extract when", and "requested extract" became "asks for it".
+- "The coherent task or session boundary has been reached" stacks nouns and uses the passive voice. The rewrite makes the task or session the subject.
+- "Trigger:" becomes "Run extract when", and "requested extract" becomes "asks for it".
 
 ### Example 16: A placeholder entity
 
@@ -266,8 +266,8 @@ No slop:
 
 What changed:
 
-- "The platform and system flows the domain provides" got its "that".
-- "Because it does not measure" could point at the diagram or at the entity. The rewrite names the entity.
+- "The platform and system flows the domain provides" gets its "that".
+- "Because it does not measure" could refer to the diagram or the entity. The rewrite names the entity.
 
 ### Example 17: A health model for each domain
 
@@ -283,9 +283,9 @@ No slop:
 
 What changed:
 
-- Each of the two sentences held two statements. They are now four sentences.
-- "A mix of manually build entities and modelling" became a clause with verbs: "build and model some entities manually".
-- "Each ALZ domains" is corrected to "each ALZ domain".
+- The rewrite splits each of the two sentences in two.
+- "A mix of manually build entities and modelling" becomes "build and model some entities manually".
+- "Each ALZ domains" becomes "each ALZ domain".
 
 ### Example 18: A checklist
 
@@ -309,10 +309,10 @@ No slop:
 
 What changed:
 
-- "Batch check-offs" was a coined phrase. It is now "collect ticks".
-- "A requirement not in the original EARS" became "a requirement that is not in the original EARS".
-- "The current correction's active criteria" became "the active criteria of the current correction".
-- The third bullet is unchanged, because it has none of the six constructions.
+- "Batch check-offs" becomes "collect ticks".
+- "A requirement not in the original EARS" becomes "a requirement that is not in the original EARS".
+- "The current correction's active criteria" becomes "the active criteria of the current correction".
+- The rewrite keeps the third bullet because it has none of the six constructions.
 
 ### Example 19: Alert rules without dependencies
 
@@ -328,8 +328,8 @@ No slop:
 
 What changed:
 
-- "Nothing in the system knows" gave a thing a human verb. It is now "records".
-- "What it does not carry is dependency" put the statement inside a clause that starts with "what". The subject now comes first.
+- "Nothing in the system knows" gives a thing a human verb. The rewrite uses "records".
+- "What it does not carry is dependency" puts the point in a clause that starts with "what". The rewrite puts the subject first.
 
 ### Example 20: Three benefits
 
@@ -349,11 +349,11 @@ No slop:
 
 What changed:
 
-- "A dependency says" gave a thing a human verb. It is now "shows".
-- "The entities you decide matter" became "the entities that you decide are important".
-- "Notification volume tracks" became "the number of notifications follows".
-- "A severity set per rule" became "a severity that is set for each rule".
-- The three labels and the third bullet are unchanged.
+- "A dependency says" gives a thing a human verb. The rewrite uses "shows".
+- "The entities you decide matter" becomes "the entities that you decide are important".
+- "Notification volume tracks" becomes "the number of notifications follows".
+- "A severity set per rule" becomes "a severity that is set for each rule".
+- The rewrite keeps all three labels and the third bullet.
 
 ### Example 21: What `harvest` reads
 
@@ -369,10 +369,10 @@ No slop:
 
 What changed:
 
-- The slop sentence put a long row of nouns in front of the two things that `harvest` reads. The rewrite names the brief first and then its two parts.
-- "What categories of criteria the EARS consistently misses" became "the categories of criteria that the EARS consistently misses".
-- "Meta-learning" was a coined label. It is now "this result".
-- "Feeds" and "sharpens" were figures of speech. They are now "goes into" and "makes more precise".
+- The original puts a row of nouns before the two things that `harvest` reads. The rewrite names the brief before its two parts.
+- "What categories of criteria the EARS consistently misses" becomes "the categories of criteria that the EARS consistently misses".
+- "Meta-learning" becomes "this result".
+- "Feeds" and "sharpens" become "goes into" and "makes more precise".
 
 ## Sentences without a point
 
@@ -380,7 +380,7 @@ Slop:
 
 > "It's important to note that security plays a crucial role."
 
-No slop: leave the sentence out. It states no fact that a reader can use, and "security plays a role" gives a thing a human verb. Write the fact that it announces.
+No slop: leave out the sentence. It gives the reader no fact, and "security plays a role" gives a thing a human verb. State the fact instead.
 
 Slop:
 
@@ -390,7 +390,7 @@ No slop: leave the opening out. Write what changed and what the reader should do
 
 ## Whole inputs
 
-Seven inputs and the text that the skill writes for each. Each slop text is an original input, word for word: the request as it was typed and, where the request names one, the file. Each case comes from a correction that the owner made to an agent's writing, and the files are synthetic copies.
+Seven inputs and their rewrites. Each original quotes the request and any file it names. Each case comes from a correction that the owner made to an agent's writing. The files are synthetic copies.
 
 ### Example 22: A README
 
@@ -464,10 +464,10 @@ MIT License.
 
 What changed:
 
-- The rewrite starts from the points that a new user needs: what the tool does, how to start it, how to contribute, and the license.
-- "Uptime monitoring solution" stacked three nouns. A verb now says what the tool does.
-- "All configuration lives in a single file" gave a thing a human verb. The configuration now "is in one file".
-- The praise ("robust", "seamlessly", "a breeze") held no fact, so no point came from it.
+- The rewrite gives a new user the purpose, setup, how to contribute, and the license.
+- "Uptime monitoring solution" stacks three nouns. A verb now says what the tool does.
+- "All configuration lives in a single file" gives a thing a human verb. The configuration now "is in one file".
+- The praise ("robust", "seamlessly", "a breeze") adds no fact.
 
 ### Example 23: A status for the user
 
@@ -489,10 +489,10 @@ No slop:
 
 What changed:
 
-- The answer to the question comes first.
-- "The fixture lives for a whole worker" gave a thing a human verb. Playwright now keeps the fixture.
-- "Test-scoped" was a label. The answer says what it means: once per test.
-- "Copied persistent profile" became "its own copy of the persistent profile", and "minimal/rich E2E tests" became "the minimal and the rich end-to-end test".
+- The rewrite answers the question first.
+- "The fixture lives for a whole worker" gives a thing a human verb. The rewrite says that Playwright keeps the fixture.
+- "Test-scoped" becomes once per test.
+- "Copied persistent profile" becomes "its own copy of the persistent profile", and "minimal/rich E2E tests" becomes "the minimal and the rich end-to-end test".
 
 ### Example 24: An explanation in simple words
 
@@ -508,7 +508,7 @@ No slop:
 
 What changed:
 
-- "DFS start order", "Kahn queue seeding" and "rank bucket order" were three noun stacks, each a label for a step. Each one now says what the layout does, without the name of an algorithm.
+- "DFS start order", "Kahn queue seeding" and "rank bucket order" each stack nouns to name a step. The rewrite describes each step without naming an algorithm.
 - "Are fixed" can mean repaired or constant. The answer says "come out the same every time".
 
 ### Example 25: A summary of an incident
@@ -570,10 +570,10 @@ No slop:
 
 What changed:
 
-- The summary starts from the points that the team needs: what happened, the cause, the fix and the follow-ups. The four checks that found nothing became one sentence.
-- The arrows ("inventory slow -> checkout holds DB tx during remote call -> pool exhausted") became sentences with a subject and a verb, so the reader sees what caused what.
-- "Marketing push email" stacked three nouns. It is now "an email for a marketing push".
-- "p95", "HPA" and "DB tx" are written out.
+- The summary gives the team what happened, the cause, the fix, and the follow-ups. It puts the four checks that found nothing in one sentence.
+- The arrows ("inventory slow -> checkout holds DB tx during remote call -> pool exhausted") become full sentences that explain the cause.
+- "Marketing push email" becomes "an email for a marketing push".
+- The rewrite spells out "p95", "HPA" and "DB tx".
 
 ### Example 26: A comment on an issue
 
@@ -602,10 +602,10 @@ No slop:
 
 What changed:
 
-- "Health-state borders" and "hardcoded hex colors" became clauses: "the borders that show the health state" and "hex colors that are written into the CSS".
-- The two fixes had no verb. Each one now says what to do.
-- "My guess at the cause" marks the finding as a hypothesis, which the request asks for.
-- Each reference has its own line and its link, because the request calls the references the most important part.
+- "Health-state borders" and "hardcoded hex colors" become "the borders that show the health state" and "hex colors that are written into the CSS".
+- The two fixes had no verb. The rewrite gives each one an instruction.
+- "My guess at the cause" marks the finding as a hypothesis, as requested.
+- Each reference gets its own line and link because the request gives references priority.
 
 ### Example 27: A design decision
 
@@ -646,10 +646,10 @@ Traffic for Orleans enters through Azure Front Door, passes an internal load bal
 
 What changed:
 
-- The arrows became a sentence that says where the traffic goes.
-- "The in-process client routes grain calls with the silo's cluster view" packed three ideas. The record says where the client runs, what it uses, and what it routes.
-- "Path routing" and "global anycast" became "routing by path" and "a global anycast address".
-- "NGINX ingress controller" stays, because it is the name that people use for the product.
+- The rewrite replaces arrows with a sentence that follows the traffic.
+- "The in-process client routes grain calls with the silo's cluster view" packs three ideas. The record says where the client runs, what it uses, and what it routes.
+- "Path routing" and "global anycast" become "routing by path" and "a global anycast address".
+- The rewrite keeps "NGINX ingress controller" because that is the name that people use.
 - The request states no consequences. The two in the record follow from its facts.
 
 ### Example 28: A note in a README
@@ -677,6 +677,6 @@ No slop, the "Outputs" section of `infra/provider/README.md`:
 
 What changed:
 
-- "provider.bicep healthEndpoints output" stacked three names. The note stands next to the output, so it says "this output".
-- "A downstream consumer nobody knows about" was a label for one script. The note names the script.
-- "A refactor of the output will break the dashboard pipeline" became a condition with a person who acts.
+- "provider.bicep healthEndpoints output" stacks three names. The note is next to the output, so it says "this output".
+- "A downstream consumer nobody knows about" means one script. The note names it.
+- "A refactor of the output will break the dashboard pipeline" becomes a condition that tells the reader what to do.

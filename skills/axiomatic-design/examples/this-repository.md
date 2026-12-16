@@ -1,7 +1,6 @@
 # Worked example: the axiomatic skills
 
-This example applies Axiomatic Design to the axiomatic skillset in this repository.
-The design matrix shows the order in which a maintainer changes parts.
+Use the design matrix to find the order in which a maintainer can change the axiomatic skills and their supporting files.
 
 <!-- adx matrix: decoupled -->
 
@@ -23,18 +22,18 @@ The design matrix shows the order in which a maintainer changes parts.
 | FR4 | 0   | X   | X   | X   | 0   |
 | FR5 | X   | 0   | 0   | 0   | X   |
 
-Class: decoupled. Sequence: the graph and the tool in either order, then the skills and drawings, then the eval cases.
+Class: decoupled. Set the graph and the tool in either order. Then set the skills and drawings, followed by the evaluation cases.
 
 Reason for each off-diagonal mark:
 
-- `(FR3, DP1)`: skills point to nodes by file name. Renaming or splitting a node breaks links in a skill.
-- `(FR3, DP2)`: skills tell the agent to run `adx.py`. A changed command or output changes what the agent does.
-- `(FR4, DP2)`: graders compare an answer with what `adx.py` calculates.
-- `(FR4, DP3)`: eval cases check what a skill output contains. A changed record format fails a grader.
+- `(FR3, DP1)`: Skills link to nodes by file name. If you rename or split a node, you break those links.
+- `(FR3, DP2)`: Skills tell the agent to run `adx.py`. If the command or its output changes, the agent acts differently.
+- `(FR4, DP2)`: Graders compare the answer with the result from `adx.py`.
+- `(FR4, DP3)`: Evaluation cases check the output of a skill. If the record format changes, a grader reports a failure.
 - `(FR5, DP1)`: `adx.py` builds `explorer.html` and `INDEX.md` from `nodes/`.
 
-After you edit a node, check skills that link to it and rebuild the graph.
-After you edit `adx.py`, check the skills and run the eval cases again.
-A change to an eval case or a drawing changes nothing else.
+After you edit a node, check the skills that link to it and rebuild the graph.
+After you edit `adx.py`, check the skills and run the evaluation cases again.
+A change to an evaluation case or a drawing changes no other part.
 
-Input constraint: `adx.py` uses only the Python standard library, so any skill runs it where Python is installed.
+Input constraint: `adx.py` uses only the Python standard library. Any skill can run it on a system with Python.

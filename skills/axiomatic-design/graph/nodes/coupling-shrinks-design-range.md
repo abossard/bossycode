@@ -6,11 +6,11 @@ summary: The deck states that coupling decreases the design range and robustness
 sources: suh-ch10 s20-s22
 ---
 
-The claim is the title of slide 22: "Coupling decreases the design range and thus robustness!!" The deck builds it up over three slides.
+The title of slide 22 states the claim: "Coupling decreases the design range and thus robustness!!" Three slides explain why.
 
-Slide 20 sets the scene. Most engineered systems must meet many FRs at each level, and "the relationship between the FRs determines how difficult it will be to satisfy the FRs within the desired certainty and thus complexity."
+Slide 20 notes that most engineered systems must meet many FRs at each level. It states that "the relationship between the FRs determines how difficult it will be to satisfy the FRs within the desired certainty and thus complexity."
 
-Slide 21 shows the problem: "If FRs are not independent from each other, the following situation may exist." It draws two plots. The system range of FR1 partly overlaps its design range, and an arrow moves it toward the range. The system range of FR2 lies outside its design range, and an arrow moves it farther away. A change that helps FR1 harms FR2.
+Slide 21 shows the problem: "If FRs are not independent from each other, the following situation may exist." In the first plot, the system range of FR1 partly overlaps its design range. An arrow shows a shift toward that range. In the second plot, the system range of FR2 lies outside its design range. An arrow shows a shift farther away. One change helps FR1 and makes FR2 harder to meet.
 
 Slide 22 gives the formulas for three FRs:
 
@@ -21,9 +21,9 @@ Uncoupled                  Decoupled
 ΔDP3 = ΔFR3 / A33          ΔDP3 = (ΔFR3 − |A31·ΔDP1| − |A32·ΔDP2|) / A33
 ```
 
-The slide prints the formulas without comment. The title links ΔFR to the variation that an FR can have. ΔDP then names the variation that its DP can have. In the [uncoupled design](uncoupled-design.md), DP2 gets the full FR2 allowance. In the [decoupled design](decoupled-design.md), DP1 uses the part |A21·ΔDP1|, and DP2 gets the rest. Each element off the diagonal takes another part.
+The slide does not explain the formulas. In the context of the title, ΔFR is the permitted variation in an FR, and ΔDP is the permitted variation in its DP. In the [uncoupled design](uncoupled-design.md), DP2 can use the full allowance for FR2. In the [decoupled design](decoupled-design.md), DP1 uses |A21·ΔDP1| of that allowance. DP2 can use only what remains. Each nonzero element off the diagonal reduces the allowance.
 
-The formulas support two conclusions. A decoupled design obeys the [Independence Axiom](independence-axiom.md) but still loses this room. An uncoupled design stays more robust. More off-diagonal elements leave less room, so the designer can select a design with fewer elements.
+A decoupled design obeys the [Independence Axiom](independence-axiom.md) but permits less variation. An uncoupled design is more robust. More nonzero elements off the diagonal leave less room for variation, so the designer can select a design with fewer of them.
 
 ![Adjusting for FR1 moves the system range of FR2 away from its design range](../../visuals/coupling-range.svg)
 

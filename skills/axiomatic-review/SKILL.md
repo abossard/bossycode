@@ -5,33 +5,32 @@ description: Review an existing design, architecture, diff, or codebase for coup
 
 # Axiomatic review
 
-Keep implementation and test files read-only.
-Save only the review file that the user asked for.
+Read implementation and test files without changing them. Save only the requested review file.
 
-Do these seven steps in order:
+Follow these seven steps:
 
-1. **Take FRs from what must hold.** Read tests, contracts, service levels, and the issue, not module names. Record each design range and source, or mark it `inferred`.
-2. **Find the DP for each FR.** Identify what persons change to make each FR hold. Record any FR without its own DP and any DP with no FR.
-3. **Fill the design matrix from evidence.** Put `X` when a DP change can push an FR out of range. Label each `X` as `ran`, `read` (file and line), or `history`, and put `?` for unchecked cells.
-4. **Classify with the tool.** Run `python3 tools/adx.py matrix <file>` (resolve the path relative to this file).
-5. **Keep decoupled designs.** Report a decoupled design with its sequence and recommend no restructure. Note that two FRs on one DP is common, and an unstable FR is a robustness issue.
-6. **Recommend the smallest repair.** Order: record the sequence, cut one coupling mark, add or split a DP, replace a DP, question the FRs. Classify the repaired matrix.
-7. **List remaining uncertainty.** Name every `?` cell, every inferred FR, and every part that you did not examine.
+1. **Find the FRs.** Use tests, contracts, service levels, and the issue as evidence. Module names do not show what must hold. Record each design range and its source, or mark it `inferred`.
+2. **Find the DP for each FR.** Identify what a maintainer changes to meet each FR. Record FRs without their own DP and DPs with no FR.
+3. **Fill the design matrix from evidence.** Mark `X` if a change to a DP can move an FR out of range. Label each `X` as `ran`, `read` (file and line), or `history`. Mark unchecked cells with `?`.
+4. **Classify the matrix.** Run `python3 tools/adx.py matrix <file>` from the directory of this file.
+5. **Keep decoupled designs.** Report the sequence and recommend no change to the structure. Two FRs often share a DP. An unstable FR is a robustness issue.
+6. **Recommend the smallest repair.** Try these in order: record the sequence, remove one coupling mark, add or split a DP, replace a DP. Question the FRs last. Classify the repaired matrix.
+7. **List what is uncertain.** Name every `?` cell, every inferred FR, and every part that you did not examine.
 
 ## Writing rules
 
-Write all output text in strict ASD-STE100:
+Use strict ASD-STE100:
 
 - Use active voice, simple tenses, and one topic per sentence.
-- Keep procedural sentences to 20 words or less, and descriptive sentences to 25 words or less.
-- Keep paragraphs to 6 sentences or less, and noun clusters to 3 words or less.
+- Use at most 20 words per procedural sentence and 25 per descriptive sentence.
+- Use at most 6 sentences per paragraph and 3 words per noun cluster.
 - Use no em dashes, no contractions, and no Latin abbreviations.
-- Use only approved ASD-STE100 words, with [GLOSSARY.md](GLOSSARY.md) as the only list of permitted Axiomatic Design terms.
-- Answer first in the person's own words: can each requirement change independently, and what one change fixes coupling. Keep glossary terms and tool output below the answer.
-- Finish open points yourself when you can instead of naming another skill.
+- Use approved ASD-STE100 words and the terms in [GLOSSARY.md](GLOSSARY.md).
+- In the person's words, say if each requirement can change on its own and what one change removes coupling. Put glossary terms and tool output below the answer.
+- Resolve questions yourself when you can, instead of pointing to another skill.
 - For saved files, run `python3 tools/adx.py stelint <file>`.
 
-When the cause is a leaky interface, use `ousterhout-review`.
-When the cause is shared state or effect order, use `simplicity-review`.
+For a leaky interface, use `ousterhout-review`.
+For shared state or the order of effects, use `simplicity-review`.
 Signs of coupling in code: [signs of coupling](https://github.com/abossard/bossycode/blob/main/skills/axiomatic-design/graph/nodes/sw-coupling-signals.md).
 Full review example: [a retry policy](examples/review-retry-policy.md).

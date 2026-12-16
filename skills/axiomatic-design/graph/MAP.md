@@ -1,23 +1,23 @@
 # Map: reading paths through the graph
 
-Use this map to study Axiomatic Design from the two sources.
-Each path lists notes to read in order, and each note cites its slide or page.
-Refer to [GLOSSARY.md](../GLOSSARY.md) for every permitted Axiomatic Design term, or open `explorer.html` in a browser.
+Follow a path to study Axiomatic Design from the two sources.
+Read the notes in order. Each note cites its slide or page.
+See [GLOSSARY.md](../GLOSSARY.md) for the permitted terms, or open `explorer.html` in a browser.
 
 ## The principles in twelve sentences
 
-1. Design is the interplay between what we want to get and how we get it ([design](nodes/design.md)).
-2. The work moves across four domains: customer, functional, physical, and process. Each domain is the "how" for the one to its left ([four domains](nodes/four-domains.md)).
-3. A functional requirement (FR) states what the design must do. One level holds a minimum independent set ([functional requirement](nodes/functional-requirement.md)).
+1. Design relates what we want to achieve to how we achieve it ([design](nodes/design.md)).
+2. Design spans four domains: customer, functional, physical, and process. Each domain after the first states the "how" for the one to its left ([four domains](nodes/four-domains.md)).
+3. A functional requirement (FR) states what the design must do. Use a minimum set of independent FRs at each level ([functional requirement](nodes/functional-requirement.md)).
 4. A design parameter (DP) is the physical variable that meets one FR ([design parameter](nodes/design-parameter.md)).
 5. Axiom 1 keeps the FRs independent of each other ([Independence Axiom](nodes/independence-axiom.md)).
-6. The design matrix maps DPs to FRs. Diagonal is uncoupled, triangular is decoupled in one order, and all other shapes are coupled ([design matrix](nodes/design-matrix.md)).
-7. Axiom 2 minimizes information content, which equals `log2(1 / P)` from the probability of success ([Information Axiom](nodes/information-axiom.md), [information content](nodes/information-content.md)).
+6. The design matrix shows how each DP affects each FR. A diagonal matrix is uncoupled. A triangular matrix is decoupled in the correct order. All other forms are coupled ([design matrix](nodes/design-matrix.md)).
+7. Axiom 2 calls for the lowest information content, `log2(1 / P)`, where P is the probability of success ([Information Axiom](nodes/information-axiom.md), [information content](nodes/information-content.md)).
 8. Probability `P` is the share of the system range inside the design range ([common range](nodes/common-range.md)).
-9. Designers write lower-level FRs only after selecting the parent DP, by zigzagging between domains ([zigzagging](nodes/zigzagging.md)).
-10. Constraints limit permitted solutions and do not need to be independent ([constraint](nodes/constraint.md)).
-11. Essential FRs come straight from customer needs before any solution. No lower decision can fix a bad first level ([essential FR](nodes/essential-fr.md), [Theorem S3](nodes/theorem-s3.md)).
-12. Axioms check a design by deductive inference. Writing essential FRs uses induction and abduction, where language models struggle ([inference modes](nodes/inference-modes.md), [limits of LLMs](nodes/llm-limits.md)).
+9. When zigzagging between domains, select the parent DP before you write the FRs below it ([zigzagging](nodes/zigzagging.md)).
+10. Constraints limit which solutions you can use. They do not need to be independent ([constraint](nodes/constraint.md)).
+11. Write essential FRs directly from customer needs before you select a solution. Decisions at lower levels cannot correct an error in those FRs ([essential FR](nodes/essential-fr.md), [Theorem S3](nodes/theorem-s3.md)).
+12. Use deductive inference to check a design against the axioms. To write essential FRs, use induction and abduction. Language models struggle with both ([inference modes](nodes/inference-modes.md), [limits of LLMs](nodes/llm-limits.md)).
 
 ## Path 1: the idea in ten minutes
 
@@ -30,7 +30,7 @@ Refer to [GLOSSARY.md](../GLOSSARY.md) for every permitted Axiomatic Design term
 7. [Information Axiom](nodes/information-axiom.md).
 8. [Design range, system range, common range](nodes/fig-ranges.md).
 
-Check yourself: why does a triangular matrix pass Axiom 1 while a full matrix fails?
+Why does a triangular matrix satisfy Axiom 1 while a full matrix fails?
 
 ## Path 2: Axiom 1 in depth
 
@@ -42,7 +42,7 @@ Check yourself: why does a triangular matrix pass Axiom 1 while a full matrix fa
 6. Worked cases: [refrigerator](nodes/ex-refrigerator.md), [tube bending](nodes/ex-tube-bending.md), and [electrical connector](nodes/ex-electrical-connector.md).
 7. [The five common mistakes](nodes/common-mistakes.md).
 
-Check yourself: reorder the refrigerator freezer matrix by hand, then compare with `python3 ../tools/adx.py matrix nodes/ex-refrigerator.md`.
+Reorder the matrix for the refrigerator freezer by hand. Compare your result with `python3 ../tools/adx.py matrix nodes/ex-refrigerator.md`.
 
 ## Path 3: Axiom 2 in depth
 
@@ -51,7 +51,7 @@ Check yourself: reorder the refrigerator freezer matrix by hand, then compare wi
 3. [Bias and variance](nodes/bias-and-variance.md) and [robust design](nodes/robust-design.md).
 4. Worked cases: [buying a house](nodes/ex-buying-a-house.md) with [its drawing](nodes/fig-house-ranges.md), then [the van seat](nodes/ex-van-seat.md).
 
-Check yourself: why does town A fail even as the cheapest option? Calculate town C's 5.0 bits by hand.
+Why does town A fail even though it costs the least? Calculate town C's 5.0 bits by hand.
 
 ## Path 4: decomposition and the wider process
 
@@ -65,18 +65,18 @@ Check yourself: why does town A fail even as the cheapest option? Calculate town
 ## Path 5: problem formulation, the paper's subject
 
 1. [Problem formulation](nodes/problem-formulation.md).
-2. [Essential FR](nodes/essential-fr.md) against [derived FR](nodes/derived-fr.md), with [the drawing](nodes/fig-essential-fr-emergence.md).
+2. Compare an [essential FR](nodes/essential-fr.md) with a [derived FR](nodes/derived-fr.md). See [the drawing](nodes/fig-essential-fr-emergence.md).
 3. Checks: [non-substitutability](nodes/non-substitutability-test.md), [solution-neutral](nodes/solution-neutral.md), [acceptance](nodes/fr-acceptance.md), and [abstraction level](nodes/abstraction-level.md).
 4. Worked cases: [flying object](nodes/ex-flying-object.md), [phone](nodes/ex-phone.md), [tank level](nodes/ex-tank-level.md), and [road vehicle](nodes/ex-road-vehicle.md).
 5. Mistakes: [a solution inside an FR](nodes/how-in-what.md), [two FRs in one](nodes/compound-fr.md), [story restated](nodes/narrative-restatement.md), [FRs from user requirements](nodes/frs-from-user-requirements.md), and [early detail](nodes/premature-detail.md).
 6. Consequences: [Theorem S3](nodes/theorem-s3.md), [ontological asymmetry](nodes/ontological-asymmetry.md), and [same essential FRs across designers](nodes/designer-invariance.md).
 7. Theory behind formulation: [design knowledge](nodes/design-knowledge.md), [inference modes](nodes/inference-modes.md), and [limits of LLMs](nodes/llm-limits.md).
 
-Check yourself: why is "landing" not an essential FR of a flying object?
+Why is "landing" not an essential FR of a flying object?
 
 ## Path 6: our reading for software
 
-These notes hold this repository's reading for software, not the sources.
+These notes apply the theory to software. They give this repository's interpretation, not the sources' account.
 
 1. [The four domains in a software project](nodes/sw-domains.md).
 2. [Constraints in a software project](nodes/sw-constraints.md).
@@ -89,8 +89,8 @@ These notes hold this repository's reading for software, not the sources.
 ## Where the sources differ or stop
 
 - The presentation calls the first domain the customer domain. The paper calls it the business domain.
-- The presentation draws a decoupled matrix as a lower triangle, and the paper draws an upper triangle. The two forms are triangular.
+- The presentation shows a decoupled matrix as lower triangular. The paper shows it as upper triangular. Both forms are triangular.
 - The presentation asks for solution-neutral FRs everywhere. The paper argues that full neutrality holds only for essential FRs ([solution-neutral](nodes/solution-neutral.md)).
-- The presentation asks about the beverage can, the knob on the shaft, and the mayor of Boston with no answer. The notes record that silence and add no answer.
-- The paper's claim about language models rests on citations, not a new measurement.
-- The presentation is one introductory chapter. It names corollaries, most theorems, and complexity theory with little detail ([the deck as a source](nodes/suh-ch10.md)).
+- The presentation asks about the beverage can, the knob on the shaft, and the mayor of Boston. It gives no answers, and the notes give none on its behalf.
+- The paper cites earlier work for its claim about language models. It gives no new measurement.
+- The presentation covers one introductory chapter. It names corollaries, most theorems, and complexity theory but gives little detail ([the deck as a source](nodes/suh-ch10.md)).

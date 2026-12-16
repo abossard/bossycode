@@ -1,12 +1,12 @@
 # Graph schema
 
-The graph holds what the two sources tell about Axiomatic Design, one idea per file.
+The graph describes Axiomatic Design from two sources, one idea per file.
 Authors edit only the files in `nodes/`.
-Run `python3 ../tools/adx.py graph build` to build `INDEX.md`, `graph.json`, and `explorer.html`; do not edit those built files directly.
+Run `python3 ../tools/adx.py graph build` to produce `INDEX.md`, `graph.json`, and `explorer.html`. Do not edit those files directly.
 
 ## A node
 
-Each node sits at `nodes/<id>.md`, with its `id` in lower case with hyphens.
+Save each node at `nodes/<id>.md`. In its `id`, use lowercase and separate words with hyphens.
 
 ```markdown
 ---
@@ -64,14 +64,14 @@ Put one `key: value` pair per line in the header, with no nested keys.
 | `bridge` | This repository. | None. |
 
 A `bridge` node cites `bridge` and links to source nodes with `interprets`.
-Every other node cites at least one source document and holds only what its sources tell.
+Every other node cites at least one source document. Include only what the cited sources support.
 
 ## Links
 
 Write each link as a normal Markdown link to another node file.
 Write typed links under `## Links` as `- <relation>: [text](<id>.md)`.
 Inline links count as untyped `mentions`.
-Write each link once on the starting node, and the build adds the reverse link.
+Write each link once in the node that points to the other node. The build adds the reverse link.
 
 | Relation | Read as |
 |----------|---------|
@@ -94,15 +94,15 @@ Write each link once on the starting node, and the build adds the reverse link.
 
 ## Figures
 
-Embed drawings with `![alt](../../visuals/<name>.svg)`, or write a Markdown table when the source figure is a table.
-Redraw every visual in `../visuals/`; never copy images from the PDFs.
+Embed a drawing with `![alt](../../visuals/<name>.svg)`. Use a Markdown table if the source figure is a table.
+Redraw each visual in `../visuals/`. Do not copy images from the PDFs.
 
 ## Writing rules
 
-- Obey strict ASD-STE100 in every node body and `summary`.
+- Use strict ASD-STE100 in each node body and `summary`.
 - Use only Axiomatic Design terms from [GLOSSARY.md](../GLOSSARY.md) as domain exceptions.
-- Quote a source in double quotes with its locator only when exact wording matters.
-- Keep the body to 60 lines or less. Split a node that needs more.
+- Use double quotes and give the locator when the exact words of a source matter.
+- Keep the body to 60 lines or less. Split the node if it needs more lines.
 - Use no em dashes.
 - Record any source typo under "Deck erratum".
 
@@ -117,11 +117,11 @@ python3 ../tools/adx.py glossary ../GLOSSARY.md
 `graph lint` checks headers, types, relations, source locators, links, drawings, em dashes, and line limits.
 `stelint` checks sentence length, paragraph length, active voice, and approved ASD-STE100 words.
 
-To check verbatim quotations against your copies of the two PDFs, run:
+To check exact quotations against your copies of the two PDFs, run:
 
 ```bash
 python3 ../tools/quote_check.py --deck ch10_axiomatic.pdf --paper 2605.25735v1.pdf
 ```
 
-The script checks every double-quoted phrase against its cited slides or pages.
-For image-only slides, compare by eye and add a row to `quotes-checked-by-eye.tsv`.
+The script looks for each phrase in double quotes on the cited slides or pages.
+For slides that contain only an image, compare the text by eye and add a row to `quotes-checked-by-eye.tsv`.

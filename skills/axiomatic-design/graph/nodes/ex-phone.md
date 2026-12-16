@@ -7,7 +7,7 @@ sources: homay-2026 p10
 skills: axiomatic-formulate
 ---
 
-The paper uses the phone twice.
+The paper uses the phone in two contexts: how to define essential FRs and how they can change.
 
 **As a case of essential FRs.** A phone has two primary [essential FRs](essential-fr.md):
 
@@ -16,20 +16,20 @@ The paper uses the phone twice.
 
 "If a device does not satisfy both FRs, it cannot be categorized as a phone." This statement applies the [non-substitutability test](non-substitutability-test.md).
 
-**As a case of creativity.** Progress added a third essential FR, especially through the use of electromagnetic waves:
+**As a case of creativity.** Technical advances, especially the use of electromagnetic waves, made a third essential FR possible:
 
 3. Mobility.
 
-With this FR, the phone became a mobile phone. The paper calls this a case where [creativity](creativity.md) adds a new essential FR. The original FRs remain as a subset of the larger set.
+With this FR, the phone became a mobile phone. The paper uses it to show how [creativity](creativity.md) can add an essential FR without removing the original FRs.
 
 **As a case of bad formulation.** A designer can rewrite the first two FRs for a mobile phone as "receive a call over electromagnetic waves" and "make a call over electromagnetic waves". The paper lists four errors in these statements:
 
-- They move the transmission medium into the functional domain ([how in the what](how-in-what.md)). The medium is a contingent choice.
-- They limit the solution space too early.
+- They name a transmission medium in the functional domain ([how in the what](how-in-what.md)). The medium depends on the solution.
+- They rule out possible solutions too early.
 - They put more than one FR into one statement ([compound FR](compound-fr.md)).
-- They hide the more general essential FRs that set the phone and the mobile phone.
+- They hide the more general essential FRs that define the phone and the mobile phone.
 
-The paper treats the same technology differently in the two cases. Electromagnetic waves made a new FR, mobility, possible. The writer keeps the waves out of every FR.
+Electromagnetic waves made mobility possible. That does not make electromagnetic waves part of any FR.
 
 ## Links
 

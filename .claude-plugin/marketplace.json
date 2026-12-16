@@ -9,7 +9,7 @@
     {
       "name": "bossycode",
       "source": "./",
-      "description": "Five Axiomatic Design skills over a cited knowledge graph with a checking tool, the Ousterhout and Grokking Simplicity reviews, and stop-slop."
+      "description": "Five Axiomatic Design skills with a cited graph and checker. Build code theories with Naur (1985), review with Ousterhout and Grokking Simplicity, and write with stop-slop."
     }
   ]
 }

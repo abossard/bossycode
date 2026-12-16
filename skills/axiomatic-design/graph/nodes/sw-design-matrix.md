@@ -7,11 +7,11 @@ sources: bridge
 skills: axiomatic-decompose axiomatic-review
 ---
 
-This node gives our reading. The deck states that each element in the [design matrix](design-matrix.md) shows the FR change from a DP change. Software has no partial derivative to measure, so a mark raises a question about change.
+In the deck, each cell in the [design matrix](design-matrix.md) shows the effect of a DP on an FR. In code, check what a change can break instead of measuring a partial derivative. This is our reading for software.
 
-**An X at (FRi, DPj) means that a DPj change can move FRi outside its [design range](design-range.md).** Check FRi again after the change. A 0 means that a DPj change cannot move the FR.
+**An X at (FRi, DPj) means that changing DPj can put FRi outside its [design range](design-range.md).** Check FRi again after the change. A 0 means that FRi does not change when DPj changes.
 
-A mark is a claim, so write down its evidence. From strongest to weakest:
+Record the evidence for each mark. From strongest to weakest:
 
 | Evidence | What was done |
 |----------|---------------|
@@ -20,17 +20,17 @@ A mark is a claim, so write down its evidence. From strongest to weakest:
 | `history` | Changes for the FR have touched the DP in past commits. |
 | `guess` | Nobody checked. Mark it `?` in the matrix. |
 
-An import alone does not make an X. If an interface hides DP decisions, a change inside the DP cannot move caller FRs. The cell then holds 0. This rule links to [information hiding](sw-related-lenses.md).
+An import alone does not justify an X. If the interface hides the decisions inside the DP, an internal change leaves the caller's FRs unchanged. Mark the cell 0. This is [information hiding](sw-related-lenses.md).
 
 What the three forms mean for the work:
 
-- [Uncoupled](uncoupled-design.md). One owner handles each requirement. A change request touches one DP, and the other FRs need no new check.
-- [Decoupled](decoupled-design.md). An order applies. Build, tune, and migrate in the [DP sequence](dp-sequence.md). Check every lower FR again after an early DP change. A last-DP change stays local.
-- [Coupled](coupled-design.md). A fix to one requirement changes another, and a fix to that requirement changes the first. Teams see endless tuning or two bugs that take turns.
+- [Uncoupled](uncoupled-design.md). One owner handles each requirement. Change its DP without checking the other FRs again.
+- [Decoupled](decoupled-design.md). Build, tune, and migrate in the [DP sequence](dp-sequence.md). If an early DP changes, check the later FRs again. A change to the last DP stays local to its FR.
+- [Coupled](coupled-design.md). A fix to one FR changes another. Fixing the second changes the first. This can lead to more tuning or to two bugs that recur in turn.
 
-The mark shape also gives a clue before classification. A full row means that every DP can change one FR. The row can mark a [constraint](sw-constraints.md). It can also mean that the FR has more than one function, which the graph calls "[holds several FRs](compound-fr.md)". A full column marks a DP that every FR uses, for example a shared configuration object or base class.
+A full row shows that every DP can change the same FR. The row can show a [constraint](sw-constraints.md) or a requirement that "[holds several FRs](compound-fr.md)". A full column shows a DP that every FR uses, for example a shared configuration object or base class.
 
-`python3 ../../tools/adx.py matrix <file>` classifies a matrix in a Markdown table. It gives the sequence. For a coupled design, it names the smallest mark set to remove.
+`python3 ../../tools/adx.py matrix <file>` classifies a matrix from a Markdown table. It gives the sequence. For a coupled design, it gives the smallest set of marks to remove.
 
 ## Links
 

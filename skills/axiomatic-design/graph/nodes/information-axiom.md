@@ -15,15 +15,15 @@ The second axiom reads: "Minimize the information content of the design." (slide
 I = log2(1/P) = −log2 P
 ```
 
-A design that always meets its FR has P = 1 and an information content of zero. A lower chance of success gives a higher information content. Thus, a low information content gives a high probability of success. The paper states the idea as follows: the axiom "chooses the best design (i.e., the design with the highest probability of success) among candidate designs (i.e., sets of DPs)" (page 3).
+A design that always meets its FR has P = 1 and zero information content. The lower the chance of success, the higher the information content. The axiom "chooses the best design (i.e., the design with the highest probability of success) among candidate designs (i.e., sets of DPs)" (page 3).
 
-The probability comes from two ranges for each FR. The [design range](design-range.md) is the band of permitted values. The [system range](system-range.md) is the spread from the selected design. Their overlap is the [common range](common-range.md), and its share of the system range equals P.
+Use two ranges to find P for each FR. The [design range](design-range.md) gives the permitted values. The [system range](system-range.md) gives the spread of values from the selected design. Their overlap is the [common range](common-range.md). Its share of the system range equals P.
 
 The deck names two ways to lower the information content: "elimination of bias and reduction of variance" (slide 81). Refer to [bias and variance](bias-and-variance.md) and [robust design](robust-design.md).
 
-The designer applies this axiom after the [Independence Axiom](independence-axiom.md). The first axiom selects the designs that pass, and the second axiom ranks them.
+Apply this axiom after the [Independence Axiom](independence-axiom.md). The first axiom rules out designs that fail. The second ranks the rest.
 
-The deck gives a worked case about [buying a house](ex-buying-a-house.md). It compares three towns, four FRs, and a total in bits for each town. For software, refer to [information content in software](sw-information-content.md).
+The deck's [buying a house](ex-buying-a-house.md) example checks three towns against four FRs and gives the total in bits for each town. For software, refer to [information content in software](sw-information-content.md).
 
 ## Links
 

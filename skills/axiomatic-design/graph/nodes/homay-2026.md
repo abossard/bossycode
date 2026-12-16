@@ -8,13 +8,13 @@ sources: homay-2026 p1-p14
 
 Aydin Homay, Technische Universität Dresden. arXiv:2605.25735v1 [cs.AI], 2026-05-25. The paper has 14 pages and 22 references. This graph uses page numbers `p1` to `p14`.
 
-**The argument in five sentences.**
+**Five points.**
 
-1. [Problem formulation](problem-formulation.md) moves from customer needs to first-level FRs. The paper calls it the most critical step. The axioms check designs but do not infer these FRs ([inference modes](inference-modes.md)).
+1. [Problem formulation](problem-formulation.md) turns customer needs into first-level FRs. The paper calls this the most critical step. The axioms can check a design but do not tell you how to infer these FRs ([inference modes](inference-modes.md)).
 2. The paper gives first-level FRs a separate name, [essential FRs](essential-fr.md). It calls all lower FRs [derived FRs](derived-fr.md).
-3. Essential FRs come from needs alone. They stay solution-neutral and cannot have a substitute. The paper says that each designer gets the same set ([designer invariance](designer-invariance.md)).
-4. Essential FRs shape the DPs and all lower levels. A lower-level change cannot reshape an essential FR. No lower decision can repair a top error or coupling ([ontological asymmetry](ontological-asymmetry.md), [Theorem S3](theorem-s3.md)).
-5. A designer finds essential FRs through abstract thinking at the [right level](abstraction-level.md) and abduction. The paper says that current language models do this poorly ([limits of LLMs](llm-limits.md)).
+3. Essential FRs come from needs alone. They are solution-neutral and have no substitutes. The paper says that each designer gets the same set ([designer invariance](designer-invariance.md)).
+4. Essential FRs set the DPs and all lower levels. Changes below cannot alter the essential FRs or fix errors or coupling at the top ([ontological asymmetry](ontological-asymmetry.md), [Theorem S3](theorem-s3.md)).
+5. To find essential FRs, a designer uses abstract thinking at the [right level](abstraction-level.md) and abduction. The paper says that current language models do this poorly ([limits of LLMs](llm-limits.md)).
 
 | Pages | Section | Start at |
 |-------|---------|----------|
@@ -31,7 +31,7 @@ The paper has two figures: the mapping between the domains ([four domains](fig-f
 **Limits.**
 
 - It is a position paper. It uses Suh's three books (1990, 2001, 2005) and examples. It reports no experiment and no study with designers.
-- Its claim about language models rests on cited work, not on a test of its own.
+- It cites other work for its claim about language models and reports no test of its own.
 - It covers only the first level. Future work will cover decomposition and the effect of essential FRs on modular design.
-- Its examples are short. Most examples give a list of FRs without ranges or a design matrix.
+- The examples are short. Most list FRs without ranges or a design matrix.
 - It differs from the deck in wording: "business domain" for the customer domain, and an upper triangle for the decoupled matrix.

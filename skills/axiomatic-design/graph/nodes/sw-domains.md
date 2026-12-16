@@ -7,7 +7,7 @@ sources: bridge; suh-ch10 s4
 skills: axiomatic-design axiomatic-formulate axiomatic-decompose axiomatic-review
 ---
 
-This node gives our reading. The deck gives software one row in its [table of domains](fig-domain-table.md). The row lists software attributes, program output, input variables or modules, and subroutines, machine code, and compilers. That row gives too little detail, so this node adds the reading below.
+The deck gives software one row in its [table of domains](fig-domain-table.md). It lists software attributes, program output, input variables or modules, and subroutines, machine code, and compilers. Our table adds detail for software projects.
 
 | Domain | In a software project | Where to find it |
 |--------|-----------------------|------------------|
@@ -16,15 +16,15 @@ This node gives our reading. The deck gives software one row in its [table of do
 | Physical ([DP](design-parameter.md)) | The thing that we choose so that the FR holds: a module, an interface, a data structure, an algorithm, a parameter. | Code structure, schemas, configuration. |
 | Process ([PV](process-variable.md)) | What produces and runs the DP: source files, the build and deploy pipeline, infrastructure, the team that owns it. | Repository layout, pipeline definitions, ownership files. |
 
-Three tests tell the domains apart.
+Three checks help separate FRs from DPs:
 
-- An FR stays true after a rewrite. If the statement stays true after a team rebuilds the system in another language and architecture, it is an FR. If the rewrite removes it, the item is a DP or [derived FR](derived-fr.md).
-- An FR starts with a verb, and a DP is a noun. "Reject a request that carries no valid token" is an FR. "The token validator" is the DP.
-- A team can swap a DP. If two different candidates can meet the FR, each candidate is a DP. The team then makes a design decision.
+- Ask whether the statement still applies after a rewrite in another language and architecture. If it does, it states a function. If the rewrite removes it, it states a DP or a [derived FR](derived-fr.md).
+- State an FR with a verb and name a DP with a noun. "Reject a request that carries no valid token" is an FR. "The token validator" is the DP.
+- Ask whether two choices can meet the same FR. Each is a candidate DP. The team selects one.
 
-A user story is usually a CA. It often holds a means in its text ("as a user I want a dropdown so that..."). The part after "so that" states the need. The dropdown is a candidate DP, and [problem formulation](problem-formulation.md) sets it aside.
+A user story usually states a CA. It often names a solution ("as a user I want a dropdown so that..."). The part after "so that" states the need. The dropdown is a candidate DP. Set it aside during [problem formulation](problem-formulation.md).
 
-The DP-to-PV mapping often matters in software. A module that three teams must change together has a coupled [process matrix](process-design-equation.md). The same holds when the module ships only with another service. The code design can still look clean.
+The mapping from DPs to PVs often matters in software. If three teams must change a module together, the [process matrix](process-design-equation.md) is coupled. The same applies if the module can ship only with another service. The code can still look clean.
 
 ## Links
 

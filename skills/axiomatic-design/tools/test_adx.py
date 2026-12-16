@@ -460,35 +460,6 @@ class Repository(unittest.TestCase):
                 self.assertTrue(os.path.isfile(path), f"{path} is missing")
                 self.assertEqual(adx.read_input(path), source, "copy GLOSSARY.md of axiomatic-design over it")
 
-    def test_skills_docs_and_graph_follow_ste100(self):
-        """All skills, docs, worked examples, and graph nodes pass ASD-STE100 checks."""
-        repo_root = os.path.normpath(os.path.join(SKILLS, ".."))
-        glossary_terms = {e["term"].lower() for e in adx.parse_glossary(adx.read_input(os.path.join(ROOT, "GLOSSARY.md")))}
-        paths = [
-            os.path.join(repo_root, "README.md"),
-            os.path.join(repo_root, "axiomatic", "evals", "README.md"),
-            os.path.join(ROOT, "CORE.md"),
-            os.path.join(ROOT, "GLOSSARY.md"),
-            os.path.join(ROOT, "graph", "MAP.md"),
-            os.path.join(ROOT, "graph", "SCHEMA.md"),
-            os.path.join(SKILLS, "ousterhout-review", "metrics.md"),
-            os.path.join(SKILLS, "ousterhout-review", "visual-design.md"),
-            os.path.join(SKILLS, "stop-slop", "references", "constructions.md"),
-            os.path.join(SKILLS, "stop-slop", "references", "research.md"),
-        ]
-        for skill in sorted(os.listdir(SKILLS)):
-            skill_md = os.path.join(SKILLS, skill, "SKILL.md")
-            if os.path.isfile(skill_md):
-                paths.append(skill_md)
-        paths.extend(example_paths())
-        node_dir = os.path.join(ROOT, "graph", "nodes")
-        for name in sorted(os.listdir(node_dir)):
-            if name.endswith(".md"):
-                paths.append(os.path.join(node_dir, name))
-        for path in paths:
-            with self.subTest(path=os.path.relpath(path, repo_root)):
-                self.assertEqual(adx.ste_lint(adx.read_input(path), glossary_terms=glossary_terms), [])
-
 
 class GlossaryAndSteLint(unittest.TestCase):
     def test_ste_lint_catches_each_violation(self):

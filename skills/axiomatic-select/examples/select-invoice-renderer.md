@@ -1,17 +1,16 @@
 # Worked example: selecting an invoice renderer
 
-This example walks through `axiomatic-select` with a normal system range and evidence labels.
-The winning candidate is neither the fastest nor the cheapest option.
+Use `axiomatic-select` to compare ranges, including a normal distribution, and label the evidence. Neither the fastest nor the cheapest option meets the requirements most often.
 
 <!-- adx info best: A -->
 
 ## Steps 1 to 3: ranges and evidence
 
 The billing team confirmed three FRs.
-Candidate A is a headless browser that prints the HTML invoice.
-Candidate B is a PDF library with a hand-built layout.
-Candidate C is a vendor rendering service.
-All three keep the FRs independent because the renderer is one DP and changes nothing else.
+Candidate A prints the HTML invoice in a headless browser.
+Candidate B uses a PDF library and a layout that the team builds by hand.
+Candidate C uses a service from a vendor.
+Treat the FRs as independent for all three candidates: each renderer is one DP and changes nothing else.
 
 | FR | Design range | A | B | C | Evidence |
 |----|--------------|---|---|---|----------|
@@ -36,8 +35,8 @@ Best: A with 0.18 bits (probability of meeting every FR 0.88).
 
 ## Step 5: decide
 
-Recommend A, the headless browser, with 0.18 bits.
+Select A, the headless browser, with 0.18 bits.
 
-- Second-best option: C with 2.71 bits. B finishes last with 3.17 bits even though it is faster and cheaper. B matches the approved layout in only 11 % of cases, and speed cannot fix that.
-- All of A's bits come from FR1: 12 % of renders take more than 3 seconds. Keep a warm browser instance to decrease variance, because the mean of 2.4 s already sits inside the design range.
-- Weakest input: C's layout range is an estimate from a demo. Even if C matched 100 % of golden invoices, its total would drop to 2.13 bits and still lose to A. Even at C's best stated cost and speed, A still wins, so no extra measurement is necessary.
+- C is second with 2.71 bits. B is faster and cheaper but comes last with 3.17 bits. B matches the approved layout in only 11 % of cases. Speed does not improve the match.
+- FR1 accounts for all of A's bits. A takes more than 3 seconds for 12 % of invoices. The mean of 2.4 s is already in range. Keep a browser instance warm to reduce variance.
+- The least certain input is C's layout range, which comes from a demo. Even at a 100 % match with golden invoices, C would still lose at 2.13 bits. A also wins at C's best stated cost and speed. You do not need more measurements.

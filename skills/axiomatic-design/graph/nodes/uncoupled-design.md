@@ -7,7 +7,7 @@ sources: suh-ch10 s12 s15 s22 s60 s73
 skills: axiomatic-decompose axiomatic-review
 ---
 
-Slide 12 gives the matrix of an uncoupled design as equation (1.4):
+Slide 12 gives the matrix for an uncoupled design in equation (1.4):
 
 ```
         | A11  0   0  |
@@ -15,7 +15,7 @@ Slide 12 gives the matrix of an uncoupled design as equation (1.4):
         |  0   0  A33 |
 ```
 
-One DP meets each FR, and no DP changes a second FR. Slide 22 shows the change equations:
+Each FR has one DP. No DP changes a second FR. Slide 22 gives the equations for adjusting the DPs:
 
 ```
 ΔDP1 = ΔFR1 / A11
@@ -23,13 +23,13 @@ One DP meets each FR, and no DP changes a second FR. Slide 22 shows the change e
 ΔDP3 = ΔFR3 / A33
 ```
 
-Each line holds one FR and one DP. A designer can change any FR through its own DP. The designer can work in any order, and no other FR moves.
+Each equation links one FR to one DP. Adjust any FR through its own DP without changing another FR. The order does not matter.
 
-An uncoupled design obeys the [Independence Axiom](independence-axiom.md) without a condition. A [decoupled design](decoupled-design.md) obeys it only when the DPs follow the right order. The slide formulas show that the decoupled design leaves less room for change. Refer to [coupling shrinks the design range](coupling-shrinks-design-range.md).
+An uncoupled design obeys the [Independence Axiom](independence-axiom.md) in any order. A [decoupled design](decoupled-design.md) obeys it only if you set the DPs in the correct order. The formulas show that a decoupled design leaves less room for change. Refer to [coupling shrinks the design range](coupling-shrinks-design-range.md).
 
-The deck gives the sum for [information content](information-content.md) in this case. For n FRs, add the value for each FR (slide 73).
+For n FRs, add the [information content](information-content.md) of each FR (slide 73).
 
-The top level of the [refrigerator](ex-refrigerator.md) gives the deck's example (slide 60). The freezer section meets FR1, freeze food. The chiller section meets FR2, keep food cold:
+Slide 60 shows the top level of the [refrigerator](ex-refrigerator.md). The freezer section meets FR1, freeze food. The chiller section meets FR2, keep food cold:
 
 |     | DP1 | DP2 |
 |-----|-----|-----|

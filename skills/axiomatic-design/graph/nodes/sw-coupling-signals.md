@@ -7,7 +7,7 @@ sources: bridge
 skills: axiomatic-review
 ---
 
-This node gives our reading. The deck lists five [common mistakes](common-mistakes.md), and the paper adds mistakes in the first FRs. The table shows where each mistake can appear in code. Treat a sign as a prompt to fill the [design matrix](sw-design-matrix.md). The matrix and its evidence form the finding.
+This table applies the deck's five [common mistakes](common-mistakes.md) and the paper's mistakes in the first FRs to code. If you see a sign, check it in the [design matrix](sw-design-matrix.md). Base your finding on the matrix and its evidence.
 
 | Sign in the code or the history | Pattern in the matrix | Source idea | Change that removes it |
 |---------------------------------|-----------------------|-------------|------------------------|
@@ -22,7 +22,7 @@ This node gives our reading. The deck lists five [common mistakes](common-mistak
 | Two features write the same mutable state, or one depends on when the other runs. | An X that no interface shows. | [Coupled design](coupled-design.md) | Give the state one owner. See [related lenses](sw-related-lenses.md). |
 | A requirement names a technology, so every design has to contain it. | An FR that is really a DP. | [How inside what](how-in-what.md) | Restate the FR. Keep the technology as a candidate DP or as an input constraint. |
 
-Two cautions apply. Shared code does not cause coupling when FRs cannot change each other through it. A pure function with a stable contract gives a 0, not an X. A decoupled design obeys the Independence Axiom when the DPs follow its order. Reordering work costs less than restructuring code, so check for a triangle before a redesign.
+Shared code does not couple FRs unless a change to one can change another through it. A pure function with a stable contract gives a 0, not an X. A decoupled design obeys the Independence Axiom if you set the DPs in order. Reordering work costs less than restructuring code, so check for a triangle before you redesign.
 
 ## Links
 

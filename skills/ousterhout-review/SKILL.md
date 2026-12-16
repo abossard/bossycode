@@ -5,38 +5,36 @@ description: Apply Ousterhout's deep modules and information hiding to architect
 
 # Ousterhout review
 
-Accept a question, design proposal, subsystem, or diff.
-Keep implementation and test files read-only.
-Save only the design or review files that the user asked for.
+Review a question, proposal, subsystem, or diff.
+Do not edit code or tests. Save only the design or review files that the user requests.
 
 ## Compose available skills
 
-Use `codebase-design` for shared architecture terms when available.
-Invoke `improve-codebase-architecture` when available, passing the request, scope, output format, stop point, mutation limits, and Ousterhout criteria below.
-For a scoped review, request findings only rather than a wide survey or interview.
-When that skill is not available, assess the scope directly with this lens.
-Return source-backed findings, useful alternatives, and unresolved evidence gaps.
+Use `codebase-design` for shared design terms if available.
+If `improve-codebase-architecture` is available, pass it the request, scope, output format, stop point, edit limits, and criteria below.
+For a review with a defined scope, ask for findings only. Do not ask for a broader survey or interview.
+If that skill is not available, apply the criteria directly.
+Cite the source for each finding. Report useful alternatives and gaps in the evidence.
 
 ## Ousterhout criteria
 
-- Put substantial behavior behind simple interfaces. Judge complexity by what callers must know: invariants, ordering, errors, and configuration.
-- Hide design decisions that can change. Check if a data or policy change stays inside one module instead of spreading across callers.
-- Prefer deeper modules over extra layers that only forward calls. Tell which caller duties disappear and which new duties the change adds.
-- In existing code, decrease complexity or keep it stable for additions. Keep agreed behavior visible, and report real costs rather than cleanup guesses.
+- Put substantial behavior behind simple interfaces. Check what callers must know about invariants, order, errors, and configuration.
+- Hide design decisions that can change. Check if one module can handle a change in data or policy without changes to its callers.
+- Prefer deep modules to layers that only forward calls. Say which duties the change removes from callers and which it adds.
+- Reduce complexity in existing code or keep it stable when adding behavior. State which behavior must stay the same. Report costs that the evidence supports.
 
 ## Evidence and visuals
 
-Read [metric interpretation](metrics.md) when measurements or git history guide the review.
-Leave unavailable values unmeasured.
-Use [visual guidance](visual-design.md) for requested maps or boundary changes.
-Finish when the review has concrete evidence and explicit uncertainty.
+Read [metric interpretation](metrics.md) when you use measurements or Git history. Do not guess missing values.
+Use the [visual guide](visual-design.md) for requested maps or changes to boundaries.
+Finish when you can show the evidence and state what remains uncertain.
 
 ## Writing rules
 
 Write all output text in strict ASD-STE100:
 
 - Use active voice, simple tenses, and one topic per sentence.
-- Keep procedural sentences to 20 words or less, and descriptive sentences to 25 words or less.
-- Keep paragraphs to 6 sentences or less, and noun clusters to 3 words or less.
+- Use at most 20 words per sentence in a procedure and 25 in a description.
+- Use at most 6 sentences in each paragraph and 3 nouns in a row.
 - Use no em dashes, no contractions, and no Latin abbreviations.
 - Use only approved ASD-STE100 words, plus exact code identifiers in backticks.

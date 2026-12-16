@@ -1,13 +1,12 @@
 # Axiomatic Design on one page
 
-This page summarizes the shared terms of the five axiomatic skills.
-Every permitted Axiomatic Design term is in [GLOSSARY.md](GLOSSARY.md).
-Each link below opens its note in the [knowledge graph](graph/INDEX.md), with slide and page sources.
+The five axiomatic skills use the terms in [GLOSSARY.md](GLOSSARY.md).
+Find the source slides and pages in the notes of the [knowledge graph](graph/INDEX.md).
 
 ## What and how
 
-[Design](graph/nodes/design.md) is the back-and-forth work between what we want to get and how we get it.
-The work moves across [four domains](graph/nodes/four-domains.md).
+[Design](graph/nodes/design.md) moves between what you need and how you get it.
+This work spans [four domains](graph/nodes/four-domains.md).
 Each domain on the right is the "how" for the domain to its left.
 
 | Domain | Holds | In software ([our reading](graph/nodes/sw-domains.md)) |
@@ -17,15 +16,15 @@ Each domain on the right is the "how" for the domain to its left.
 | Physical | [DP](graph/nodes/design-parameter.md): what you select for one FR | A module, interface, data structure, algorithm, or setting |
 | Process | [PV](graph/nodes/process-variable.md): what makes the DP | Code, pipeline, infrastructure, or owning team |
 
-- An **FR** starts with a verb, holds one function, names no solution, and carries a [design range](graph/nodes/design-range.md). The FRs at one level form a minimum independent set.
-- A **DP** is a noun that answers one FR. Give each FR one DP.
-- A [constraint](graph/nodes/constraint.md) limits permitted solutions and gets no DP. An input constraint comes with the task. A system constraint comes from an earlier DP.
-- An [essential FR](graph/nodes/essential-fr.md) sits on the first level before any solution. A person confirms it ([person approval](graph/nodes/human-gate.md)). A [derived FR](graph/nodes/derived-fr.md) sits on a lower level and comes from a selected DP.
+- Start each **FR** with a verb. State one function and its [design range](graph/nodes/design-range.md), without naming a solution. At each level, use the smallest set of independent FRs.
+- Give each **FR** one **DP**. Name the DP with a noun.
+- A [constraint](graph/nodes/constraint.md) limits which solutions you can use. It has no DP. An input constraint comes with the task. A system constraint comes from an earlier DP.
+- Write each [essential FR](graph/nodes/essential-fr.md) at the first level, before you select a solution. Ask a person to confirm it ([person approval](graph/nodes/human-gate.md)). Write each [derived FR](graph/nodes/derived-fr.md) below the DP that gives rise to it.
 
 ## Axiom 1: keep the FRs independent
 
-Write the [design matrix](graph/nodes/design-matrix.md) with FRs as rows and DPs as columns.
-Put an `X` where a change to that DP can push that FR out of its design range, and `0` elsewhere.
+Put the FRs in rows and the DPs in columns in the [design matrix](graph/nodes/design-matrix.md).
+Mark `X` if a change to the DP can move the FR out of range. Mark `0` otherwise.
 
 | Form | Class | Meaning |
 |------|-------|---------|
@@ -33,36 +32,34 @@ Put an `X` where a change to that DP can push that FR out of its design range, a
 | Triangular | [decoupled design](graph/nodes/decoupled-design.md) | Independent when you set the DPs in one fixed order. Permitted when you record the order. |
 | Anything else | [coupled design](graph/nodes/coupled-design.md) | Setting one FR changes another. Breaks the axiom. |
 
-Fewer DPs than FRs always gives a coupled design ([Theorem 1](graph/nodes/theorem-1-insufficient-dps.md)).
-More DPs than FRs gives a [redundant design](graph/nodes/redundant-design.md).
-Equal counts with independence give an [ideal design](graph/nodes/ideal-design.md).
+If there are fewer DPs than FRs, the design is always coupled ([Theorem 1](graph/nodes/theorem-1-insufficient-dps.md)).
+If there are more DPs than FRs, the result is a [redundant design](graph/nodes/redundant-design.md).
+If the counts are equal and the FRs are independent, the result is an [ideal design](graph/nodes/ideal-design.md).
 
 ## Axiom 2: minimize information content
 
-For each FR, compare the design range with the [system range](graph/nodes/system-range.md) that the candidate delivers.
+For each FR, compare the design range with the candidate's [system range](graph/nodes/system-range.md).
 The probability `P` of success is the share of the system range inside the design range.
-The [information content](graph/nodes/information-content.md) is `I = log2(1 / P)` bits, summed over independent FRs.
-Among designs that obey Axiom 1, the candidate with the fewest bits is best.
-Zero overlap gives infinite bits, so the design cannot work.
+Calculate the [information content](graph/nodes/information-content.md) as `I = log2(1 / P)` bits. Add the bits for independent FRs.
+Of the designs that obey Axiom 1, select the one with the fewest bits.
+If the ranges do not overlap, the design has infinite bits and cannot work.
 
 ## Zigzagging
 
 [Zigzag](graph/nodes/zigzagging.md) between the domains.
-Select the DPs for one level of FRs, check the design matrix, and then write the next level of derived FRs.
-Check the design matrix at every level.
+At each level, select the DPs for the FRs and check the design matrix. Then write the derived FRs for the next level.
 
 ## Writing rules for answers
 
-Write every answer in strict ASD-STE100: active voice, simple tenses, short sentences, and no em dashes.
-Use only terms from [GLOSSARY.md](GLOSSARY.md) as Axiomatic Design exceptions.
-Lead with the answer in the person's own words.
-Keep method terms (`FR`, `DP`, `bits`) out of the primary answer unless the person uses them or needs them to check your work.
-Put the design matrix, tool output, or full record after the answer, or in the file that the person asked for.
+Use strict ASD-STE100: active voice, simple tenses, short sentences, and no em dashes.
+Use [GLOSSARY.md](GLOSSARY.md) for permitted Axiomatic Design terms.
+Answer first in the person's words. Include `FR`, `DP`, and `bits` only if the person uses them or needs them to check the work.
+Put the design matrix, tool output, or full record below the answer or in the requested file.
 
-A person who asks about their own design needs evidence from their own files.
-Cite a slide or page only when the person asks about the theory.
-When you answer about the theory, keep the sources apart from our software notes (`bridge` type).
-When the sources give no answer, tell the person that.
+For a question about the person's design, give evidence from their files.
+Cite slides or pages only for questions about the theory.
+Distinguish sources from our notes on software (`bridge` type).
+Say when the sources give no answer.
 
 ## Tool
 

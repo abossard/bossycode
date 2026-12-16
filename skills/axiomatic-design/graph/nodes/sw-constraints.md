@@ -7,13 +7,13 @@ sources: bridge
 skills: axiomatic-formulate axiomatic-decompose
 ---
 
-This node gives our reading of [constraints](constraint.md) for software.
+This is our application of [constraints](constraint.md) to software.
 
-An [input constraint](input-constraint.md) comes with the task. Common examples include a budget, deadline, language or platform rule, regulation, compatible interface, and team size. The paper says that the first FRs absorb the input constraints. Its [tank level example](ex-tank-level.md) puts one inside an FR.
+An [input constraint](input-constraint.md) comes with the task. Examples include a budget, deadline, language or platform rule, regulation, compatible interface, and team size. The paper includes input constraints in the first FRs. Its [tank level example](ex-tank-level.md) shows one.
 
-In practice, one input constraint can attach to one FR ("continuously", "within 50 ms"). Another can limit the whole design ("under 500 dollars a month"). Put the first type inside the FR, and list the second type beside the FRs.
+Some input constraints apply to one FR ("continuously", "within 50 ms"). Others apply to the whole design ("under 500 dollars a month"). Write the first type in the FR and list the second type beside the FRs.
 
-A [system constraint](system-constraint.md) comes from a choice. If the design says "PostgreSQL holds the orders", every lower level must use transactions, a schema, and a connection limit. Record each system constraint with the DP that adds it. When the team replaces that DP, its constraints end. The team must work out the [derived FRs](derived-fr.md) below it again.
+A [system constraint](system-constraint.md) comes from a design choice. If the design says "PostgreSQL holds the orders", the lower levels must use transactions, a schema, and a connection limit. Record each system constraint with the DP that introduces it. If you replace that DP, drop its constraints and derive the [lower-level FRs](derived-fr.md) again.
 
 How to tell a constraint from an FR:
 
@@ -23,7 +23,7 @@ How to tell a constraint from an FR:
 | Must it be independent of the others? | Yes. | No. The deck says that constraints need not be independent. |
 | What happens in the matrix? | It is a row. | If written as a row, the row is nearly full. |
 
-Total cost, memory size, and delivery date fail the first question. No single part gives them, and every part adds to them. They are constraints. A requirement like "respond within 200 ms" can be either type. It acts as an FR when one DP meets it. It acts as a constraint when all DPs share the budget.
+Total cost, memory size, and delivery date are constraints. Each part contributes, but no single part sets the total. A requirement like "respond within 200 ms" can be either type. It is an FR if one DP meets it. It is a constraint if all DPs share the budget.
 
 A mandated technology is an input constraint, not an FR. "Must run on the existing Kubernetes cluster" limits the DPs. Keep it outside the FRs so that they stay [solution-neutral](solution-neutral.md).
 

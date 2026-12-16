@@ -7,16 +7,16 @@ sources: suh-ch10 s15 s19 s74 s75 s80
 skills: axiomatic-select
 ---
 
-Slides 19 and 74 mark the region where the [system range](system-range.md) curve lies inside the [design range](design-range.md). The slides label the region "Area of Common Range (Ac)". Slide 75 writes the area as Acr.
+Slides 19 and 74 show the curve for the [system range](system-range.md). They label the area under the curve within the [design range](design-range.md) "Area of Common Range (Ac)". Slide 75 uses Acr for this area.
 
-The ratio of the common range to the system range gives the probability of success. Let Asr name the area under the full system range:
+To find the probability of success, divide the area of the common range by Asr, the area under the full system range:
 
 ```
 P = Acr / Asr
 I = log2(Asr / Acr)        (1.9)
 ```
 
-The second line gives the [information content](information-content.md) as slide 75 states it. In most cases, Asr equals 1.0, so P equals Acr.
+The second line gives the [information content](information-content.md) from slide 75. In most cases, Asr equals 1.0, so P equals Acr.
 
 Three cases cover every design:
 
@@ -26,9 +26,9 @@ Three cases cover every design:
 | lies partly inside | a part | between 0 and 1 | above 0 |
 | lies entirely outside | none | 0 | infinite |
 
-Town A in [buying a house](ex-buying-a-house.md) shows the last case: "the design range and the system range do not overlap at all" (slide 80).
+The [house example](ex-buying-a-house.md) shows the last case for air quality in town A: "the design range and the system range do not overlap at all" (slide 80).
 
-When the system range is uniform, the areas become widths. In the same example, town A gives a commute time of 20 to 40 minutes. Its design range runs from 15 to 30 minutes. The overlap is 10 minutes of 20, so P equals 0.5.
+When the system range is uniform, use widths instead of areas in the ratio. In the same example, the commute from town A takes 20 to 40 minutes. The design range is 15 to 30 minutes. The ranges overlap for 10 of the 20 minutes in the system range, so P equals 0.5.
 
 The deck states one assumption: "The design range is assumed to have a uniform probability distribution in determining the common range." (slide 74)
 

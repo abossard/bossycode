@@ -6,17 +6,17 @@ summary: The equation {DP} = [B]{PV} maps DPs to process variables. Matrix [B] l
 sources: suh-ch10 s13 s70
 ---
 
-Slide 13, "Design of Processes", writes the mapping from the physical domain to the process domain as an equation:
+Slide 13, "Design of Processes", gives the equation that maps the physical domain to the process domain:
 
 ```
 {DPs} = [B] {PVs}
 ```
 
-The deck adds one sentence: "[B] is the design matrix that defines the characteristics of the process design and is similar in form to [A]."
+The deck states: "[B] is the design matrix that defines the characteristics of the process design and is similar in form to [A]."
 
-In this equation, the [design parameters](design-parameter.md) take the place of the FRs in the [design equation](design-equation.md). They state what the process must make. The [process variables](process-variable.md) state how to make them.
+In this equation, the [design parameters](design-parameter.md) play the role that FRs play in the [design equation](design-equation.md). They state what the process must make. The [process variables](process-variable.md) state how to make it.
 
-Because [B] has the form of [A], it can be diagonal, triangular or full. The deck uses exactly these three forms for [B] in its table on slide 70.
+Like [A], [B] can be diagonal, triangular, or full. Slide 70 lists these three forms for [B].
 
 The two equations form a chain:
 

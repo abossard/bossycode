@@ -7,7 +7,7 @@ sources: bridge
 skills: axiomatic-select
 ---
 
-This node gives our reading. The [Information Axiom](information-axiom.md) needs two values for every FR. It needs the customer's [design range](design-range.md) and the candidate's [system range](system-range.md). Software teams use other names for the two values.
+To apply the [Information Axiom](information-axiom.md), use two ranges for each FR: the customer's [design range](design-range.md) and the candidate's [system range](system-range.md). The table gives our reading for software.
 
 | Axiomatic Design | In a software project |
 |------------------|-----------------------|
@@ -16,19 +16,19 @@ This node gives our reading. The [Information Axiom](information-axiom.md) needs
 | [Common range](common-range.md) | The share of the delivered distribution that lies inside the bound. |
 | [Information content](information-content.md) | log2 of one over that share, in bits. |
 
-Record the source of every system range. The weakest source limits the result. Use `measured` for a team's load test, `stated` for a vendor or author value, and `estimated` for a guess. Measure a `stated` or `estimated` range when that FR decides the choice.
+Record the source of each system range. The weakest source limits confidence in the result. Use `measured` for a team's load test, `stated` for a value from a vendor or author, and `estimated` for a guess. Measure any `stated` or `estimated` range that can decide the choice.
 
 How to use the result:
 
-- A candidate with no overlap for one FR has infinite information content. Drop that candidate from the choice, despite its other strengths. The [house example](ex-buying-a-house.md) shows this result for town A.
+- If a candidate has no overlap for one FR, its information content is infinite. Rule it out even if it meets the other FRs. The [house example](ex-buying-a-house.md) shows this for town A.
 - The deck's example uses no weights. Each FR counts through its own probability. If an FR seems less important, ask whether it belongs in the minimum set.
-- To lower the bits of a selected design, move the mean toward the target or cut the variation ([bias and variance](bias-and-variance.md)). Widening the design range also lowers them, and only the customer can agree to that.
+- To reduce information content, move the mean toward the target or reduce variation ([bias and variance](bias-and-variance.md)). A wider design range also helps, but only the customer can approve it.
 
 Three limits:
 
-- Add FR bits only when the FRs stay independent. In a [decoupled design](decoupled-design.md), earlier DPs change the probability of a later FR. In a [coupled design](coupled-design.md), the sum understates the difficulty. Check the [Independence Axiom](independence-axiom.md) first.
+- Add the bits for each FR only if the FRs stay independent. In a [decoupled design](decoupled-design.md), earlier DPs change the chance of meeting a later FR. In a [coupled design](coupled-design.md), the sum understates the difficulty. Check the [Independence Axiom](independence-axiom.md) first.
 - Read `a..b` as a uniform distribution, as the deck does. Real latency has a long tail. Write a normal distribution as `N(mean, sd)`, or state the measured share inside the bound.
-- One number hides the strength of its evidence. Keep the evidence labels next to the result.
+- The result alone does not show the quality of the evidence. Keep the evidence labels next to it.
 
 `python3 ../../tools/adx.py info <file>` reads a table with a "Design range" column and one column per candidate. It prints bits for each FR, totals, and the rank order.
 

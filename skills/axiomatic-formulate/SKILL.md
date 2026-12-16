@@ -5,28 +5,28 @@ description: Turn customer needs into a minimum set of independent, solution-neu
 
 # Formulate the problem
 
-Do these six steps in order:
+Follow these six steps:
 
-1. **Park every named solution.** List any named technology, UI control, or architecture apart. Ask if it is mandatory, then move mandated items to constraints.
-2. **Keep the set small.** Write only essential FRs straight from customer needs: verb first, one function each. Park derived FRs and move whole-system bounds to constraints.
-3. **Add a design range to each FR.** State the bounds for each requirement. If the request gives no bounds, write an open question and do not guess silently.
-4. **Mark the basis.** Label each requirement and design range as `stated`, `inferred`, or `guessed`. Write a question for every `guessed` item.
-5. **Run the linter.** Run `python3 tools/adx.py frlint <file>` (resolve the path relative to this file). Check each line as a question, and also check for non-product solutions.
-6. **Stop for confirmation.** Put questions that can change a requirement first. Ask the person to confirm or correct the list, and do no design work yet.
+1. **Set solutions aside.** List any technology, control for a user interface, or architecture that the person names. Ask which items are mandatory. Put those items under constraints.
+2. **Write only essential FRs.** Start each FR with a verb and state one function from the customer needs. Set derived FRs aside. Put limits on the whole system under constraints.
+3. **Add a design range to each FR.** State its bounds. If the request gives none, write a question.
+4. **State the basis.** Mark each requirement and range as `stated`, `inferred`, or `guessed`. Write a question for each `guessed` item.
+5. **Check the draft.** Run `python3 tools/adx.py frlint <file>` from the directory of this file. Apply the checks as questions to each line. Look for solutions outside the product too.
+6. **Stop for confirmation.** Put questions that can change a requirement first. Ask the person to confirm or correct the list before you design a solution.
 
 If nobody can answer, mark the list `unconfirmed`.
 
 ## Writing rules
 
-Write all output text in strict ASD-STE100:
+Use strict ASD-STE100:
 
 - Use active voice, simple tenses, and one topic per sentence.
-- Keep procedural sentences to 20 words or less, and descriptive sentences to 25 words or less.
-- Keep paragraphs to 6 sentences or less, and noun clusters to 3 words or less.
+- Use at most 20 words per procedural sentence and 25 per descriptive sentence.
+- Use at most 6 sentences per paragraph and 3 words per noun cluster.
 - Use no em dashes, no contractions, and no Latin abbreviations.
-- Use only approved ASD-STE100 words, with [GLOSSARY.md](GLOSSARY.md) as the only list of permitted Axiomatic Design terms.
-- Answer first in the person's own words. Keep `FR`, `DP`, and other glossary terms out of the primary answer unless the person uses them.
-- Put tables after the answer or in the requested file, and leave no extra files.
+- Use approved ASD-STE100 words and the terms in [GLOSSARY.md](GLOSSARY.md).
+- Answer first in the person's words. If the person uses `FR`, `DP`, or other glossary terms, you can use them there too.
+- Put tables below the answer or in the requested file. Leave no extra files.
 - For saved files, run `python3 tools/adx.py stelint <file>`.
 
 ## Record
@@ -40,5 +40,4 @@ Write all output text in strict ASD-STE100:
 ## Open questions
 ```
 
-Examples of weak and better statements: [pairs](examples/formulate-pairs.md).
-Full record: [account recovery](examples/formulate-account-recovery.md).
+Compare weak and better statements in [pairs](examples/formulate-pairs.md). Refer to [account recovery](examples/formulate-account-recovery.md) for a full record.

@@ -5,13 +5,13 @@ description: Select from candidate designs with the Information Axiom. For each 
 
 # Select with the Information Axiom
 
-Do these five steps in order:
+Follow these five steps:
 
-1. **List one row per FR with its design range.** Ask for any missing design range, and mark every assumed range.
-2. **Label the evidence source for each candidate range.** Use `measured` (own test, own load), `stated` (vendor or author), or `estimated`.
-3. **Set aside coupled candidates.** If you keep one, tell the user that its total understates the risk because bits add only for independent FRs.
-4. **Calculate with the tool, not by hand.** Run `python3 tools/adx.py info <file>` (resolve the path relative to this file).
-5. **Select the winner and list reversal thresholds.** Use no weights. Name the second-best option, the costliest FR, and every `stated` or `estimated` cell that reverses the rank.
+1. **List the design ranges.** Use one row per FR. Ask for missing design ranges and mark any assumptions.
+2. **Label the evidence for each candidate range.** Use `measured` for your own tests under your load. Use `stated` for figures from the vendor or author, and `estimated` for estimates.
+3. **Set coupled candidates aside.** If you keep one, say that its total understates the risk. You can only add bits for independent FRs.
+4. **Calculate with the tool.** Run `python3 tools/adx.py info <file>` from the directory of this file.
+5. **Select the best option without weights.** Name the next best option and the FR with the most bits. For each `stated` or `estimated` cell that can change the ranking, give the value that does so.
 
 Use this Markdown table format for `adx.py info`:
 
@@ -23,19 +23,19 @@ Use this Markdown table format for `adx.py info`:
 
 Supported range formats: `a..b` (uniform), `<= x`, `>= x`, `x +/- t`, and `N(mean, sd)`.
 Use `N(mean, sd)` or a measured share for values with a long tail.
-Fewest bits wins, and zero overlap on one FR removes a candidate.
+Select the candidate with the fewest bits. Rule out any candidate whose ranges do not overlap for even one FR.
 
 ## Writing rules
 
-Write all output text in strict ASD-STE100:
+Use strict ASD-STE100:
 
 - Use active voice, simple tenses, and one topic per sentence.
-- Keep procedural sentences to 20 words or less, and descriptive sentences to 25 words or less.
-- Keep paragraphs to 6 sentences or less, and noun clusters to 3 words or less.
+- Use at most 20 words per procedural sentence and 25 per descriptive sentence.
+- Use at most 6 sentences per paragraph and 3 words per noun cluster.
 - Use no em dashes, no contractions, and no Latin abbreviations.
-- Use only approved ASD-STE100 words, with [GLOSSARY.md](GLOSSARY.md) as the only list of permitted Axiomatic Design terms.
-- Answer first in the person's own words: which option wins, its overall probability, and what reverses the decision. Give probabilities, and mention bits only when the person uses them.
-- Put the table after the answer, and leave no extra files.
+- Use approved ASD-STE100 words and the terms in [GLOSSARY.md](GLOSSARY.md).
+- In the person's words, name the best option, its overall probability of success, and what would change the choice. Give probabilities. Mention bits only if the person uses them.
+- Put the table below the answer. Leave no extra files.
 - For saved files, run `python3 tools/adx.py stelint <file>`.
 
 Worked example: [rendering invoices](examples/select-invoice-renderer.md).

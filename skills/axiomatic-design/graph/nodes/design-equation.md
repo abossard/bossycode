@@ -7,7 +7,7 @@ sources: suh-ch10 s10 s11 s13; homay-2026 p4
 skills: axiomatic-decompose
 ---
 
-Slide 10 writes the relationship between the [functional requirements](functional-requirement.md) and the [design parameters](design-parameter.md) as an equation:
+Slide 10 relates [functional requirements](functional-requirement.md) to [design parameters](design-parameter.md):
 
 ```
 {FRs} = [A] {DPs}
@@ -37,13 +37,13 @@ FR2 = A21 DP1 + A22 DP2 + A23 DP3
 FR3 = A31 DP1 + A32 DP2 + A33 DP3
 ```
 
-Read a row to find each DP that changes one FR. Read a column to find each FR that one DP changes. A zero at Aij means that DPj does not change FRi. The zero and nonzero pattern sorts the design into [uncoupled](uncoupled-design.md), [decoupled](decoupled-design.md) or [coupled](coupled-design.md).
+Read a row to see which DPs affect one FR. Read a column to see which FRs one DP affects. If Aij is zero, DPj does not affect FRi. Use the pattern of zero and nonzero entries to classify the design as [uncoupled](uncoupled-design.md), [decoupled](decoupled-design.md) or [coupled](coupled-design.md).
 
-The paper asks the designer to write this equation at each level of [zigzagging](zigzagging.md), "to ensure the Independence Axiom is satisfied" (page 4).
+The paper tells designers to write the equation at each level when [zigzagging](zigzagging.md) "to ensure the Independence Axiom is satisfied" (page 4).
 
-The map from DPs to process variables uses the same form. It is the [process design equation](process-design-equation.md) (slide 13).
+The [process design equation](process-design-equation.md) uses the same form to relate DPs to process variables (slide 13).
 
-**Deck erratum.** Slide 10 prints `Aij = ∂FRi/∂DPi`. The second index must be j, as the equations of slide 11 show.
+**Deck erratum.** Slide 10 prints `Aij = ∂FRi/∂DPi`. Use j for the second index, as in the equations on slide 11.
 
 ## Links
 

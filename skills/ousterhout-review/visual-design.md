@@ -1,23 +1,21 @@
 # Visual design reference
 
-Use this guide to draw a boundary map.
-
 ## Diagram selection
 
 - Use a module flowchart by default.
-- Use a sequence diagram when call order or lifecycle is the primary risk.
-- Use a state diagram when state transitions or recovery paths are the primary risk.
+- Use a sequence diagram if the main risk is the order of calls or the lifecycle.
+- Use a state diagram if the main risk is a change of state or a recovery path.
 
 ## Boundary map
 
 - Save editable source with the visual.
-- Select from user preferences and available tools: Mermaid, draw.io, or a diagram canvas. Report any missing format.
-- Draw the changed owners, cross-boundary contracts, and real calls, linked to source paths. Keep unchanged boundaries small and labeled.
-- For a recommendation, draw new boundaries and mark added, changed, and removed links. Keep dependency direction separate from data flow.
-- Keep labels readable in dark mode, and back the visual with text and tables.
+- Choose from Mermaid, draw.io, or a diagram canvas. Use the format the user prefers if available. Report if it is not.
+- Show the changed owners, the contracts between them, and the calls that cross boundaries. Link to source paths. Keep unchanged boundaries small and label them.
+- For a recommendation, show new boundaries. Mark the links that you add, change, or remove. Keep the direction of dependencies separate from the flow of data.
+- Check that labels read clearly in dark mode. Support the diagram with text and tables.
 - Use `<br/>` for line breaks in Mermaid labels.
 
 ## Check the visual
 
-Check readable labels, edge meanings, and agreement with the source code.
+Check that labels are clear, that each edge has a clear meaning, and that the map matches the source code.
 Finish when the rendered map and the editable source show the same boundaries.

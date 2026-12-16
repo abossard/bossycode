@@ -1,7 +1,6 @@
 # Worked example: formulating account recovery
 
-This example takes a sample request through the six steps of `axiomatic-formulate`.
-It shows which solution ideas stay apart and why the record stops with questions.
+Use the six steps of `axiomatic-formulate` to separate needs from solutions. Leave open questions for the person who confirms the requirements.
 
 <!-- adx frlint: compound, how, range, vague -->
 
@@ -35,7 +34,7 @@ FR2: Expire links quickly and limit tries
 | FR2 | Level | The two items come from assuming links, so they are derived FRs. |
 | FR2 | Bounded | "quickly" gives no design range. |
 
-`adx frlint` flags the same lines: `how` for "through an emailed magic link", `compound` for "and", `vague` for "quickly", and `range` for missing bounds.
+For FR1, `adx frlint` reports `how` for "through an emailed magic link". For FR2, it reports `compound` for "and" and `vague` for "quickly". It reports `range` for missing bounds.
 
 ## Steps 4 to 6: the record
 
@@ -54,23 +53,20 @@ Status: recommended
 | FR1 | Restore access to an account for its owner | 95 % of owners get access within 5 minutes without support | CA1, CA2 | need stated, range guessed |
 | FR2 | Keep every non-owner out during recovery | 0 takeovers in the abuse test set; proof stays valid for at most 15 minutes | CA3 | need stated, range guessed |
 
-The two FRs pass all checks.
-Without FR1, the system restores no access.
-Without FR2, attackers take over accounts.
-Each FR can hold while the other fails, so they stay independent.
+The two FRs pass all checks. Without FR1, owners do not get back into their accounts. Without FR2, attackers can take over accounts. Each FR can hold while the other fails, so the two are independent.
 
 ## Constraints
 - C1 (input, to confirm): send email through the existing SendGrid account.
 
 ## Parked solutions
 - "Forgot password" link: candidate DP for FR1.
-- Emailed magic link: candidate DP for FR1. Passkeys and one-time codes are alternative candidates.
-- Link expiry and try limits: derived FRs under FR2 after you select a DP for FR1.
+- Emailed magic link: candidate DP for FR1. Passkeys and one-time codes are alternatives.
+- Link expiry and try limits: derive these FRs under FR2 after you select a DP for FR1.
 
 ## Open questions
-1. Is SendGrid mandatory, or did the writer name it from habit? That decides C1.
-2. Which share of locked-out owners must recover without support, and how fast? FR1's range is a guess.
-3. Is an owner who lost mailbox access in scope? That adds a new need.
-4. For how long can proof of ownership stay valid? FR2's range is a guess.
+1. Is SendGrid mandatory or just familiar? Keep C1 if it is mandatory.
+2. What share of locked-out owners must regain access without support? How soon? The range for FR1 is a guess.
+3. Must recovery work for owners who cannot open their mailbox? If yes, add that need.
+4. How long can proof of ownership stay valid? The range for FR2 is a guess.
 
-Work stops here until a person confirms or corrects FR1 and FR2.
+Wait for a person to confirm or correct FR1 and FR2 before you design a solution.

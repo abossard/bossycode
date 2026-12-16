@@ -15,23 +15,23 @@ description: Tell about and apply Suh's Axiomatic Design from cited notes on fun
 
 ## Writing rules
 
-Write all output text in strict ASD-STE100:
+Use strict ASD-STE100:
 
-- Use active voice and simple tenses only.
+- Use active voice and simple tenses.
 - Write one topic per sentence.
-- Keep procedural sentences to 20 words or less, and descriptive sentences to 25 words or less.
-- Keep paragraphs to 6 sentences or less, and noun clusters to 3 words or less.
+- Use at most 20 words per procedural sentence and 25 per descriptive sentence.
+- Use at most 6 sentences per paragraph and 3 words per noun cluster.
 - Use no em dashes, no contractions, and no Latin abbreviations.
-- Use only approved ASD-STE100 words. Use [GLOSSARY.md](GLOSSARY.md) for permitted Axiomatic Design terms.
-- For saved text files, run `python3 tools/adx.py stelint <file>` (resolve the path relative to this file).
+- Use approved ASD-STE100 words and the terms in [GLOSSARY.md](GLOSSARY.md).
+- For saved text, run `python3 tools/adx.py stelint <file>` from the directory of this file.
 
 ## Answering about the theory
 
-Answer from what you know at the length that the question needs. Use the notes only for facts that you cannot guess:
+Give a direct answer. Use the notes to check facts that you do not know:
 
-- **Citations.** Each note in [the index](graph/INDEX.md) cites the MIT presentation slide or Homay 2026 page. Search notes with `python3 tools/adx.py graph search <words>` (resolve the path relative to this file).
+- **Citations.** Each note in [the index](graph/INDEX.md) cites a slide from the MIT presentation or a page from Homay 2026. Run `python3 tools/adx.py graph search <words>` from the directory of this file.
 - **Homay 2026 terms.** Check [essential FR](graph/nodes/essential-fr.md), [derived FR](graph/nodes/derived-fr.md), and [Theorem S3](graph/nodes/theorem-s3.md).
-- **Software notes.** Notes whose names start with `sw-` hold our reading for software. Label them as ours, not the sources.
-- **Open questions in the presentation.** The presentation asks about the beverage can, the knob, and the mayor of Boston with no answer. Tell the user that and add no answer.
+- **Software notes.** File names that start with `sw-` mark our interpretation for software. Attribute it to us, not to the sources.
+- **Open questions in the presentation.** The presentation gives no answers about the beverage can, the knob, or the mayor of Boston. Say that the questions are open.
 
-Cite a slide or page only when the person asks for sources. A person who wants to study reads [the map](graph/MAP.md) and [GLOSSARY.md](GLOSSARY.md).
+Cite slides or pages only on request. For more information, refer to [the map](graph/MAP.md) and [GLOSSARY.md](GLOSSARY.md).

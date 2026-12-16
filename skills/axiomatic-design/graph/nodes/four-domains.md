@@ -7,7 +7,7 @@ sources: suh-ch10 s3 s4; homay-2026 p3
 skills: axiomatic-design axiomatic-formulate
 ---
 
-The deck divides the design world into four domains on slide 3. Each domain has a characteristic vector that uses braces.
+Slide 3 divides design into four domains. Braces mark the characteristic vector for each domain.
 
 | Domain | Vector | Holds |
 |--------|--------|-------|
@@ -16,11 +16,11 @@ The deck divides the design world into four domains on slide 3. Each domain has 
 | Physical | {DPs} | the [design parameters](design-parameter.md): how the design does it |
 | Process | {PVs} | the [process variables](process-variable.md): how the DPs are produced |
 
-A [mapping](mapping.md) connects each domain to the next domain. The left domain states what the design must get. The right domain states how the design gets it. The functional domain gives the how for the customer domain and the what for the physical domain. The paper shows this double role under Figure 1 on page 3.
+A [mapping](mapping.md) connects each domain to the next. The domain on the left states what the design must do. The domain on the right states how. The functional domain states how to meet customer needs and what the physical design must do. The paper shows these two roles below Figure 1 on page 3.
 
-The paper calls the first domain the business domain. It names three steps: translation from CAs to FRs, decomposition by [zigzagging](zigzagging.md) between FRs and DPs, and transformation from DPs to PVs (page 3).
+The paper calls the first domain the business domain. It names three steps (page 3): translation from CAs to FRs, decomposition by [zigzagging](zigzagging.md) between FRs and DPs, and transformation from DPs to PVs.
 
-The domains work in general cases. Slide 4 gives content for manufacturing, materials, software, organizations, systems, and business. Refer to [its own node](fig-domain-table.md) for the table. Refer to [the software reading](sw-domains.md) for the software row.
+The domains apply in many fields. Slide 4 gives examples for manufacturing, materials, software, organizations, systems, and business. Refer to [the table](fig-domain-table.md) or [our notes on software](sw-domains.md).
 
 ![The four domains with their vectors and the three mappings](../../visuals/four-domains.svg)
 

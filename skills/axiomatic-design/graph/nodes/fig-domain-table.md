@@ -7,7 +7,7 @@ sources: suh-ch10 s4
 skills: axiomatic-design
 ---
 
-The table shows that the [four domains](four-domains.md) apply beyond machines. Read one row at a time. Each row names what a designer writes in each domain for that field.
+The [four domains](four-domains.md) apply beyond machines. Read one row at a time to see what to specify in each domain for that field.
 
 | Field | Customer domain {CAs} | Functional domain {FRs} | Physical domain {DPs} | Process domain {PVs} |
 |-------|-----------------------|-------------------------|-----------------------|----------------------|
@@ -18,9 +18,9 @@ The table shows that the [four domains](four-domains.md) apply beyond machines. 
 | Systems | Attributes desired of the overall system | Functional requirements of the system | Machines, components, subcomponents | Resources (human, financial, materials and so on) |
 | Business | Return on investment | Business goals | Business structure | Human and financial resources |
 
-In each row, the left cell states the what for the right cell. The software row gives the deck's view of programs. Our fuller view for software appears in [software domains](sw-domains.md).
+In each row, a cell states what to achieve. The cell immediately to its right states how to achieve it. The software row shows the deck's view of programs. For more detail, see [software domains](sw-domains.md).
 
-**What is redrawn.** The figure comes from slide 4, after Table 1.1 in Suh 2001. The table keeps every row and column. A few cells use shorter phrases, and the table writes out "ROI".
+**What is redrawn.** Slide 4 uses Table 1.1 from Suh 2001. The version above keeps every row and column, uses shorter phrases in some cells, and writes out "ROI".
 
 ## Links
 

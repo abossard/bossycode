@@ -7,25 +7,25 @@ sources: homay-2026 p8 p10
 skills: axiomatic-formulate axiomatic-review
 ---
 
-An essential FR must state what the system must get, not how it gets it. The paper states the cost of breaking this rule: it "introduces premature design decisions and undermines the axiomatic design process from the outset" (page 8).
+An essential FR states what the system must do, not how. Mixing the two "introduces premature design decisions and undermines the axiomatic design process from the outset" (page 8).
 
-**The paper's example.** A designer wants to design a mobile phone and rewrites the essential FRs of a phone:
+**The paper's example.** A designer rewrites the essential FRs of a phone for a mobile phone:
 
 | Written | Should be |
 |---------|-----------|
 | Receive a call over electromagnetic waves | Receive a call |
 | Make a call over electromagnetic waves | Make a call |
 
-The transmission medium is a contingent design selection. It belongs to the physical domain as a [design parameter](design-parameter.md). The paper lists four problems when the FR includes that selection (page 10):
+The transmission medium is a design choice. It belongs in the physical domain as a [design parameter](design-parameter.md). The paper lists four problems with including that choice in the FR (page 10):
 
 - The statement puts a design selection in the functional domain.
 - It limits the solution space too early.
 - It puts more than one FR in one statement, which breaks the independence of the FRs ([compound FR](compound-fr.md)).
-- It hides the general essential FRs that set the phone and the mobile phone.
+- It hides the essential FRs that a phone and a mobile phone have in common.
 
 The paper adds that a language model can easily reproduce this kind of poor formulation ([limits of LLMs](llm-limits.md)).
 
-**How to notice it.** Read the FR and look for a means, a medium, a technology, a component, or a method. Ask whether another means can meet the same need. If the answer is yes, the first means is a DP and stays out of the FR. This check restates the paper's rule that FRs are [solution-neutral](solution-neutral.md).
+**How to notice it.** Look for a means, medium, technology, component, or method in the FR. Can another means meet the same need? If so, treat the first means as a DP. This check applies the paper's rule that FRs are [solution-neutral](solution-neutral.md).
 
 Refer to [phone](ex-phone.md) for the whole example.
 

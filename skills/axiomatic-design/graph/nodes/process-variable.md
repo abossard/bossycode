@@ -6,11 +6,11 @@ summary: A process variable is a primary variable in the process domain. It make
 sources: suh-ch10 s4 s7 s13
 ---
 
-The deck gives the term on slide 7: "Process variables (PVs) are the key variables (or other equivalent term in the case of software design, etc.) in the process domain that characterizes the process that can generate the specified DPs."
+Slide 7 gives the definition: "Process variables (PVs) are the key variables (or other equivalent term in the case of software design, etc.) in the process domain that characterizes the process that can generate the specified DPs."
 
-PVs fill the last of the [four domains](four-domains.md). In this last step, the [design parameters](design-parameter.md) state what, and the PVs state how.
+PVs belong to the last of the [four domains](four-domains.md). The [design parameters](design-parameter.md) state what to make. The PVs state how to make it.
 
-The deck's table (slide 4) says what PVs are in each field:
+Slide 4 gives examples of PVs by field:
 
 | Field | Process variables |
 |-------|-------------------|
@@ -21,13 +21,13 @@ The deck's table (slide 4) says what PVs are in each field:
 | Systems | resources (human, financial, materials, etc.) |
 | Business | human and financial resource |
 
-The relation between DPs and PVs has its own equation, the [process design equation](process-design-equation.md) (slide 13):
+The [process design equation](process-design-equation.md) links DPs and PVs (slide 13):
 
 ```
 {DPs} = [B] {PVs}
 ```
 
-The product and the process must fit together. The [concurrent engineering matrix](concurrent-engineering-matrix.md) joins the two equations. It shows which product and process design pairs keep the FRs independent.
+The [concurrent engineering matrix](concurrent-engineering-matrix.md) joins the two equations. It shows whether the product and process designs together keep the FRs independent.
 
 ## Links
 

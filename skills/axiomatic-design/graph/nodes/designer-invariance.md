@@ -7,25 +7,25 @@ sources: homay-2026 p1 p2 p3 p8 p12
 skills: axiomatic-formulate
 ---
 
-The paper states this claim. Different designers get the same [essential FRs](essential-fr.md) from a fixed set of customer needs and constraints.
+The paper argues that different designers get the same [essential FRs](essential-fr.md) from the same customer needs and constraints.
 
 **The position that the paper opposes.**
 
-Ang Liu writes in "Design Engineering and Science" (2021, page 167). Designers with different experience, background and knowledge can form different problems from the same needs and constraints. The paper calls this view misleading for first-level FRs. It limits the different forms to lower-level FRs, which change with each designer's DP selection. The paper gives [treat cancer](ex-treat-cancer.md) as its counterexample.
+In "Design Engineering and Science" (2021, page 167), Ang Liu argues that designers can formulate different problems from the same needs and constraints. They differ in experience, background and knowledge. The paper calls this view misleading for first-level FRs. It argues that only lower-level FRs differ because they depend on each designer's choice of DPs. It uses [treat cancer](ex-treat-cancer.md) as a counterexample.
 
 **The arguments.**
 
-- Suh says that more than one solution can meet one set of requirements. The paper reports no statement in his three books that lets first-level FRs differ among designers.
-- A system has essential elements, properties and structures that set its function and identity. Different first-level FRs would conflict with this view of a system.
-- Teams build systems. A radiation therapy team needs persons from optical physics, software, electrical engineering, mechanical engineering and medical physics. They must share one view of what the system must do, or they cannot build the product.
+- Suh says that more than one solution can meet the same requirements. The paper finds nothing in his three books that allows first-level FRs to differ among designers.
+- The essential elements, properties and structures of a system define its function and identity. Different first-level FRs conflict with this view.
+- A team needs specialists in optical physics, software, electrical engineering, mechanical engineering and medical physics to build a system for radiation therapy. To build it, they must agree on what it must do.
 
 **What follows for practice.**
 
-Problem formulation must use a [level of abstraction](abstraction-level.md) that lets specialists from different fields agree on the function that the task needs (page 3).
+Use a [level of abstraction](abstraction-level.md) that lets specialists from different fields agree on what the system must do (page 3).
 
-The solutions can differ. Different designers can make different designs for the same FRs (page 8). The deck calls two such designs [equivalent designs](equivalent-and-identical-designs.md).
+Designers can still propose different solutions for the same FRs (page 8). The deck calls such designs [equivalent designs](equivalent-and-identical-designs.md).
 
-A reader can dispute the claim. The paper supports it with Suh's texts and the idea of system identity. It reports no study in which different designers wrote FRs for the same problem.
+The paper supports the claim with Suh's texts and the idea of system identity. It reports no study of different designers who write FRs for the same problem.
 
 ## Links
 

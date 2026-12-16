@@ -1,7 +1,7 @@
 # bossycode
 
-Design skills for coding agents in one plugin.
-All skill text and output rules obey strict ASD-STE100, with permitted Axiomatic Design terms listed in [GLOSSARY.md](GLOSSARY.md).
+One plugin with design skills for coding agents.
+The skills and their output rules follow strict ASD-STE100. See [GLOSSARY.md](GLOSSARY.md) for permitted Axiomatic Design terms.
 
 | Skill | Use it to |
 |-------|-----------|
@@ -12,6 +12,7 @@ All skill text and output rules obey strict ASD-STE100, with permitted Axiomatic
 | [axiomatic-review](skills/axiomatic-review/SKILL.md) | Find coupling in an existing design or codebase and recommend the smallest repair. |
 | [ousterhout-review](skills/ousterhout-review/SKILL.md) | Review architecture for deep modules and information hiding. |
 | [simplicity-review](skills/simplicity-review/SKILL.md) | Review code for data, calculations, actions, and effect order. |
+| [theory-building](skills/theory-building/SKILL.md) | Build a concise theory of a codebase from raw code, `git` history, Domain Storytelling, agreed words, and one high-level map. |
 | [stop-slop](skills/stop-slop/SKILL.md) | Write text that a person reads at normal speed in strict ASD-STE100. |
 
 ## Install
@@ -23,7 +24,7 @@ claude plugin marketplace add abossard/bossycode
 claude plugin install bossycode@bossycode
 ```
 
-Then ask, for example: `/bossycode:axiomatic-review Why does every change to the retry settings break something else?`
+Example request: `/bossycode:axiomatic-review Why does every change to the retry settings break something else?`
 
 ### GitHub Copilot CLI
 
@@ -40,16 +41,13 @@ npx -y skills add abossard/bossycode --skill '*' -a claude-code -a codex -a gith
 npx skills update
 ```
 
-The first command copies each folder under `skills/` into `.agents/skills/` in the project, and the second fetches newer versions.
-Each skill folder holds every file that it links to and runs, so one skill installed alone works.
-Install one skill with `--skill axiomatic-review`, for example.
+The first command copies each folder under `skills/` into `.agents/skills/` in the project. The second fetches newer versions.
+Each skill includes every file that it links to or runs. You can install one skill on its own with `--skill axiomatic-review`.
 
 ## The axiomatic skillset
 
-Axiomatic Design, by Nam P. Suh, judges a design by two axioms.
-Keep the functional requirements independent.
-Among designs that do, select the candidate most likely to meet them.
-[One page](skills/axiomatic-design/CORE.md) summarizes the method, and [GLOSSARY.md](GLOSSARY.md) lists every permitted Axiomatic Design term from the two PDF sources (not shared publicly).
+Nam P. Suh's Axiomatic Design uses two axioms. Keep the functional requirements independent. Of the designs that do this, select the one most likely to meet the requirements.
+[One page](skills/axiomatic-design/CORE.md) explains the method. [GLOSSARY.md](GLOSSARY.md) lists every permitted Axiomatic Design term from the two PDF sources, which we do not share publicly.
 
 ```mermaid
 flowchart LR
@@ -66,21 +64,20 @@ flowchart LR
 
 The five axiomatic skills share five resources in [`axiomatic-design`](skills/axiomatic-design/):
 
-- **A glossary** in [`GLOSSARY.md`](skills/axiomatic-design/GLOSSARY.md): 85 Axiomatic Design terms checked against the presentation or research paper, each written in strict ASD-STE100 with cross-references. Identical copies sit at the repository root and inside each of the five axiomatic skills.
-- **A knowledge graph** in [`graph/`](skills/axiomatic-design/graph/): 100 small notes with typed links and slide or page citations. Start with [the map](skills/axiomatic-design/graph/MAP.md) or search [the index](skills/axiomatic-design/graph/INDEX.md). Software notes (`sw-*`) mark our own reading.
-- **Drawings** in [`visuals/`](skills/axiomatic-design/visuals/): redrawn SVG figures for light and dark mode.
-- **A tool**, [`tools/adx.py`](skills/axiomatic-design/tools/adx.py): classifies a design matrix, calculates information content, checks FR statements, checks `GLOSSARY.md`, checks ASD-STE100 prose, and builds the graph. It uses only the Python standard library, and all five axiomatic skills carry identical copies.
-- **Worked examples** in each skill's `examples/` folder, checked automatically by the test suite.
+- **A glossary** in [`GLOSSARY.md`](skills/axiomatic-design/GLOSSARY.md): 85 Axiomatic Design terms in strict ASD-STE100 with cross-references. We checked each term against the presentation or research paper. The root and each of the five axiomatic skills have identical copies.
+- **A knowledge graph** in [`graph/`](skills/axiomatic-design/graph/): 100 short notes with typed links and citations to slides or pages. Start with [the map](skills/axiomatic-design/graph/MAP.md) or search [the index](skills/axiomatic-design/graph/INDEX.md). The software notes (`sw-*`) give our interpretation.
+- **Drawings** in [`visuals/`](skills/axiomatic-design/visuals/): SVG figures that we redrew for light and dark mode.
+- **A tool**, [`tools/adx.py`](skills/axiomatic-design/tools/adx.py), classifies matrices and calculates information content. It checks statements of functional requirements, `GLOSSARY.md`, and ASD-STE100 prose. It also builds the graph. It uses only the Python standard library. All five axiomatic skills have identical copies.
+- **Worked examples** in each skill's `examples/` folder. The test suite checks them automatically.
 
 Each skill keeps eval cases in its `evals/` folder for `claude plugin eval`.
 Run them from a skill folder or with `--eval-dir skills/<skill>/evals`.
 
 ### Study the theory
 
-Read [the map](skills/axiomatic-design/graph/MAP.md) and [GLOSSARY.md](GLOSSARY.md).
-Or browse the notes and drawings at https://abossard.github.io/bossycode/.
+Read [the map](skills/axiomatic-design/graph/MAP.md) and [GLOSSARY.md](GLOSSARY.md), or browse the notes and drawings at https://abossard.github.io/bossycode/.
 A GitHub Actions workflow rebuilds that page from `nodes/` on every push to `main`.
-The same self-contained page sits in `skills/axiomatic-design/graph/explorer.html`.
+For the same self-contained page, open `skills/axiomatic-design/graph/explorer.html`.
 
 ### Use the tool
 
@@ -94,7 +91,7 @@ python3 skills/axiomatic-design/tools/adx.py graph search "design range"
 ```
 
 The tool reads Markdown tables directly from design files.
-Write a design matrix as a table of `X` and `0` with FRs as rows and DPs as columns:
+Write a design matrix as a table of `X` and `0`. Put functional requirements in rows and design parameters in columns:
 
 ```markdown
 |     | DP1 | DP2 | DP3 |
@@ -117,8 +114,8 @@ sequence  1. DP2   2. DP1, DP3
 python3 -m unittest discover -s skills/axiomatic-design/tools -p 'test_*.py'
 ```
 
-The tests check the worked fixtures from the sources: refrigerator matrices, concurrent engineering table, and house selection (1.32 and 5.0 bits).
-They also lint the graph, check built files, check `GLOSSARY.md` copies, run ASD-STE100 checks, run the tool on examples, and check `adx.py` copies.
+The tests check examples from the sources: refrigerator matrices, the table for concurrent engineering, and house selection (1.32 and 5.0 bits).
+They lint the graph and check built files, `GLOSSARY.md` copies, and ASD-STE100 prose. They also run the tool on examples and check `adx.py` copies.
 
 With your own copies of the two PDFs, run:
 
@@ -129,16 +126,15 @@ python3 skills/axiomatic-design/tools/adx.py glossary skills/axiomatic-design/GL
 
 ## Does it work?
 
-Partly shown.
-Iteration 1 ran five cases once with its skill and once without.
-With the skills, 34 of 34 graded statements passed; without them, 31 of 34 passed.
-Only the requirements case clearly separated the two arms: 3 requirements and a stop for confirmation, against 21 requirements and no question.
-[The eval record](axiomatic/evals/README.md) holds the full numbers, limits, and follow-up edits.
+In Iteration 1, each of five cases ran once with its skill and once without.
+With the skills, 34 of 34 graded statements passed. Without them, 31 of 34 passed.
+Only the requirements case showed a clear difference. With the skill, it gave 3 requirements and asked for confirmation. Without it, it gave 21 requirements and asked no question.
+See [the eval record](axiomatic/evals/README.md) for the full results, limits, and later edits.
 
 ## Sources
 
 The knowledge graph and [GLOSSARY.md](GLOSSARY.md) restate two documents with slide and page citations.
-Neither PDF lives in git, and all drawings are redrawn.
+Git contains neither PDF. We redrew all the drawings.
 
 - "Chapter 10: Introduction to Axiomatic Design", MIT OpenCourseWare presentation after N. P. Suh, *Axiomatic Design: Advances and Applications*, Oxford University Press, 2001.
 - Aydin Homay, "A Deep Dive into Axiomatic Design, Part I: Problem Formulation", arXiv:2605.25735v1, 25 May 2026.

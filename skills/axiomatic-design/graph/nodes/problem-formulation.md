@@ -7,22 +7,22 @@ sources: homay-2026 p1 p3 p4 p5
 skills: axiomatic-formulate
 ---
 
-Problem formulation is the first [mapping](mapping.md) in Axiomatic Design. It moves from the customer domain, or business domain, to the functional domain. Its result is a set of [essential FRs](essential-fr.md).
+Problem formulation is the first [mapping](mapping.md) in Axiomatic Design. It turns needs in the customer domain, or business domain, into [essential FRs](essential-fr.md) in the functional domain.
 
-The paper calls this step "arguably the most critical step in every design framework". It says that teams often overlook it, misunderstand it, or do it badly. A poor formulation leads to a design that fails the task or has too much complexity (page 4).
+The paper calls this "arguably the most critical step in every design framework". Teams often skip it, misunderstand it, or do it badly. A poor formulation leads to a design that fails the task or is too complex (page 4).
 
-**Why it is hard.** A team can apply the two axioms and design equations only after it states the essential FRs. These rules check a design, but they do not turn needs into FRs. Evaluation uses deductive inference, and formulation uses induction and abduction ([inference modes](inference-modes.md)). The team can start with incomplete observations.
+**Why it is hard.** The two axioms and the equations check a design after you state the essential FRs. They do not tell you how to get FRs from needs. Use deduction to check the design and induction and abduction to formulate the problem ([inference modes](inference-modes.md)). You can start with incomplete observations.
 
-**What the designer does.** The paper gives no numbered procedure. Its sections give these steps:
+**What the designer does.** The paper gives no numbered procedure. These steps summarize its guidance:
 
 1. Record the needs as [customer attributes](customer-attribute.md), together with the [input constraints](input-constraint.md).
-2. Write them in [solution-neutral](solution-neutral.md) form at the right [level of abstraction](abstraction-level.md). Keep each function independent and non-substitutable ([non-substitutability test](non-substitutability-test.md)).
+2. Write [solution-neutral](solution-neutral.md) FRs at the right [level of abstraction](abstraction-level.md). Keep each function independent and non-substitutable ([non-substitutability test](non-substitutability-test.md)).
 3. Keep the set at its minimum size. The FRs must stay independent.
 4. Give each FR its input constraints and [design range](design-range.md) ([acceptance](fr-acceptance.md)).
 
 **Completion.** Formulation "is completed when the design range for the FRs, along with the relevant constraints, has been defined" (page 4).
 
-The paper sets one result criterion. Practitioners from different fields must judge what the system must do in the same way. Refer to [same essential FRs across designers](designer-invariance.md).
+The paper expects practitioners from different fields to agree on what the system must do. Refer to [same essential FRs across designers](designer-invariance.md).
 
 ## Links
 

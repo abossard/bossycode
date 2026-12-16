@@ -9,19 +9,19 @@ skills: axiomatic-formulate axiomatic-decompose
 
 ![Business domain on the left, essential FRs with their derived children in the middle, DPs on the right, and seven numbered steps](../../visuals/essential-fr-emergence.svg)
 
-Read the drawing by its numbers.
+Follow the numbers in the drawing.
 
-- **Step 1** is [problem formulation](problem-formulation.md). It changes the business-domain needs into [essential FRs](essential-fr.md) FR1 through FRn. The design has no DP yet, so these FRs rest on the needs alone.
+- **Step 1** is [problem formulation](problem-formulation.md). Write [essential FRs](essential-fr.md) FR1 through FRn from the needs in the business domain. Do not select DPs at this step.
 - **Steps 2, 4, and 6** map each essential FR to a DP in the physical domain.
-- **Steps 3, 5, and 7** return to the functional domain. The designer writes the lower-level FRs for the DP under its essential FR. These are [derived FRs](derived-fr.md).
+- **Steps 3, 5, and 7** return to the functional domain. Under each essential FR, write the [derived FRs](derived-fr.md) for its DP.
 
-The drawing gives essential FRs a thick solid border and derived FRs a dashed border. The border states an important difference. A selected DP creates a derived FR, and a different DP creates a different lower-level FR. No DP sets an essential FR. Thus, the arrows in step 1 point one way.
+Thick solid borders mark essential FRs. Dashed borders mark derived FRs. A different DP gives a different derived FR. Essential FRs do not depend on DPs, so the arrows in step 1 point one way.
 
-The numbers follow the paper, which completes one essential FR before it starts the next. The dots between FR2 and FRn stand for omitted essential FRs.
+The numbers follow the order in the paper: complete one essential FR before starting the next. The dots between FR2 and FRn represent essential FRs that the drawing does not show.
 
-**What is redrawn.** The figure comes from Fig. 2 of the paper (page 7), with the same boxes and seven numbers. The drawing changes two details. Step 1 uses one branch line to the three essential FRs, while the paper uses three arrows.
+**What is redrawn.** The drawing keeps the boxes and seven numbers from Figure 2 of the paper (page 7). It changes two details. In step 1, one line branches to the three essential FRs in place of the paper's three arrows.
 
-We wrote the two text lines under the drawing from the paper's caption and sections 3.2 and 4. The paper names the knowledge behind each step there. The drawing in [knowledge growth](fig-knowledge-growth.md) shows that knowledge.
+We added two lines below the drawing, based on the caption and sections 3.2 and 4. Those parts of the paper explain what designers know at each step. The figure on [knowledge growth](fig-knowledge-growth.md) shows how that knowledge changes.
 
 ## Links
 

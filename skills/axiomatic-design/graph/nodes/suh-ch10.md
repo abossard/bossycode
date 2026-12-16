@@ -6,7 +6,7 @@ summary: The deck contains 81 lecture slides from MIT OpenCourseWare. It covers 
 sources: suh-ch10 s1-s81
 ---
 
-The deck is a set of 81 lecture slides. Slide 1 says that it "draws extensively on materials from [Suh 2001]", which is N. P. Suh, "Axiomatic Design: Advances and Applications", Oxford University Press. Some figures carry the credit "Figure by MIT OCW". The deck names no author.
+The deck has 81 lecture slides. Slide 1 says that it "draws extensively on materials from [Suh 2001]": N. P. Suh, "Axiomatic Design: Advances and Applications", Oxford University Press. Some figures carry the credit "Figure by MIT OCW". The deck names no author.
 
 The deck follows the first chapter of the book and gives an example after every few slides. Graph locators use the PDF page numbers `s1` to `s81`.
 
@@ -30,8 +30,8 @@ The deck follows the first chapter of the book and gives an example after every 
 
 **Limits.**
 
-- The slides serve as notes for a talk. The speaker gave much of the reasoning aloud, so the page lacks it.
-- Some slides ask a question but give no answer. These slides cover the beverage can (9), knob (29 to 31), mayor of Boston (41), DP count (50), and analysis timing (69).
-- Slides 27, 53, and 65 lack figures. Copyright rules removed the figures, or the deck left them in the book.
-- The deck names Theorems 1, 3, and 4 but gives no proof. It lists no corollary, though slide 5 sets the term.
-- The deck has typing errors in formulas and labels. The nodes give the corrected reading under "Deck erratum".
+- The slides are notes for a talk. The speaker gave much of the reasoning aloud.
+- The deck poses questions without answers about the beverage can (9), knob (29 to 31), and mayor of Boston (41). It also gives no answers on DP count (50) and analysis timing (69).
+- Slides 27, 53, and 65 lack figures. The deck omits them for copyright reasons or leaves them in the book.
+- The deck names Theorems 1, 3, and 4 but gives no proofs. Slide 5 gives the definition of corollary but lists none.
+- The formulas and labels contain typing errors. The nodes give corrections under "Deck erratum".

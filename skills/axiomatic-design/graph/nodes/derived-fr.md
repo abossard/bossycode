@@ -7,19 +7,19 @@ sources: homay-2026 p3 p6 p7 p8 p9 p10
 skills: axiomatic-decompose
 ---
 
-A derived FR is any FR that is not an [essential FR](essential-fr.md). The paper gives the reason for the name. A selected "how" creates a derived FR when it meets an essential FR (page 3).
+A derived FR is any FR that is not an [essential FR](essential-fr.md). It follows from the "how" that the designer selects to meet an essential FR (page 3).
 
-Derived FRs come from [zigzagging](zigzagging.md). The designer selects a [design parameter](design-parameter.md) for an FR. The designer then goes back, or "zags", to the functional domain. The designer asks what that DP must do. The answers become the next-level FRs. In the paper's Figure 2, FR1.1 and FR1.2 come from the pair FR1 and DP1.
+Designers use [zigzagging](zigzagging.md) to find derived FRs. The designer selects a [design parameter](design-parameter.md) for an FR, then returns, or "zags", to the functional domain. What must that DP do? The answers are the FRs at the next level. In Figure 2 of the paper, FR1.1 and FR1.2 come from the pair FR1 and DP1.
 
-Three things follow in the paper:
+The paper gives three properties:
 
-- **A derived FR is solution-contingent.** The solution space and the needs shape it. The selected DPs shape its form.
-- **It carries system constraints.** Selected DPs bring [system constraints](system-constraint.md). Derived FRs take in those constraints (pages 9 and 10).
-- **It uses more knowledge.** A derived FR uses all the [design knowledge](design-knowledge.md) at its level. An essential FR uses only knowledge of what the customer wants.
+- **A derived FR depends on the solution.** It reflects the possible solutions and the needs. The selected DPs determine its form.
+- **It reflects system constraints.** Derived FRs account for the [system constraints](system-constraint.md) that the selected DPs impose (pages 9 and 10).
+- **It uses more knowledge.** To write a derived FR, use all the [design knowledge](design-knowledge.md) at that level. To write an essential FR, use only knowledge of what the customer needs.
 
 A change to a high-level DP changes the derived FRs below it. The change does not alter the essential FRs ([ontological asymmetry](ontological-asymmetry.md)).
 
-The paper concludes that a derived FR cannot stay fully [solution-neutral](solution-neutral.md). It gives one exception. The design can stay effectively uncoupled across levels. Higher-level DPs can also leave the next FRs without new limits or changes (page 9).
+The paper concludes that a derived FR cannot stay fully [solution-neutral](solution-neutral.md), with one exception. The design can stay effectively uncoupled across levels when higher-level DPs neither add limits to nor change the FRs below them (page 9).
 
 The paper also says that language models can help with DPs and derived FRs ([limits of LLMs](llm-limits.md)).
 

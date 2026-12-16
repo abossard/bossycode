@@ -7,7 +7,7 @@ sources: suh-ch10 s12 s22 s66
 skills: axiomatic-decompose axiomatic-review
 ---
 
-A [decoupled design](decoupled-design.md) keeps its FRs independent only when the designer sets the DPs in a fixed order. The lower triangular matrix on slide 12 gives that order:
+In a [decoupled design](decoupled-design.md), set the DPs in a fixed order to keep the FRs independent. The lower triangular matrix on slide 12 gives the order:
 
 ```
 | FR1 |   | A11  0   0  | | DP1 |
@@ -16,14 +16,14 @@ A [decoupled design](decoupled-design.md) keeps its FRs independent only when th
 ```
 
 1. Row 1 has one X. Set DP1 to meet FR1.
-2. Row 2 has DP1 and DP2. DP1 stays fixed, so set DP2 to meet FR2.
-3. Row 3 has all three DPs. DP1 and DP2 stay fixed, so set DP3 to meet FR3.
+2. Row 2 has entries for DP1 and DP2. Keep DP1 fixed and set DP2 to meet FR2.
+3. Row 3 has entries for all three DPs. Keep DP1 and DP2 fixed and set DP3 to meet FR3.
 
 The formulas on slide 22 use the same order. The line for ΔDP2 uses ΔDP1. The line for ΔDP3 uses ΔDP1 and ΔDP2.
 
-The matrix also shows the cost of a later change. A change to DP1 moves FR2 and FR3, so set DP2 and DP3 again. A change to DP3 moves no other FR.
+If you change DP1 later, it affects FR2 and FR3. Set DP2 and DP3 again. If you change DP3, it affects no other FR.
 
-**Finding the order.** The triangle can stay hidden. A designer can move rows and columns because their written order has no meaning. Slide 66 moves FR12 and DP12 to the first position for the [refrigerator](ex-refrigerator.md) freezer. The matrix then has a lower triangle:
+**Finding the order.** Reorder the rows and columns to find a triangle. Slide 66 puts FR12 and DP12 first for the [refrigerator](ex-refrigerator.md) freezer. This gives a lower triangular matrix:
 
 |      | DP12 | DP11 | DP13 |
 |------|------|------|------|
@@ -31,11 +31,11 @@ The matrix also shows the cost of a later change. A change to DP1 moves FR2 and 
 | FR11 | X    | X    | 0    |
 | FR13 | X    | 0    | X    |
 
-The deck concludes that "the design is a decoupled design." The sequence starts with DP12, the air circulation. DP11 and DP13 then follow in either order because neither changes the other FR.
+The deck concludes that "the design is a decoupled design." Set DP12, the air circulation, first. Then set DP11 and DP13 in either order. Neither affects the FR for the other.
 
 If no row and column order gives a triangle, the design is [coupled](coupled-design.md).
 
-The tool finds the order: `python3 ../../tools/adx.py matrix <file>`.
+To find the order, run `python3 ../../tools/adx.py matrix <file>`.
 
 ## Links
 

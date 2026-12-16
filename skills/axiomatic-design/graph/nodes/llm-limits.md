@@ -7,7 +7,7 @@ sources: homay-2026 p1 p10 p12
 skills: axiomatic-formulate
 ---
 
-The paper closes with a short assessment of large language models (LLMs). It states a claim from 2026-05. A reader can dispute the claim.
+The paper closes with an assessment of large language models (LLMs) from 2026-05. It gives an argument, not a settled result.
 
 **The claim.**
 
@@ -21,13 +21,13 @@ The paper closes with a short assessment of large language models (LLMs). It sta
 | Formulate [derived FRs](derived-fr.md) | LLMs can assist. |
 | Derive essential FRs | LLMs often fall short. |
 
-**The failure that the paper expects.** A model can copy poor formulation. The words "receive a call over electromagnetic waves" give one example. In that FR, a design selection sits inside the function ([how in the what](how-in-what.md)). The paper gives a strong reason. It calls abductive reasoning and abstract thinking "complex judgments that are fundamentally beyond the capabilities of current LLMs" (page 10).
+**The failure that the paper expects.** A model can copy a poorly stated FR, for example "receive a call over electromagnetic waves". This FR includes a design choice ([how in the what](how-in-what.md)). The paper calls abductive reasoning and abstract thinking "complex judgments that are fundamentally beyond the capabilities of current LLMs" (page 10).
 
-**The evidence.** The paper cites the Abstraction and Reasoning Corpus. Even the most advanced LLMs fall short of human performance on that corpus. The paper cites three works for the weakness in abduction. It reports no experiment where a model formulates essential FRs. The cited studies and the paper's account of formulation support the claim.
+**The evidence.** The paper cites the Abstraction and Reasoning Corpus, where even the most advanced LLMs score below human performance. It cites three works on weak performance in abduction. It uses those studies and its account of formulation to support the claim. It reports no experiment in which a model formulates essential FRs.
 
 **The two wordings.** Section 5 says "fundamentally beyond the capabilities". Section 6 is more careful: it "remains unlikely" that state-of-the-art LLMs identify the essential FRs correctly, and they "often fall short".
 
-This repository uses a rule for agents in response to the claim: [person approval at the essential FRs](human-gate.md).
+In this repository, agents [ask a person to confirm the essential FRs](human-gate.md).
 
 ## Links
 

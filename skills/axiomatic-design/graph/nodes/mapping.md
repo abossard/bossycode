@@ -6,11 +6,11 @@ summary: A mapping moves from one domain to the next. For each what on the left,
 sources: suh-ch10 s3 s10 s13 s14 s17 s18; homay-2026 p3 p4
 ---
 
-Slide 3 draws an arrow labelled "Mapping" between adjacent [domains](four-domains.md): customer to functional, functional to physical, and physical to process. Slide 14 shows the middle arrow alone. It maps {FR} in the functional domain to {DP} in the physical domain.
+Slide 3 labels the arrows between adjacent [domains](four-domains.md) "Mapping": customer to functional, functional to physical, and physical to process. Slide 14 isolates the middle arrow, from {FR} in the functional domain to {DP} in the physical domain.
 
-Slide 18 gives the need for mapping: "To satisfy the FR, we have to map FRs in the physical domain and identify DPs." The plot on slide 17 shows only the FR [design range](design-range.md). Slide 18 adds the [system range](system-range.md) after the designer selects the DPs. Only then can the designer compare the ranges.
+Slide 18 gives the reason for mapping: "To satisfy the FR, we have to map FRs in the physical domain and identify DPs." Slide 17 shows only the FR [design range](design-range.md). After you select the DPs, you can plot the [system range](system-range.md), as on slide 18, and compare the two ranges.
 
-The paper gives each of the three steps its own name in its Figure 1 (page 3):
+Figure 1 in the paper names the three steps (page 3):
 
 | From | To | Name in the paper |
 |------|----|-------------------|
@@ -27,9 +27,9 @@ Two of the mappings have an equation:
 
 Refer to [design equation](design-equation.md) and [process design equation](process-design-equation.md).
 
-The first mapping has no equation. The paper says that the axioms and design equations apply only after the top FRs come out. They do not tell the designer how to write the top FRs from business needs (page 4). Refer to [problem formulation](problem-formulation.md) for that first step.
+The first mapping has no equation. The axioms and equations apply only after you write the top FRs. They do not tell you how to get those FRs from business needs (page 4). Refer to [problem formulation](problem-formulation.md) for that step.
 
-The designer does not make the middle mapping only once. Refer to [zigzagging](zigzagging.md) for that mapping at each hierarchy level.
+Do the middle mapping at each level of the hierarchy. Refer to [zigzagging](zigzagging.md) for the method.
 
 ## Links
 

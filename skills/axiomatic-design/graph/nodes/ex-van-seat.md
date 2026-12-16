@@ -6,11 +6,11 @@ summary: One FR changes with ten linkage lengths, and the seat span must equal 3
 sources: suh-ch10 s53-s56 s81
 ---
 
-A pin and latch mechanism lets a person remove and install a van seat. The deck takes the case from Oh (1997) and points to Example 2.6 of Suh 2001. The deck does not show the seat drawing.
+A pin-and-latch mechanism lets a person remove and install a van seat. The deck takes the case from Oh (1997) and refers to Example 2.6 of Suh 2001. It does not show a drawing of the seat.
 
-**The FR (slide 54).** When the seat engages the pins, the front-leg to rear-latch distance must equal the pin distance. That distance is 340 mm. The seat linkages set the distance, which the deck calls F.
+**The FR (slide 54).** When the seat engages the pins, the distance between the pins must match the distance from the front leg to the rear latch. Both must be 340 mm. The seat linkages determine the distance from the leg to the latch, which the deck calls F.
 
-**The traditional approach (slide 55).** Under the heading "Traditional SPC Approach to Reliability and Quality", the deck shows step 1 of the usual method. The step checks how each link length changes the error in F.
+**The traditional approach (slide 55).** Under "Traditional SPC Approach to Reliability and Quality", step 1 checks how the length of each link affects the error in F.
 
 | Link | Nominal length (mm) | Sensitivity (mm/mm) |
 |------|---------------------|---------------------|
@@ -25,7 +25,7 @@ A pin and latch mechanism lets a person remove and install a van seat. The deck 
 | L56 | 83.00 | 12.06 |
 | L67 | 334.70 | 3.71 |
 
-An error of 1 mm in L56 moves F by about 12 mm. The deck shows only step (a) of the traditional method.
+An error of 1 mm in L56 changes F by about 12 mm. The deck shows only step (a) of the traditional method.
 
 **The robust design (slide 56).** The design has one FR and ten DPs, the ten linkages:
 
@@ -34,9 +34,9 @@ F  = f(DP1, DP2, ..., DP10)                                        (e)
 δF = (∂f/∂DPx) δDPx + sum over the other nine i of (∂f/∂DPi) δDPi   (f)
 ```
 
-"What we want to do is to make δF=0." Equation (f) sets one linkage, DPx, apart from the other nine. The deck stops there and gives no rule for selecting or using DPx.
+"What we want to do is to make δF=0." Equation (f) separates one linkage, DPx, from the other nine. The deck does not say how to select or use DPx.
 
-This design has more DPs than FRs, so the deck's definition on slide 71 makes it a [redundant design](redundant-design.md). The deck later lists "Having more DPs than the number of FRs" among the common mistakes ([mistake iii](mistake-excess-dps.md)).
+Under the definition on slide 71, this is a [redundant design](redundant-design.md) because it has more DPs than FRs. The deck later lists "Having more DPs than the number of FRs" as a common mistake ([mistake iii](mistake-excess-dps.md)).
 
 ## Links
 

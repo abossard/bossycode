@@ -7,9 +7,9 @@ sources: homay-2026 p9 p10
 skills: axiomatic-formulate
 ---
 
-The paper uses this case to show when an essential FR is complete ([acceptance of essential FRs](fr-acceptance.md)).
+The paper uses a tank to show when an essential FR is complete ([acceptance of essential FRs](fr-acceptance.md)).
 
-**The need.** A customer needs a system that reports the tank level at all times, so the current level stays known. The system must update within 10 ms to 50 ms to support monitoring and control without delay.
+**The need.** The customer must know the tank level at all times. The system must report it within 10 ms to 50 ms so the customer can monitor and control it without delay.
 
 **Taken apart.**
 
@@ -23,9 +23,9 @@ The paper uses this case to show when an essential FR is complete ([acceptance o
 
 "FR1: Measure the tank level continuously within 10 ms to 50 ms."
 
-The FR names no sensor, bus, or display. It states what the system must do and the permitted result. The statement contains one function. The constraint and range add conditions to that function.
+The FR names no sensor, bus, or display. It states one function. The constraint and range specify when to perform it and which results are acceptable.
 
-**What comes next.** The selected DPs set the next-level FRs, and those FRs absorb [system constraints](system-constraint.md). At a higher level, each design decision in principle creates system constraints, according to the paper.
+**What comes next.** The selected DPs determine the FRs at the next level. These FRs account for the [system constraints](system-constraint.md) that higher-level design decisions create in principle, according to the paper.
 
 ## Links
 

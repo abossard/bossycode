@@ -7,20 +7,20 @@ sources: suh-ch10 s50 s52 s71 s81
 skills: axiomatic-decompose axiomatic-review
 ---
 
-Slide 71 gives the theorem as the first of three cases. The heading states: "Case 1: Number of DPs < Number of FRs: Coupled Design". The text reads: "When the number of design parameters is less than the number of functional requirements, we always have a coupled design. This is stated as Theorem 1."
+Slide 71 gives the first of three cases: "Case 1: Number of DPs < Number of FRs: Coupled Design". It states: "When the number of design parameters is less than the number of functional requirements, we always have a coupled design. This is stated as Theorem 1."
 
-The deck gives no proof. The [design matrix](design-matrix.md) shows the reason in the smallest case. With two FRs and one DP, the matrix has two rows and one column:
+The deck gives no proof. The smallest example shows why: two FRs and one DP give the [design matrix](design-matrix.md) two rows and one column.
 
 |     | DP1 |
 |-----|-----|
 | FR1 | X   |
 | FR2 | X   |
 
-Every DP1 change moves the two FRs. The designer cannot set one FR without moving the other.
+A change to DP1 changes the two FRs. You cannot adjust one without changing the other.
 
 Slide 81 names the same thing as mistake i of the [common mistakes](common-mistakes.md): "Coupling Due to Insufficient Number of DPs (Theorem 1)".
 
-The deck turns the theorem into a question in the [tube bending example](ex-tube-bending.md). After stating two FRs, slide 50 asks: "Given that we have two FRs, how many DPs do we need?" Slide 52 answers with two DPs, one for each FR.
+In the [tube bending example](ex-tube-bending.md), slide 50 states two FRs and asks: "Given that we have two FRs, how many DPs do we need?" Slide 52 gives two DPs, one for each FR.
 
 The count of DPs gives three cases in all (slides 71 and 72):
 
@@ -30,7 +30,7 @@ The count of DPs gives three cases in all (slides 71 and 72):
 | more | [redundant](redundant-design.md) |
 | equal | [ideal](ideal-design.md), provided that independence holds |
 
-Thus, the first design check is a count. Use one DP for each FR.
+Count the FRs and DPs first. Aim for one DP per FR.
 
 ## Links
 

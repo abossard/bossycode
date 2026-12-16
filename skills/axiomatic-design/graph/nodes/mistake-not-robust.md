@@ -9,18 +9,18 @@ skills: axiomatic-review axiomatic-select
 
 Slide 81 lists the mistake as "Not creating a robust design -- not minimizing the information content through elimination of bias and reduction of variance".
 
-This mistake breaks the [Information Axiom](information-axiom.md). The line gives the goal, a low [information content](information-content.md), and two means.
+This mistake breaks the [Information Axiom](information-axiom.md). The deck gives two ways to lower [information content](information-content.md):
 
-- Remove bias. The mean of the [system range](system-range.md) must sit on the target inside the [design range](design-range.md) (slide 19).
-- Decrease variance. The system range must fit inside the design range (slide 19).
+- Remove bias. Align the mean of the [system range](system-range.md) with the target inside the [design range](design-range.md) (slide 19).
+- Decrease variance. Reduce the spread so that the system range fits inside the design range (slide 19).
 
-Refer to [bias and variance](bias-and-variance.md) for the two means.
+Refer to [bias and variance](bias-and-variance.md) for details.
 
-A design with this mistake meets its FRs only some of the time. Its [common range](common-range.md) is small, so its probability of success is low.
+A small [common range](common-range.md) gives a low probability of meeting the FRs.
 
-The deck's [van seat example](ex-van-seat.md) puts the alternative in one line. Ten linkages change the seat span F. Slide 56 says: "What we want to do is to make δF=0". Refer to [robust design](robust-design.md).
+Ten linkages can change the seat span F in the [van seat example](ex-van-seat.md). Slide 56 gives the goal: "What we want to do is to make δF=0". Refer to [robust design](robust-design.md).
 
-**Check.** For each FR, state the design range. Estimate the system range of the selected design and compare it with the design range. If the ranges do not match, check the mean first. Then check the spread.
+**Check.** For each FR, state the design range and estimate the system range. Compare the ranges. If the system range extends outside the design range, check the mean first. Then check the spread.
 
 ## Links
 

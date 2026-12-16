@@ -6,15 +6,15 @@ summary: An axiom is a basic truth with no counterexample. No one can get an axi
 sources: suh-ch10 s5 s37 s47 s71 s72
 ---
 
-The deck gives the meaning of two words on slide 5.
+Slide 5 defines two terms.
 
 Axiom: "Self-evident truth or fundamental truth for which there is no counter examples or exceptions. It cannot be derived from other laws of nature or principles."
 
 Corollary: "Inference derived from axioms or propositions that follow from axioms or other propositions that have been proven."
 
-The deck lists theorems as a theory part on slide 37, but it gives no definition. It cites three theorem numbers: [Theorem 1](theorem-1-insufficient-dps.md) for too few DPs, Theorem 3 for a [redundant design](redundant-design.md), and Theorem 4 for an [ideal design](ideal-design.md). Slides 71 and 72 give these citations. For Theorems 3 and 4, the deck points to Appendix 1-A of Suh's book but prints no text.
+Slide 37 lists theorems but does not define them. Slides 71 and 72 cite [Theorem 1](theorem-1-insufficient-dps.md) for too few DPs. They also cite Theorem 3 for a [redundant design](redundant-design.md) and Theorem 4 for an [ideal design](ideal-design.md). The deck refers readers to Appendix 1-A of Suh's book for Theorems 3 and 4 without giving their text.
 
-Slide 47 gives the reason to build a design theory on axioms. Axioms "are truths that cannot be derived but for which there are no counter-examples or exceptions", and "many fields of science and technology owe their advances to the development and existence of axioms." The deck names three such fields:
+Slide 47 explains why the theory starts with axioms. Axioms "are truths that cannot be derived but for which there are no counter-examples or exceptions", and "many fields of science and technology owe their advances to the development and existence of axioms." The deck gives three examples:
 
 1. Euclid's geometry
 2. the first and second laws of thermodynamics

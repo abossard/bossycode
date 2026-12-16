@@ -18,25 +18,25 @@ On the left arm, the designer works in the functional and physical domains:
 3. Map the FRs to DPs.
 4. Decompose the FRs and DPs.
 
-The deck labels this arm "Build FR-DP hierarchy (Top-down)". The method in [zigzagging](zigzagging.md) covers this work.
+The deck labels this arm "Build FR-DP hierarchy (Top-down)". The designer uses [zigzagging](zigzagging.md) for this work.
 
-The bottom holds the fifth station, "Define modules", with the caption "Mapping DPs into physical entities". The designer assigns the leaf DPs to parts that a person can build.
+The fifth station is at the bottom: "Define modules", with the caption "Mapping DPs into physical entities". The designer maps the leaf DPs to parts that a person can build.
 
 On the right arm, the designer joins the parts:
 
 6. Identify physical components.
 7. Set interfaces.
 8. Construct local assemblies.
-9. Give the system its physical form.
-10. Give the final system details.
+9. Set the physical form of the system.
+10. Set the final details.
 
 The deck labels this arm "Integrate physical entities (Bottom-up)".
 
-The blue boxes hold steps that create FRs and DPs. The orange boxes hold steps for physical entities. The two grey boxes mark the start and the end.
+Blue boxes mark steps that create FRs and DPs. Orange boxes mark steps that involve physical entities. The two grey boxes mark the start and end.
 
-**What we redraw.** Slide 16 of the deck is a picture with the title "System Design & Development" and the subtitle "V-Model". It places station labels along two sloping lines. This drawing places each station in a box. It keeps the order, the three captions, and the two directions.
+**What we redraw.** Slide 16 has the title "System Design & Development" and the subtitle "V-Model". It labels stations along two sloping lines. We put each station in a box and keep the order, the three captions, and the two directions.
 
-The slide has no more text, so we wrote the short explanations above. Refer to [V-model](v-model.md) for the method.
+The slide has no other text. The explanations are ours. Refer to [V-model](v-model.md) for the method.
 
 ## Links
 

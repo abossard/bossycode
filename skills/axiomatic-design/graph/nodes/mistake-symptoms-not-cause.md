@@ -9,13 +9,13 @@ skills: axiomatic-review axiomatic-formulate
 
 Slide 81 lists the mistake as "Concentrating on Symptoms rather than Cause -- Importance of Establishing and Concentrating on FR".
 
-The deck gives only this line. It compares symptoms with cause, then directs attention to the [functional requirements](functional-requirement.md). The designer has two tasks. First, the designer writes the FRs. Second, the designer judges each problem through its FR.
+The deck gives no other explanation here. Its advice is to state the [functional requirements](functional-requirement.md) first, then identify the FR behind each problem.
 
-The deck's own treatment of the [electrical connector](ex-electrical-connector.md) follows this advice. Slide 23 asks: "What is wrong with conventional connectors?" The answer is not a list of defects. It is one statement about the FRs: "It violates the Independence Axiom ... It is a coupled design."
+The [electrical connector](ex-electrical-connector.md) shows this approach. Slide 23 asks: "What is wrong with conventional connectors?" Instead of listing defects, it identifies the problem with the FRs: "It violates the Independence Axiom ... It is a coupled design."
 
-The paper gives the reason for the FR priority. If the first-level FRs are incorrect, "the error cannot be rectified through lower-level design decisions" (page 9). This rule is [Theorem S3](theorem-s3.md). Work on symptoms stays at lower levels, so it cannot repair a top fault.
+The paper gives a reason to start with the FRs. If the first-level FRs are incorrect, "the error cannot be rectified through lower-level design decisions" (page 9). This is [Theorem S3](theorem-s3.md). Fixing symptoms at lower levels cannot fix an incorrect FR at the top.
 
-Refer to [problem formulation](problem-formulation.md) for the work of writing the top FRs.
+Refer to [problem formulation](problem-formulation.md) to write the top FRs.
 
 **Check.** For each reported problem, name the FR that the design does not meet. If you cannot name an FR, you still need to set the FRs.
 

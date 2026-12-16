@@ -7,11 +7,11 @@ sources: bridge
 skills: axiomatic-review axiomatic-design
 ---
 
-This node gives our reading. It shows how the Axiomatic Design skills pass work to other skills in this repository. Neither source mentions those books.
+These skills use other methods to help fix problems found with Axiomatic Design. Neither source mentions the books below.
 
 **Ousterhout: deep modules and information hiding** (`ousterhout-review`).
 
-Axiomatic Design names the requirements that must stay independent and marks where they fail. It does not state how to shape a module. Ousterhout's lens covers that step. A small interface can hide a decision and turn a mark into 0. A caller changes with the interface, not with the code inside.
+Axiomatic Design identifies which requirements must stay independent and where a change to one changes another. It does not say how to design a module. Ousterhout's method helps with that step. A small interface can hide a decision and turn an X into a 0. Callers use the interface, not the code inside.
 
 Three Ousterhout terms map to the matrix.
 
@@ -21,19 +21,19 @@ Three Ousterhout terms map to the matrix.
 | Pass-through method, shallow layer | A [DP that no FR needs](mistake-excess-dps.md). |
 | A change that stays local | A column with one mark. |
 
-Pass the case to `ousterhout-review` when an X travels through an interface. Do the same when a fix adds a module boundary.
+Use `ousterhout-review` when an interface exposes a dependency or when a fix adds a module boundary.
 
 **Grokking Simplicity: actions, calculations and data** (`simplicity-review`).
 
-Some coupling travels through time instead of a call. Two features can change each other when they write the same mutable state. They can also change with their run order, even when no interface links them.
+Features can change each other's results without calling each other. This can happen if the two features write the same mutable state or their order changes the result.
 
-A calculation cannot couple in this way because its inputs alone set its result. When two FRs use one action, that action is a shared DP. The [DP sequence](dp-sequence.md) sets the action order for a decoupled design.
+A calculation cannot cause this kind of coupling because only its inputs set the result. If two FRs use the same action, they share a DP. The [DP sequence](dp-sequence.md) gives the order of actions for a decoupled design.
 
-Pass the case to `simplicity-review` when shared state, effect order, retries, or timing cause an X.
+Use `simplicity-review` when shared state, effect order, retries, or timing cause an X.
 
-**stop-slop.** Each skill ends with a report for a reader. Use `stop-slop` to edit that report.
+**stop-slop.** Use `stop-slop` to edit the final report from each skill.
 
-Start by stating the FRs ([problem formulation](problem-formulation.md)). Then fill and classify the matrix ([reading a design matrix for software](sw-design-matrix.md)). After that, ask the two lenses how to remove a mark. A lens can improve a module before the review knows which requirements must stay apart.
+First state the FRs ([problem formulation](problem-formulation.md)). Then fill and classify the matrix ([reading a design matrix for software](sw-design-matrix.md)). Use the two methods above to decide how to remove a mark. Either method can improve a module before you know which requirements must stay independent.
 
 ## Links
 
