@@ -23,19 +23,8 @@ The formulas on slide 22 use the same order. The line for ΔDP2 uses ΔDP1. The 
 
 If you change DP1 later, it affects FR2 and FR3. Set DP2 and DP3 again. If you change DP3, it affects no other FR.
 
-**Finding the order.** Reorder the rows and columns to find a triangle. Slide 66 puts FR12 and DP12 first for the [refrigerator](ex-refrigerator.md) freezer. This gives a lower triangular matrix:
-
-|      | DP12 | DP11 | DP13 |
-|------|------|------|------|
-| FR12 | X    | 0    | 0    |
-| FR11 | X    | X    | 0    |
-| FR13 | X    | 0    | X    |
-
-The deck concludes that "the design is a decoupled design." Set DP12, the air circulation, first. Then set DP11 and DP13 in either order. Neither affects the FR for the other.
-
-If no row and column order gives a triangle, the design is [coupled](coupled-design.md).
-
-To find the order, run `python3 ../../tools/adx.py matrix <file>`.
+Reorder the rows and columns to find a triangle. If no order gives a triangle, the design is [coupled](coupled-design.md).
+For the worked case on slide 66, refer to [the refrigerator freezer](ex-refrigerator.md).
 
 ## Links
 

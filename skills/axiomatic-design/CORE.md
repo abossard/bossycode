@@ -1,7 +1,6 @@
 # Axiomatic Design on one page
 
-The five axiomatic skills use the terms in [GLOSSARY.md](GLOSSARY.md).
-Find the source slides and pages in the notes of the [knowledge graph](graph/INDEX.md).
+This page gives the main concepts. The [glossary](GLOSSARY.md) gives the terms. The [graph](graph/MAP.md) gives reading paths to the sources.
 
 ## What and how
 
@@ -16,15 +15,14 @@ Each domain on the right is the "how" for the domain to its left.
 | Physical | [DP](graph/nodes/design-parameter.md): what you select for one FR | A module, interface, data structure, algorithm, or setting |
 | Process | [PV](graph/nodes/process-variable.md): what makes the DP | Code, pipeline, infrastructure, or owning team |
 
-- Start each **FR** with a verb. State one function and its [design range](graph/nodes/design-range.md), without naming a solution. At each level, use the smallest set of independent FRs.
-- Give each **FR** one **DP**. Name the DP with a noun.
+- An **FR** states one function and its [design range](graph/nodes/design-range.md). Each level has the smallest set of independent FRs.
+- A **DP** is what the design uses to meet one **FR**.
 - A [constraint](graph/nodes/constraint.md) limits which solutions you can use. It has no DP. An input constraint comes with the task. A system constraint comes from an earlier DP.
-- Write each [essential FR](graph/nodes/essential-fr.md) at the first level, before you select a solution. Ask a person to confirm it ([person approval](graph/nodes/human-gate.md)). Write each [derived FR](graph/nodes/derived-fr.md) below the DP that gives rise to it.
+- An [essential FR](graph/nodes/essential-fr.md) comes from the need. A [derived FR](graph/nodes/derived-fr.md) comes from a design choice at a higher level.
 
 ## Axiom 1: keep the FRs independent
 
-Put the FRs in rows and the DPs in columns in the [design matrix](graph/nodes/design-matrix.md).
-Mark `X` if a change to the DP can move the FR out of range. Mark `0` otherwise.
+The [design matrix](graph/nodes/design-matrix.md) shows how changes to each DP can move each FR out of range.
 
 | Form | Class | Meaning |
 |------|-------|---------|
@@ -46,28 +44,4 @@ If the ranges do not overlap, the design has infinite bits and cannot work.
 
 ## Zigzagging
 
-[Zigzag](graph/nodes/zigzagging.md) between the domains.
-At each level, select the DPs for the FRs and check the design matrix. Then write the derived FRs for the next level.
-
-## Writing rules for answers
-
-Use strict ASD-STE100: active voice, simple tenses, short sentences, and no em dashes.
-Use [GLOSSARY.md](GLOSSARY.md) for permitted Axiomatic Design terms.
-Answer first in the person's words. Include `FR`, `DP`, and `bits` only if the person uses them or needs them to check the work.
-Put the design matrix, tool output, or full record below the answer or in the requested file.
-
-For a question about the person's design, give evidence from their files.
-Cite slides or pages only for questions about the theory.
-Distinguish sources from our notes on software (`bridge` type).
-Say when the sources give no answer.
-
-## Tool
-
-Run `python3 tools/adx.py` next to this file:
-
-- `matrix`: classify a design matrix and find the DP sequence.
-- `info`: calculate information content in bits.
-- `frlint`: check FR statements for missing bounds or hidden solutions.
-- `stelint`: check Markdown files against ASD-STE100 rules.
-- `glossary`: check `GLOSSARY.md` anchors, citations, and ASD-STE100 rules.
-- `graph search <words>` and `graph neighbors <id>`: query the knowledge graph.
+[Zigzagging](graph/nodes/zigzagging.md) alternates between requirements and solutions. The DPs at one level give rise to the requirements at the next level.

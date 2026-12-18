@@ -11,62 +11,62 @@ Input constraint C1: Run search on the existing documentation server. Add no new
 
 ## Level 1
 
-| FR | DP |
+| Requirement | Design choice |
 |----|----|
-| FR1 Return pages that answer a query (right page in top 5 for 90 % of 200 test queries) | DP1 Ranking function over title, headings, and body |
-| FR2 Show a published change in results (within 5 minutes) | DP2 Indexer that runs on each publish |
-| FR3 Answer a query without a noticeable wait (p95 less than 200 ms) | DP3 Inverted index held in memory |
+| Find the right page (top 5 for 90 % of 200 test queries) | Ranking function over title, headings, and body |
+| Show published changes (within 5 minutes) | Indexer that runs on each publish |
+| Answer quickly (p95 less than 200 ms) | Inverted index held in memory |
 
-|     | DP1 | DP2 | DP3 |
+| Requirement | Ranking function | Indexer | In-memory index |
 |-----|-----|-----|-----|
-| FR1 | X   | 0   | 0   |
-| FR2 | 0   | X   | 0   |
-| FR3 | X   | 0   | X   |
+| Find the right page | X | 0 | 0 |
+| Show published changes | 0 | X | 0 |
+| Answer quickly | X | 0 | X |
 
-Class: decoupled. Sequence: DP1 and DP2 in either order, then DP3.
+Class: decoupled. Set the ranking function and indexer in either order. Then set the in-memory index.
 
-Why (FR3, DP1): Scoring more fields takes longer per query. Set the ranking function before you size the index.
+Why the ranking function changes answer time: Scoring more fields takes longer per query.
 
 System constraints:
-- C2 (from DP3): Fit the full index in the server's 2 GB of memory.
-- C3 (from DP1): Store the title, headings, and body in separate fields.
+- In-memory index: Fit the full index in the server's 2 GB of memory.
+- Ranking function: Store the title, headings, and body in separate fields.
 
-Only FR2 needs another design decision at this level.
+Only the indexer needs another design decision at this level.
 
-## Level 2 under FR2 / DP2
+## Inside the indexer
 
 The indexer runs each time someone publishes a change. Derive these FRs from that choice:
 
-| FR | DP |
+| Requirement | Design choice |
 |----|----|
-| FR2.1 Notice a published change (within 1 minute) | DP2.1 Publish hook of the docs build |
-| FR2.2 Rebuild index entries of the changed page (within 3 minutes) | DP2.2 One index segment per page |
-| FR2.3 Switch queries to the new entries (0 failed queries during switch) | DP2.3 Atomic swap of the segment pointer |
+| Notice a published change (within 1 minute) | Publish hook of the docs build |
+| Rebuild index entries (within 3 minutes) | One index segment per page |
+| Switch to new entries (0 failed queries during switch) | Atomic swap of the segment pointer |
 
-|       | DP2.1 | DP2.2 | DP2.3 |
+| Requirement | Publish hook | Page segment | Pointer swap |
 |-------|-------|-------|-------|
-| FR2.1 | X     | 0     | 0     |
-| FR2.2 | 0     | X     | 0     |
-| FR2.3 | 0     | X     | X     |
+| Notice a published change | X | 0 | 0 |
+| Rebuild index entries | 0 | X | 0 |
+| Switch to new entries | 0 | X | X |
 
-Class: decoupled. Sequence: DP2.1 and DP2.2 in either order, then DP2.3.
+Class: decoupled. Set the publish hook and page segment in either order. Then set the pointer swap.
 
-Why (FR2.3, DP2.2): The swap replaces whole segments. Design the swap for the size of the segments that it replaces.
+Why the page segment changes the switch: The swap replaces whole segments. Set the swap for the size of a segment.
 
 ## Check upward
 
-DP2.2 puts one segment per page in the index.
-The search reads many small segments to answer a query. This takes longer (FR3).
-The DP for FR2 now changes FR3, so add `X` at `(FR3, DP2)` in the level 1 design matrix.
+The indexer puts one segment per page in the index.
+The search reads many small segments to answer a query. This takes longer.
+Mark that the indexer can change how quickly the search answers.
 
-|     | DP1 | DP2 | DP3 |
+| Requirement | Ranking function | Indexer | In-memory index |
 |-----|-----|-----|-----|
-| FR1 | X   | 0   | 0   |
-| FR2 | 0   | X   | 0   |
-| FR3 | X   | X   | X   |
+| Find the right page | X | 0 | 0 |
+| Show published changes | 0 | X | 0 |
+| Answer quickly | X | X | X |
 
 Class: decoupled, with the same sequence.
 Set the ranking function and segment layout before you size the index. Then measure query time against the 200 ms limit.
 
-If you put the new mark at `(FR2, DP3)`, FR2 and FR3 would form a loop.
+If the in-memory index also changes how soon published changes appear, the two needs form a loop.
 To break that loop, find the cause and change a DP to remove one mark.

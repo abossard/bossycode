@@ -1,6 +1,6 @@
 # Index
 
-Built by `python3 ../tools/adx.py graph build` from `nodes/`. 100 nodes, 334 typed links.
+Built by `python3 ../tools/adx.py graph build` from `nodes/`. 101 nodes, 337 typed links.
 Reading paths for a person: [MAP.md](MAP.md). Format: [SCHEMA.md](SCHEMA.md).
 
 ## source (2)
@@ -96,23 +96,24 @@ Reading paths for a person: [MAP.md](MAP.md). Format: [SCHEMA.md](SCHEMA.md).
 - [What language models can and cannot do in problem formulation](nodes/llm-limits.md): The paper says that LLMs use induction well and deductive inference with growing skill. They struggle with abduction. They can help with DPs and derived FRs, but they often miss essential FRs.
 - [Ontological asymmetry in design decomposition](nodes/ontological-asymmetry.md): A change to an essential FR reaches all lower levels. A change to a DP cannot change the essential FR. The first level sets the whole design.
 
-## example (16)
+## example (17)
 
 - [Example: beverage can](nodes/ex-beverage-can.md): The deck asks how many FRs, parts, and DPs an aluminum beverage can has. The book lists about twelve FRs and DPs for three pieces.
-- [Example: buying a house](nodes/ex-buying-a-house.md): A family compares three towns against four FRs. Town B needs 1.32 bits, town C needs 5.0 bits, and town A cannot meet one FR.
+- [Example: buying a house](nodes/ex-buying-a-house.md): A family compares three towns by commute, schools, air quality, and price. Town B is most likely to meet all four needs.
 - [Example: electrical connector](nodes/ex-electrical-connector.md): The deck calls the conventional pin connector a coupled design. A woven connector gives twice the power density and less than 5 % of the insertion force.
 - [Example: face seal](nodes/ex-face-seal.md): The deck asks for the face-seal FRs. It says only that the seal has many FRs and that solution-neutral wording must state them.
 - [Example: flying object](nodes/ex-flying-object.md): A flying object needs lift, thrust, and maneuver. Landing comes at a lower level after the designer selects a way to give lift.
 - [Example: knob on a shaft](nodes/ex-knob-shaft.md): Slides 29 to 31 show a slotted knob on a shaft with a milled flat. They ask which of two designs is better, but give no answer.
 - [Example: medical imaging](nodes/ex-medical-imaging.md): Computed tomography, magnetic resonance imaging, and positron emission tomography have nearly the same essential FRs. Their constraints and derived FRs differ.
 - [Example: phone and mobile phone](nodes/ex-phone.md): A phone has two essential FRs: receive a call and make a call. Mobility adds a third essential FR. The transmission medium belongs outside the FRs.
-- [Example: refrigerator design](nodes/ex-refrigerator.md): The freeze and chill FRs map to two sections without coupling. At the next level, each section becomes decoupled when its fan comes first.
+- [Example: refrigerator design](nodes/ex-refrigerator.md): The freezer and chiller have separate jobs. Inside each section, set the fan first because it changes more than one thing.
 - [Example: refrigerator door](nodes/ex-refrigerator-door.md): The deck shows a vertical refrigerator door and gives no text. The book tests whether food access and low energy loss stay independent.
+- [Example: refrigerator fans together](nodes/ex-refrigerator-full.md): Separate fans let you set the freezer and chiller independently. A shared fan changes the two sections.
 - [Example: road vehicle](nodes/ex-road-vehicle.md): A road vehicle must go forward, go backward, stop, and turn. Remove one function, and the system is not a road vehicle. Backward motion became useful after the wheel.
-- [Example: tank level](nodes/ex-tank-level.md): One essential FR states the tank-level function. It also states the continuous input constraint and a design range from 10 ms to 50 ms.
+- [Example: tank level](nodes/ex-tank-level.md): State what the system must measure and how soon. Leave the sensor, bus, and display out of the requirement.
 - [Example: treat cancer](nodes/ex-treat-cancer.md): Liu sees biology, drug design, and public health as three problems. The paper treats them as three DPs for one first-level FR: treat cancer.
-- [Example: shaping of hydraulic tubes](nodes/ex-tube-bending.md): A tube-bending machine has two FRs and needs two DPs. Roller rotation bends the tube, and the groove profile keeps the cross-section circular.
-- [Example: van seat assembly](nodes/ex-van-seat.md): One FR changes with ten linkage lengths, and the seat span must equal 340 mm. The deck compares the usual sensitivity method with a robust design that sets span change to zero.
+- [Example: shaping of hydraulic tubes](nodes/ex-tube-bending.md): Roller rotation bends the tube. The grooves keep its cross-section circular.
+- [Example: van seat assembly](nodes/ex-van-seat.md): Ten links can change the seat span. The span must stay at 340 mm so that the seat fits its pins.
 - [Example: xerography machine and machine cluster](nodes/ex-xerography-cluster.md): Three slides show a modular machine, a two-machine cluster, and a xerography printing machine. The deck gives no FRs for them.
 
 ## figure (11)

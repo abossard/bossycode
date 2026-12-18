@@ -5,26 +5,26 @@ The complaint: "every time we tune the retries for checkout, something else brea
 
 <!-- adx matrix: coupled, decoupled -->
 
-## 1. FRs and DPs
+## 1. Needs and settings
 
 The inventory client has two settings, `MAX_RETRIES = 5` and `BACKOFF_BASE_MS = 200` (`client/retry.py:8-9`).
 
-| FR | Found in | DP that persons change |
+| Requirement | Found in | Settings |
 |----|----------|------------------------|
-| FR1 Give the caller an answer or an error (within 2 s) | stated: `docs/slo.md:12` | the two settings |
-| FR2 Add little load to a failing inventory service (at most 20 % extra requests) | stated: postmortem `docs/incidents/2026-03.md:40` | the two settings |
-| FR3 Hide a brief failure from the caller (99 % success while 5 % of tries fail) | inferred from `tests/test_retry.py:31` | the two settings |
+| Limit the wait (within 2 s) | stated: `docs/slo.md:12` | the two settings |
+| Limit extra load (at most 20 % extra requests) | stated: postmortem `docs/incidents/2026-03.md:40` | the two settings |
+| Hide brief failures (99 % success while 5 % of tries fail) | inferred from `tests/test_retry.py:31` | the two settings |
 
 ## 2. Design matrix as found
 
 |     | MAX_RETRIES | BACKOFF_BASE_MS |
 |-----|-------------|-----------------|
-| FR1 | X           | X               |
-| FR2 | X           | X               |
-| FR3 | X           | X               |
+| Limit the wait | X | X |
+| Limit extra load | X | X |
+| Hide brief failures | X | X |
 
 Evidence (`read` from `client/retry.py:22-41`): The loop waits for `BACKOFF_BASE_MS * 2**attempt` up to `MAX_RETRIES` times.
-The two settings change the total wait (FR1), extra requests (FR2), and the share of successful calls (FR3).
+The two settings change the total wait, extra requests, and the share of successful calls.
 History: In one year, four commits each changed one setting and named a different FR.
 
 ```
@@ -36,38 +36,38 @@ Matrix 1: 2. Design matrix as found, 3 FRs x 2 DPs
 ## 3. Mistakes that apply
 
 - Too few DPs: You cannot meet three independent FRs with two settings.
-- Past fixes left the cause in place. Each commit changed one setting after an incident. The team first recorded FR2 in a postmortem.
+- Past fixes left the cause in place. Each commit changed one setting after an incident. The team first recorded the load limit in a postmortem.
 
 ## 4. Recommended repair
 
-Give each FR a DP that meets it directly.
+Give each need a design choice that meets it directly.
 
-| FR | New DP |
+| Requirement | New design choice |
 |----|--------|
-| FR1 | DP1 Call deadline: stop and return an error at 2 s regardless of try count |
-| FR2 | DP2 Retry budget: cap retries at 20 % of requests sent in the last 10 s |
-| FR3 | DP3 Backoff schedule with jitter inside the deadline and budget |
+| Limit the wait | Call deadline: stop and return an error at 2 s regardless of try count |
+| Limit extra load | Retry budget: cap retries at 20 % of requests sent in the last 10 s |
+| Hide brief failures | Backoff schedule with jitter inside the deadline and budget |
 
-|     | DP1 | DP2 | DP3 |
+| Requirement | Call deadline | Retry budget | Backoff schedule |
 |-----|-----|-----|-----|
-| FR1 | X   | 0   | 0   |
-| FR2 | 0   | X   | 0   |
-| FR3 | X   | X   | X   |
+| Limit the wait | X | 0 | 0 |
+| Limit extra load | 0 | X | 0 |
+| Hide brief failures | X | X | X |
 
 ```
 Matrix 2: 4. Recommended repair, 3 FRs x 3 DPs
   class     decoupled (satisfies the Independence Axiom when the DPs are set in sequence)
-  sequence  1. DP1, DP2   2. DP3
+  sequence  1. Call deadline, Retry budget   2. Backoff schedule
 ```
 
-Only the deadline sets FR1. Only the budget sets FR2.
-Tune the backoff schedule last and keep it within the deadline and budget. This keeps FR1 and FR2 within range.
-Use the two old settings only in DP3.
+Only the deadline sets the wait limit. Only the budget sets the load limit.
+Tune the backoff schedule last. Keep it within the deadline and budget to stay within those limits.
+Use the two old settings only in the backoff schedule.
 
 All calls share the retry budget. Use `simplicity-review` to check who owns the budget and how calls update it at the same time.
 
 ## 5. What stays uncertain
 
-- One test suggests FR3 and its design range. Ask the checkout owner to confirm them.
-- One postmortem sets the 20 % limit for FR2.
+- One test suggests the requirement to hide brief failures and its design range. Ask the checkout owner to confirm them.
+- One postmortem sets the 20 % limit on extra load.
 - The review covers no other callers of the inventory service.

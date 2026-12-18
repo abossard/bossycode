@@ -8,6 +8,8 @@ Run: python3 -m unittest discover -s skills/axiomatic-design/tools -p 'test_*.py
 import io
 import math
 import os
+import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -286,11 +288,13 @@ class FrLint(unittest.TestCase):
         text = (
             "- **FR1**: Bend a titanium tube to prescribed curvatures\n"
             "FR2 = maintain the circular cross-section of the bent tube\n\n"
-            "| FR | Statement | Design range |\n|--|--|--|\n| FR1.1 | Control temperature | -18 C +/- 2 C |\n"
+            "| FR | Statement | Design range |\n|--|--|--|\n| FR1.1 | Control temperature | -18 C +/- 2 C |\n\n"
+            "| Requirement | Design range | From | Basis |\n|--|--|--|--|\n| Keep food frozen | -18 C +/- 2 C | Interview | stated |\n"
         )
         found = adx.find_fr_statements(text)
-        self.assertEqual([f["id"] for f in found], ["FR1", "FR2", "FR1.1"])
+        self.assertEqual([f["id"] for f in found], ["FR1", "FR2", "FR1.1", "Keep food frozen"])
         self.assertEqual(found[2]["range"], "-18 C +/- 2 C")
+        self.assertEqual((found[3]["statement"], found[3]["range"]), ("Keep food frozen", "-18 C +/- 2 C"))
 
 
 GOOD = """---
@@ -354,7 +358,7 @@ class GraphLint(unittest.TestCase):
 
 
 class Repository(unittest.TestCase):
-    """The graph, the worked examples, and the copies of the tool in the other skills."""
+    """The graph, the worked examples, and the shared tool used by the skills."""
 
     def test_graph_has_no_lint_errors(self):
         graph_dir = os.path.join(ROOT, "graph")
@@ -379,9 +383,11 @@ class Repository(unittest.TestCase):
         self.assertAlmostEqual(result["totals"]["C"], 5.0)
 
     def test_refrigerator_node(self):  # deck s60, s66, s67, s68
-        text = adx.read_input(os.path.join(ROOT, "graph", "nodes", "ex-refrigerator.md"))
-        found = [m for m in (adx.as_matrix(t) for t in adx.find_tables(text)) if m]
-        classes = [adx.classify_with_unsure(m)["class"] for m in found]
+        classes = []
+        for name in ("ex-refrigerator", "ex-refrigerator-full"):
+            text = adx.read_input(os.path.join(ROOT, "graph", "nodes", name + ".md"))
+            found = [m for m in (adx.as_matrix(t) for t in adx.find_tables(text)) if m]
+            classes.extend(adx.classify_with_unsure(m)["class"] for m in found)
         self.assertEqual(classes, ["uncoupled", "decoupled", "decoupled", "decoupled", "coupled"])
 
     def test_pairs_of_weak_and_better_frs(self):
@@ -422,15 +428,24 @@ class Repository(unittest.TestCase):
                 self.assertEqual(got, expected, name)
         self.assertGreater(checked, 3)
 
-    def test_every_skill_copy_of_the_tool_is_this_one(self):
-        """A skill that runs adx carries its own copy, so it works when installed alone."""
-        source = adx.read_input(os.path.join(HERE, "adx.py"))
-        copies = [os.path.join(SKILLS, s, "tools", "adx.py") for s in os.listdir(SKILLS) if s != os.path.basename(ROOT)]
-        copies = [p for p in copies if os.path.isfile(p)]
-        self.assertEqual(len(copies), 4)
-        for path in copies:
-            with self.subTest(path=os.path.relpath(path, SKILLS)):
-                self.assertEqual(adx.read_input(path), source, "copy tools/adx.py of axiomatic-design over it")
+    def test_specialists_run_the_shared_tool_from_their_own_directory(self):
+        cases = (
+            ("axiomatic-formulate", "formulate-account-recovery.md", '\tcompound "and"\t'),
+            ("axiomatic-decompose", "decompose-doc-search.md", "class     decoupled"),
+            ("axiomatic-review", "review-retry-policy.md", "class     coupled"),
+            ("axiomatic-select", "select-invoice-renderer.md", "Best: A"),
+        )
+        for skill, example, expected in cases:
+            with self.subTest(skill=skill):
+                directory = os.path.join(SKILLS, skill)
+                instructions = adx.read_input(os.path.join(directory, "SKILL.md"))
+                [(tool, command)] = re.findall(r"`python3 (\S+adx\.py) (\w+) <file>`", instructions)
+                self.assertTrue(os.path.samefile(os.path.join(directory, tool), adx.__file__))
+                result = subprocess.run(
+                    [sys.executable, tool, command, os.path.join("examples", example)],
+                    cwd=directory, capture_output=True, text=True, check=True,
+                )
+                self.assertIn(expected, result.stdout)
 
     def test_glossary_is_valid(self):
         glossary_path = os.path.join(ROOT, "GLOSSARY.md")
@@ -443,22 +458,6 @@ class Repository(unittest.TestCase):
         entries, errors = adx.lint_glossary(adx.read_input(glossary_path), pdf_texts=pdf_texts)
         self.assertEqual(errors, [])
         self.assertGreaterEqual(len(entries), 50)
-
-    def test_every_skill_copy_of_glossary_is_this_one(self):
-        """Root and each axiomatic skill carry identical copies of GLOSSARY.md."""
-        source = adx.read_input(os.path.join(ROOT, "GLOSSARY.md"))
-        repo_root = os.path.normpath(os.path.join(SKILLS, ".."))
-        targets = [
-            os.path.join(repo_root, "GLOSSARY.md"),
-            os.path.join(SKILLS, "axiomatic-formulate", "GLOSSARY.md"),
-            os.path.join(SKILLS, "axiomatic-decompose", "GLOSSARY.md"),
-            os.path.join(SKILLS, "axiomatic-select", "GLOSSARY.md"),
-            os.path.join(SKILLS, "axiomatic-review", "GLOSSARY.md"),
-        ]
-        for path in targets:
-            with self.subTest(path=os.path.relpath(path, repo_root)):
-                self.assertTrue(os.path.isfile(path), f"{path} is missing")
-                self.assertEqual(adx.read_input(path), source, "copy GLOSSARY.md of axiomatic-design over it")
 
 
 class GlossaryAndSteLint(unittest.TestCase):

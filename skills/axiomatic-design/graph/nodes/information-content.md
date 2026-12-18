@@ -42,8 +42,6 @@ The unit is the bit. Slide 80 labels the result column "[bits]". A design that a
 
 The [Information Axiom](information-axiom.md) selects the design with the lowest total. The deck shows the calculation in [buying a house](ex-buying-a-house.md).
 
-The tool computes the same numbers from a table of ranges: `python3 ../../tools/adx.py info <file>`.
-
 **Deck erratum.** Slide 80 says that the values were "computed using Eq. (1.8)". Slide 75 numbers the two formulas 1.9 and 1.10.
 
 ## Links

@@ -5,33 +5,24 @@ description: Tell about and apply Suh's Axiomatic Design from cited notes on fun
 
 # Axiomatic Design
 
-| The person wants | Use |
-|------------------|-----|
-| Customer needs turned into functional requirements | `axiomatic-formulate` |
-| Functional requirements turned into an architecture or build order | `axiomatic-decompose` |
-| A selection from candidate designs | `axiomatic-select` |
-| A review of an existing design or code | `axiomatic-review` |
-| All of it | Use the four skills in that order. Move past formulate only after a person confirms the first requirements. |
+Start with [the visual guide](graph/explorer.html) to see what happens when one part has more than one job.
 
-## Writing rules
+## Choose what you want to do
 
-Use strict ASD-STE100:
+| What you want to do | Where to go |
+|---------------------|-------------|
+| Say what the system must do | `axiomatic-formulate` |
+| Pick one way to meet each need | `axiomatic-decompose` |
+| Choose what is most likely to work | `axiomatic-select` |
+| Find what one change can break | `axiomatic-review` |
+| Ask how the method works | [Answer a question about the method](#answer-a-question-about-the-method) |
 
-- Use active voice and simple tenses.
-- Write one topic per sentence.
-- Use at most 20 words per procedural sentence and 25 per descriptive sentence.
-- Use at most 6 sentences per paragraph and 3 words per noun cluster.
-- Use no em dashes, no contractions, and no Latin abbreviations.
-- Use approved ASD-STE100 words and the terms in [GLOSSARY.md](GLOSSARY.md).
-- For saved text, run `python3 tools/adx.py stelint <file>` from the directory of this file.
+For the full process, use the specialist skills in table order. Ask a person to confirm the first requirements before you design.
 
-## Answering about the theory
+## Answer a question about the method
 
-Give a direct answer. Use the notes to check facts that you do not know:
-
-- **Citations.** Each note in [the index](graph/INDEX.md) cites a slide from the MIT presentation or a page from Homay 2026. Run `python3 tools/adx.py graph search <words>` from the directory of this file.
-- **Homay 2026 terms.** Check [essential FR](graph/nodes/essential-fr.md), [derived FR](graph/nodes/derived-fr.md), and [Theorem S3](graph/nodes/theorem-s3.md).
-- **Software notes.** File names that start with `sw-` mark our interpretation for software. Attribute it to us, not to the sources.
-- **Open questions in the presentation.** The presentation gives no answers about the beverage can, the knob, or the mayor of Boston. Say that the questions are open.
-
-Cite slides or pages only on request. For more information, refer to [the map](graph/MAP.md) and [GLOSSARY.md](GLOSSARY.md).
+1. Start with [the overview](CORE.md). For more detail, use [the map](graph/MAP.md) or [the index](graph/INDEX.md).
+2. To find a note, run `python3 tools/adx.py graph search <words>` from the directory of this file.
+3. Check the source at the top of the note. Notes with names that start with `sw-` give this repository's reading.
+4. If a source gives no answer, say so. The [slide deck note](graph/nodes/suh-ch10.md) lists its limits.
+5. Follow the [answer rules](WRITING.md). Cite slides or pages only on request.

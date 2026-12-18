@@ -2,7 +2,7 @@
 id: ex-tank-level
 type: example
 title: Example: tank level
-summary: One essential FR states the tank-level function. It also states the continuous input constraint and a design range from 10 ms to 50 ms.
+summary: State what the system must measure and how soon. Leave the sensor, bus, and display out of the requirement.
 sources: homay-2026 p9 p10
 skills: axiomatic-formulate
 ---
@@ -19,13 +19,17 @@ The paper uses a tank to show when an essential FR is complete ([acceptance of e
 | The [input constraint](input-constraint.md) | Continuous execution |
 | The [design range](design-range.md) | 10 ms to 50 ms |
 
-**The essential FR.**
+**The requirement.**
+
+Measure the tank level continuously within 10 ms to 50 ms.
+
+The requirement names no sensor, bus, or display. It states one function. The constraint and range set when to do it and which results are permitted.
+
+**What comes next.** The selected design choices set the requirements at the next level. These requirements include [system constraints](system-constraint.md) from higher levels.
+
+## Source notation
 
 "FR1: Measure the tank level continuously within 10 ms to 50 ms."
-
-The FR names no sensor, bus, or display. It states one function. The constraint and range specify when to perform it and which results are acceptable.
-
-**What comes next.** The selected DPs determine the FRs at the next level. These FRs account for the [system constraints](system-constraint.md) that higher-level design decisions create in principle, according to the paper.
 
 ## Links
 

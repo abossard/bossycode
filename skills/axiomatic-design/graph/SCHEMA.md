@@ -37,6 +37,12 @@ Put one `key: value` pair per line in the header, with no nested keys.
 | `sources` | Entries split by `;`. Each entry has a source key and its locators. |
 | `skills` | Optional. Skills that use this node, split by spaces. |
 
+## Worked examples
+
+Name each need and part in the text and in tables. In a table of effects, use `Need` for the first column, `X` for an effect, and `0` for no effect.
+The start page draws its first diagram from the first effects table in [the refrigerator example](nodes/ex-refrigerator.md).
+Put labels from the slides under `## Source notation`, before `## Links`. The explorer shows that section on request.
+
 ## Types
 
 | Type | Holds |

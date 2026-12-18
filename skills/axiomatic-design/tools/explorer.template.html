@@ -50,6 +50,9 @@ code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
 .search input { width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; }
 .count { color: var(--ink-2); font-size: 13px; margin-left: auto; }
 .grid { display: grid; grid-template-columns: 290px minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.home .grid { grid-template-columns: minmax(0, 1fr); width: min(100%, 872px); margin-inline: auto; }
+.home .rail { position: static; max-height: 42dvh; }
+.home .rail:empty, .home .links, .home .count { display: none; }
 .rail, .links { font-size: 14px; }
 .rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100dvh - 32px); overflow: auto; padding-right: 4px; }
 .rail h2, .links h2 { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); margin: 14px 0 6px; }
@@ -80,10 +83,24 @@ code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
 .chip.skill { text-transform: none; letter-spacing: 0; }
 h1 { font-size: clamp(24px, 3vw, 32px); line-height: 1.2; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
 .lead { font-size: 17px; color: var(--ink); margin: 0 0 12px; }
+.home h1 { font-size: clamp(32px, 5vw, 54px); max-width: 20ch; margin-bottom: 16px; }
+.home .lead { max-width: 46ch; }
+.home h2 { font-size: 20px; line-height: 1.3; margin: 0 0 12px; }
+.home .starter { margin-block: 32px; }
+.mapping { display: grid; grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr); gap: 8px 12px; align-items: stretch; }
+.mapping dt, .mapping dd { margin: 0; padding: 10px 12px; font-weight: 600; background: var(--what-bg); color: var(--what); }
+.mapping dd { grid-column: 3; background: var(--how-bg); color: var(--how); position: relative; }
+.mapping dd::before { content: ""; position: absolute; top: 50%; right: calc(100% + 12px); width: 26px; height: 1px; background: var(--ink-2); }
+.mapping dd::after { content: ""; position: absolute; top: calc(50% - 3px); right: calc(100% + 12px); width: 6px; height: 6px; border-top: 1px solid var(--ink-2); border-right: 1px solid var(--ink-2); transform: rotate(45deg); }
+.home .start-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--what); background: var(--what-bg); color: var(--what); font-weight: 600; }
+.home .start-link:hover { background: var(--surface); }
+.reading, .notation { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 8px; }
+.reading > summary, .notation > summary { cursor: pointer; min-height: 44px; padding: 10px 2px; color: var(--what); font-weight: 600; }
+.reading[open] > summary, .notation[open] > summary { margin-bottom: 8px; }
 .src { color: var(--ink-2); font-size: 13.5px; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .ours { background: var(--how-bg); color: var(--how); border-radius: 6px; padding: 8px 12px; font-size: 14px; margin: 0 0 16px; }
-.body h3 { font-size: 18px; font-weight: 600; margin: 26px 0 8px; text-wrap: balance; }
-.body h4 { font-size: 15px; font-weight: 600; margin: 20px 0 6px; }
+.body h2 { font-size: 20px; font-weight: 600; margin: 26px 0 8px; text-wrap: balance; }
+.body h3 { font-size: 16px; font-weight: 600; margin: 20px 0 6px; }
 .body p { margin: 0 0 12px; }
 .body ul, .body ol { margin: 0 0 12px; padding-left: 22px; }
 .body li { margin-bottom: 4px; }
@@ -98,6 +115,9 @@ th, td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; ver
 th { background: var(--bg); font-weight: 600; }
 td.x { text-align: center; font-family: var(--font-mono); font-weight: 500; background: var(--what-bg); color: var(--what); }
 td.o { text-align: center; font-family: var(--font-mono); color: var(--ink-2); }
+.effects td { text-align: center; }
+.effects .affects { background: var(--what-bg); color: var(--what); font-weight: 600; }
+.effects .no-effect { color: var(--ink-2); }
 figure { margin: 6px 0 16px; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
 figcaption { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
@@ -121,6 +141,7 @@ figcaption { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
   .rail { position: static; max-height: none; order: 0; }
   .links { grid-column: 1; }
   .count { margin-left: 0; }
+  .effects th, .effects td { padding-inline: 6px; }
 }
 </style>
 
@@ -187,17 +208,25 @@ figcaption { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
   const cells = l => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
   function table(rows) {
     const head = cells(rows[0]), body = rows.slice(2).map(cells);
+    const effects = head[0] === "Need" && body.every(row => row.slice(1).every(c => c === "X" || c === "0"));
+    if (effects) {
+      return '<div class="scroll"><table class="effects"><thead><tr>' +
+        head.map(c => '<th scope="col">' + inline(c) + "</th>").join("") +
+        "</tr></thead><tbody>" + body.map(([need, ...marks]) =>
+          '<tr><th scope="row">' + inline(need) + "</th>" +
+          marks.map(mark => mark === "X" ? '<td class="affects">Affects</td>' : '<td class="no-effect">No effect</td>').join("") +
+          "</tr>").join("") + "</tbody></table></div>";
+    }
     const td = c => /^[Xx]$/.test(c) ? '<td class="x">X</td>' : /^[0O]$/.test(c) ? '<td class="o">0</td>' : "<td>" + inline(c) + "</td>";
     return '<div class="scroll"><table><thead><tr>' + head.map(c => "<th>" + inline(c) + "</th>").join("") + "</tr></thead><tbody>" +
       body.map(r => "<tr>" + r.map((c, k) => k === 0 ? "<th>" + inline(c) + "</th>" : td(c)).join("") + "</tr>").join("") + "</tbody></table></div>";
   }
-  function markdown(text, stopAtLinks) {
+  function markdown(text) {
     const lines = text.split("\n"), out = [];
     let i = 0, para = [];
     const flush = () => { if (para.length) { out.push("<p>" + inline(para.join(" ")) + "</p>"); para = []; } };
     while (i < lines.length) {
       const line = lines[i];
-      if (stopAtLinks && /^## Links\s*$/.test(line)) break;
       if (/^```/.test(line)) {
         flush(); const code = []; i++;
         while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]);
@@ -209,7 +238,7 @@ figcaption { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
         out.push(table(rows)); continue;
       }
       let m = line.match(/^(#{1,4})\s+(.*)$/);
-      if (m) { flush(); out.push((m[1].length <= 2 ? "<h3>" : "<h4>") + inline(m[2]) + (m[1].length <= 2 ? "</h3>" : "</h4>")); i++; continue; }
+      if (m) { flush(); const tag = m[1].length <= 2 ? "h2" : "h3"; out.push("<" + tag + ">" + inline(m[2]) + "</" + tag + ">"); i++; continue; }
       m = line.match(/^!\[([^\]]*)\]\(\.\.\/\.\.\/visuals\/([^)\s]+)\)\s*$/);
       if (m) { flush(); out.push('<figure><img data-visual="' + esc(m[2]) + '" src="' + drawing(m[2]) + '" alt="' + esc(m[1]) + '"><figcaption>' + esc(m[1]) + "</figcaption></figure>"); i++; continue; }
       if (/^\s*([-*]|\d+\.)\s+/.test(line)) {
@@ -255,7 +284,11 @@ figcaption { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
     html += '<p class="lead">' + esc(n.summary) + "</p>";
     html += '<p class="src">Source: ' + sources(n) + "</p>";
     if (n.type === "bridge") html += '<p class="ours">Our reading for software. The sources do not say this.</p>';
-    html += '<div class="body">' + markdown(n.body, true) + "</div>";
+    const [body, notation] = n.body.split("\n## Links", 1)[0].split("\n## Source notation\n");
+    html += '<div class="body">' + markdown(body) + "</div>";
+    if (notation) {
+      html += '<details class="notation"><summary>Source notation</summary><div class="body">' + markdown(notation) + "</div></details>";
+    }
     if (k >= 0) {
       const ids = paths[k].ids, at = ids.indexOf(id);
       html += '<div class="step"><span class="where">' + esc(paths[k].title) + ", " + (at + 1) + " of " + ids.length + "</span>";
@@ -278,10 +311,20 @@ figcaption { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
     $("links").innerHTML = (out.length ? "<h2>This note</h2>" + group(out, "to", OUT) : "") + (back.length ? "<h2>Other notes</h2>" + group(back, "from", IN) : "");
   }
   function showHome() {
-    $("note").innerHTML = '<div class="meta"><span class="chip t-source">start</span></div><h1>Axiomatic Design in two sources</h1>' +
-      '<p class="lead">' + graph.nodes.length + " linked notes on Suh's Axiomatic Design. Read the principles below, follow a reading path on the left, or search.</p>" +
-      '<div class="body">' + markdown(mapText.replace(/^# .*\n/, "").replace(/^For a person[^\n]*\n/m, ""), false) + "</div>";
-    $("links").innerHTML = "<h2>Kinds of notes</h2><ul>" + TYPES.map(t => { const c = graph.nodes.filter(n => n.type === t).length; return c ? '<li><span class="chip t-' + t + '">' + t + "</span> " + c + "</li>" : ""; }).join("") + "</ul>";
+    const firstTable = byId["ex-refrigerator"]?.body.match(/^\| Need \|[^\n]+\n\|[-| ]+\|\n(?:\|[^\n]+\n)+/m)?.[0];
+    const [header, , ...rows] = firstTable?.trimEnd().split("\n").map(cells) ?? [];
+    const pairs = rows.flatMap(([need, ...marks]) => marks.flatMap((mark, i) =>
+      mark === "X" ? ["<dt>" + esc(need) + "</dt><dd>" + esc(header[i + 1]) + "</dd>"] : []
+    ));
+    $("note").innerHTML = "<h1>Change one thing without breaking another</h1>" +
+      '<p class="lead">Start with what you need. Then check what each part changes.</p>' +
+      (pairs.length ? '<section class="starter" aria-labelledby="starter-title"><h2 id="starter-title">One part for each job</h2>' +
+        "<p>In this refrigerator, the freezer and chiller have separate jobs.</p>" +
+        '<dl class="mapping">' + pairs.join("") + "</dl>" +
+        '<a class="start-link" href="#ex-refrigerator">See what the freezer fan changes</a></section>' : "") +
+      '<details class="reading"><summary>Browse the reading paths and sources</summary><div class="body">' +
+      markdown(mapText.replace(/^# .*\n/, "")) + "</div></details>";
+    $("links").innerHTML = "";
     document.title = "Axiomatic Design Explorer";
   }
   function showRail(current) {
@@ -298,9 +341,13 @@ figcaption { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
         hits.slice(0, 40).map(h => a(h[1].id, "<small>" + esc(h[1].summary) + "</small>")).join("") + "</ul>", true);
       return;
     }
+    if (!current) {
+      $("rail").innerHTML = "";
+      return;
+    }
     let html = "<h2>Reading paths</h2>";
     paths.forEach((p, k) => {
-      const open = current && p.ids.includes(current) ? k === pathOf(current) : (!current && k === 0);
+      const open = p.ids.includes(current) && k === pathOf(current);
       html += "<details" + (open ? " open" : "") + '><summary>' + esc(p.title) + ' <span class="n">' + p.ids.length + "</span></summary><ol>" + p.ids.map(id => a(id)).join("") + "</ol></details>";
     });
     html += "<h2>All notes by kind</h2>";
@@ -308,7 +355,7 @@ figcaption { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
       const group = graph.nodes.filter(n => n.type === t);
       if (group.length) html += "<details><summary>" + t + ' <span class="n">' + group.length + "</span></summary><ul>" + group.map(n => a(n.id)).join("") + "</ul></details>";
     });
-    setRail(html, !current);
+    setRail(html, false);
   }
   // On a phone the note comes first in reading order, so the list of notes folds away until it is wanted.
   function setRail(html, open) {
@@ -317,6 +364,7 @@ figcaption { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
   }
   function route() {
     const id = decodeURIComponent(location.hash.slice(1));
+    document.body.classList.toggle("home", !byId[id]);
     if (byId[id]) showNote(id); else showHome();
     showRail(byId[id] ? id : null);
     const current = $("rail").querySelector('[aria-current="page"]');

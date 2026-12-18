@@ -57,7 +57,8 @@ The reader must work out how the nouns relate, as in "Squad Helps Dog Bite Victi
 | "a horror movie soundtrack generator" (Sonnet 5, chat) | "a generator of horror-movie soundtracks" |
 | "Fixed absolute dotfile backup path handling" (GPT-5.6 Luna, coding) | Say which path is absolute, the path of the dotfile or the path of the backup. The stack does not tell the reader. |
 
-Use "of", "for", or a clause to show how the nouns relate. Two nouns in a row are normal. `readcheck` flags chains of three or more common nouns. It does not count proper nouns.
+Use "of", "for", or a clause to show how the nouns relate. Two nouns in a row are normal.
+A product name before a noun does not form a stack. `readcheck` flags chains of three or more common nouns. It does not count proper nouns.
 
 ## 5. Clauses without "that"
 

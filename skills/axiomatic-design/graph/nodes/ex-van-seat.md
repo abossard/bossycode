@@ -2,15 +2,24 @@
 id: ex-van-seat
 type: example
 title: Example: van seat assembly
-summary: One FR changes with ten linkage lengths, and the seat span must equal 340 mm. The deck compares the usual sensitivity method with a robust design that sets span change to zero.
+summary: Ten links can change the seat span. The span must stay at 340 mm so that the seat fits its pins.
 sources: suh-ch10 s53-s56 s81
 ---
 
 A pin-and-latch mechanism lets a person remove and install a van seat. The deck takes the case from Oh (1997) and refers to Example 2.6 of Suh 2001. It does not show a drawing of the seat.
 
-**The FR (slide 54).** When the seat engages the pins, the distance between the pins must match the distance from the front leg to the rear latch. Both must be 340 mm. The seat linkages determine the distance from the leg to the latch, which the deck calls F.
+**The need (slide 54).** The distance from the front leg to the rear latch must match the distance between the pins. The two spans must be 340 mm.
 
-**The traditional approach (slide 55).** Under "Traditional SPC Approach to Reliability and Quality", step 1 checks how the length of each link affects the error in F.
+**Check each link (slide 55).** Measure how much the seat span changes when one link changes. An error of 1 mm in the 83 mm link changes the span by about 12 mm.
+
+**Keep the span fixed (slide 56).** The deck separates one link from the other nine in its equation. The aim is to keep the span at 340 mm when link lengths change. The deck does not say which link to select or how to use it.
+
+This is a [redundant design](redundant-design.md): more design choices than requirements. The deck lists it as a [common mistake](mistake-excess-dps.md).
+
+## Source notation
+
+The deck calls the distance from the leg to the latch F.
+Under "Traditional SPC Approach to Reliability and Quality", step 1 checks how each link changes F. The deck shows only step (a).
 
 | Link | Nominal length (mm) | Sensitivity (mm/mm) |
 |------|---------------------|---------------------|
@@ -25,18 +34,14 @@ A pin-and-latch mechanism lets a person remove and install a van seat. The deck 
 | L56 | 83.00 | 12.06 |
 | L67 | 334.70 | 3.71 |
 
-An error of 1 mm in L56 changes F by about 12 mm. The deck shows only step (a) of the traditional method.
-
-**The robust design (slide 56).** The design has one FR and ten DPs, the ten linkages:
+**The robust design (slide 56):**
 
 ```
 F  = f(DP1, DP2, ..., DP10)                                        (e)
 δF = (∂f/∂DPx) δDPx + sum over the other nine i of (∂f/∂DPi) δDPi   (f)
 ```
 
-"What we want to do is to make δF=0." Equation (f) separates one linkage, DPx, from the other nine. The deck does not say how to select or use DPx.
-
-Under the definition on slide 71, this is a [redundant design](redundant-design.md) because it has more DPs than FRs. The deck later lists "Having more DPs than the number of FRs" as a common mistake ([mistake iii](mistake-excess-dps.md)).
+"What we want to do is to make δF=0."
 
 ## Links
 

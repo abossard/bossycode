@@ -4,26 +4,26 @@ Use this table with `adx info` to calculate the Information Axiom results from s
 
 <!-- adx info best: B -->
 
-| FR | Design range | A | B | C |
+| Requirement | Design range | A | B | C |
 |----|--------------|---|---|---|
-| FR1 Commuting time (min) | 15..30 | 20..40 | 20..30 | 25..45 |
-| FR2 Graduates who go to reputable colleges (%) | more than 65 | 50..70 | 50..75 | 50..80 |
-| FR3 Days of good air in a year | more than 340 | 300..320 | 340..350 | 350 and up |
-| FR4 Price of the house ($) | less than 650k | 450k..550k | 450k..650k | 600k..800k |
+| Commuting time (min) | 15..30 | 20..40 | 20..30 | 25..45 |
+| Graduates who go to reputable colleges (%) | more than 65 | 50..70 | 50..75 | 50..80 |
+| Days of good air in a year | more than 340 | 300..320 | 340..350 | 350 and up |
+| Price of the house ($) | less than 650k | 450k..550k | 450k..650k | 600k..800k |
 
 ```
 $ python3 ../tools/adx.py info select-house.md
 
 | FR                                             | Design range   | A                 | B             | C             |
 |------------------------------------------------|----------------|-------------------|---------------|---------------|
-| FR1 Commuting time (min)                       | 15..30         | 1.00 (P 0.50)     | 0 (P 1.00)    | 2.00 (P 0.25) |
-| FR2 Graduates who go to reputable colleges (%) | more than 65   | 2.00 (P 0.25)     | 1.32 (P 0.40) | 1.00 (P 0.50) |
-| FR3 Days of good air in a year                 | more than 340  | infinite (P 0.00) | 0 (P 1.00)    | 0 (P 1.00)    |
-| FR4 Price of the house ($)                     | less than 650k | 0 (P 1.00)        | 0 (P 1.00)    | 2.00 (P 0.25) |
+| Commuting time (min)                           | 15..30         | 1.00 (P 0.50)     | 0 (P 1.00)    | 2.00 (P 0.25) |
+| Graduates who go to reputable colleges (%)     | more than 65   | 2.00 (P 0.25)     | 1.32 (P 0.40) | 1.00 (P 0.50) |
+| Days of good air in a year                     | more than 340  | infinite (P 0.00) | 0 (P 1.00)    | 0 (P 1.00)    |
+| Price of the house ($)                         | less than 650k | 0 (P 1.00)        | 0 (P 1.00)    | 2.00 (P 0.25) |
 | Total                                          |                | infinite          | 1.32          | 5.00          |
 
 Best: B with 1.32 bits (probability of meeting every FR 0.40).
-A cannot meet FR3 Days of good air in a year: its system range and the design range do not overlap.
+A cannot meet Days of good air in a year: its system range and the design range do not overlap.
 ```
 
 The totals match slide 80: infinite for A, 1.32 bits for B, and 5.0 bits for C.

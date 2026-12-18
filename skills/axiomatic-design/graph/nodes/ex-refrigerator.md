@@ -2,62 +2,63 @@
 id: ex-refrigerator
 type: example
 title: Example: refrigerator design
-summary: The freeze and chill FRs map to two sections without coupling. At the next level, each section becomes decoupled when its fan comes first.
+summary: The freezer and chiller have separate jobs. Inside each section, set the fan first because it changes more than one thing.
 sources: suh-ch10 s59-s68
 skills: axiomatic-decompose
 ---
 
-The deck follows Example 1.7 of Suh 2001 to show [zigzagging](zigzagging.md) and the [design matrix](design-matrix.md) at two levels.
+## Two jobs, two sections
 
-**Level 1 (slides 59, 60).** FR1 freezes food for long-term preservation. FR2 keeps food cold for short-term preservation. DP1 is the freezer section, and DP2 is the chiller section. The design is [uncoupled](uncoupled-design.md).
+The freezer keeps food frozen for a long time. The chiller keeps food cold for a short time. Each section does its own job. This is an [uncoupled design](uncoupled-design.md) (slides 59 and 60).
 
-|     | DP1 | DP2 |
+| Need | Freezer | Chiller |
 |-----|-----|-----|
-| FR1 | X | 0 |
-| FR2 | 0 | X |
+| Keep food frozen | X | 0 |
+| Keep food cold | 0 | X |
 
-**Level 2, freezer (slides 61, 62, 66).** "Having chosen the DP1", the deck decomposes FR1 and selects one DP for each derived FR.
+## Inside the freezer: set the fan first
 
-- FR11 keeps the freezer at -18 C plus or minus 2 C. DP11 uses a sensor and compressor system to switch the compressor on and off around the set temperature.
-- FR12 keeps the temperature uniform throughout the freezer section. DP12 circulates air through the section at all times.
-- FR13 keeps relative humidity at 50 %. The condenser, DP13, removes moisture from the return air by condensation.
+The fan circulates air. This changes the temperature, the humidity, and how evenly the freezer cools. Set the fan first (slides 61, 62, and 66).
 
-With FR12, FR11 and FR13 in that order, the matrix is triangular. The deck calls the design [decoupled](decoupled-design.md). The fan, DP12, affects all three FRs, so set it first in the [DP sequence](dp-sequence.md).
-
-|      | DP12 | DP11 | DP13 |
+| Need | Freezer fan | Freezer compressor and sensor | Condenser |
 |------|------|------|------|
-| FR12 | X | 0 | 0 |
-| FR11 | X | X | 0 |
-| FR13 | X | 0 | X |
+| Cool the freezer evenly | X | 0 | 0 |
+| Keep the freezer at -18 C, plus or minus 2 C | X | X | 0 |
+| Keep relative humidity at 50 % | X | 0 | X |
 
-**Level 2, chiller (slides 63, 64, 66).** A sensor and compressor system, DP21, keeps the chiller temperature from 2 to 3 C for FR21. DP22 circulates air to keep the temperature within 1 C of a preset value for FR22. The matrix is triangular, so set the fan first here too.
+Then set the compressor control and condenser in either order. They do not change each other's job. This is a [decoupled design](decoupled-design.md).
 
-|      | DP22 | DP21 |
-|------|------|------|
-| FR22 | X | 0 |
-| FR21 | X | X |
+## Inside the chiller: set the fan first
 
-**Full matrix (slide 67).** Both blocks are triangular. The entries between them are zero.
+The fan helps keep the temperature within 1 C of its preset value. The compressor and sensor keep the chiller at 2 to 3 C (slides 63, 64, and 66).
 
-|      | DP12 | DP11 | DP13 | DP22 | DP21 |
-|------|------|------|------|------|------|
-| FR12 | X | 0 | 0 | 0 | 0 |
-| FR11 | X | X | 0 | 0 | 0 |
-| FR13 | X | 0 | X | 0 | 0 |
-| FR22 | 0 | 0 | 0 | X | 0 |
-| FR21 | 0 | 0 | 0 | X | X |
+| Need | Chiller fan | Chiller compressor and sensor |
+|------|------|------|------|
+| Stay within 1 C of the preset temperature | X | 0 |
+| Keep the chiller at 2 to 3 C | X | X |
 
-**Second matrix (slide 68).** The deck shows a variant but does not explain it. Row FR22 has its only X under DP12, the freezer fan. FR12 and FR22 depend on the same DP, so they cannot stay independent. We read this as a case of [Theorem 1](theorem-1-insufficient-dps.md). The deck prints "0/X" in the last cell. The table below uses X.
+## What if the sections share a fan?
 
-|      | DP12 | DP11 | DP13 | DP22 | DP21 |
-|------|------|------|------|------|------|
-| FR12 | X | 0 | 0 | 0 | 0 |
-| FR11 | X | X | 0 | 0 | 0 |
-| FR13 | X | 0 | X | 0 | 0 |
-| FR22 | X | 0 | 0 | 0 | 0 |
-| FR21 | 0 | 0 | 0 | X | X |
+With separate fans, changes in one section leave the other section alone (slide 67). Slide 68 shows a variant in which the freezer fan cools the chiller. The slide gives no explanation.
 
-**Deck erratum.** Slide 64 labels the chiller DPs as DP11 and DP12 and says "freezer section". Slide 67 labels the first row FR21, but the row is FR12. Slides 67 and 68 carry the title "Uncoupled", which fits only the two level-1 blocks.
+The fan now sets how evenly the freezer cools and how close the chiller stays to its preset temperature. You cannot set those two needs separately. This is our reading of [Theorem 1](theorem-1-insufficient-dps.md).
+Compare [the two full designs](ex-refrigerator-full.md).
+
+## Source notation
+
+The deck follows Example 1.7 of Suh 2001. The tables below use its labels. They show [zigzagging](zigzagging.md) between the two levels.
+
+| What the design must do | Label | Part | Label |
+|-------------------------|-------|------|-------|
+| Keep food frozen | FR1 | Freezer | DP1 |
+| Keep food cold | FR2 | Chiller | DP2 |
+| Cool the freezer evenly | FR12 | Freezer fan | DP12 |
+| Keep the freezer at -18 C, plus or minus 2 C | FR11 | Freezer compressor and sensor | DP11 |
+| Keep relative humidity at 50 % | FR13 | Condenser | DP13 |
+| Stay within 1 C of the preset temperature | FR22 | Chiller fan | DP22 |
+| Keep the chiller at 2 to 3 C | FR21 | Chiller compressor and sensor | DP21 |
+
+**Deck erratum.** Slide 64 labels the chiller parts DP11 and DP12 and says "freezer section". Slide 67 labels the first row FR21, but the row is FR12. Slides 67 and 68 carry the title "Uncoupled", which fits only the two top-level sections. Slide 68 prints "0/X" in the last cell.
 
 ## Links
 

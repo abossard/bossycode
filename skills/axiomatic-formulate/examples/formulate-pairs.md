@@ -21,10 +21,10 @@ For each pair, the tool must flag the weak statement for that table's check and 
 
 | Weak | Better | Source |
 |------|--------|--------|
-| Make and receive calls | FR1 Receive a call. FR2 Make a call. | paper, [phone](https://github.com/abossard/bossycode/blob/main/skills/axiomatic-design/graph/nodes/ex-phone.md) |
-| Go forward and backward | FR1 Go forward. FR2 Go backward. | paper, [road vehicle](https://github.com/abossard/bossycode/blob/main/skills/axiomatic-design/graph/nodes/ex-road-vehicle.md) |
-| Validate and store the uploaded file | FR1 Reject a file that the importer cannot read. FR2 Keep an accepted file until it is processed. | ours |
-| Bend a titanium tube while keeping its cross-section round | FR1 Bend the tube to prescribed curvatures. FR2 Maintain the circular cross-section. | deck, [tube bending](https://github.com/abossard/bossycode/blob/main/skills/axiomatic-design/graph/nodes/ex-tube-bending.md) |
+| Make and receive calls | Receive a call. Make a call. | paper, [phone](https://github.com/abossard/bossycode/blob/main/skills/axiomatic-design/graph/nodes/ex-phone.md) |
+| Go forward and backward | Go forward. Go backward. | paper, [road vehicle](https://github.com/abossard/bossycode/blob/main/skills/axiomatic-design/graph/nodes/ex-road-vehicle.md) |
+| Validate and store the uploaded file | Reject a file that the importer cannot read. Keep an accepted file until it is processed. | ours |
+| Bend a titanium tube while keeping its cross-section round | Bend the tube to prescribed curvatures. Maintain the circular cross-section. | deck, [tube bending](https://github.com/abossard/bossycode/blob/main/skills/axiomatic-design/graph/nodes/ex-tube-bending.md) |
 
 ## Level: too general or too detailed
 
@@ -32,7 +32,7 @@ For each pair, the tool must flag the weak statement for that table's check and 
 |------|--------|--------|--------|
 | Fly | Restates the need. No single DP matches it. | Lift, thrust, maneuver | paper, [flying object](https://github.com/abossard/bossycode/blob/main/skills/axiomatic-design/graph/nodes/ex-flying-object.md) |
 | Land safely (as a first-level FR) | Comes from lift control, so it is a derived FR. | Write under "lift" after you select its DP | paper, [flying object](https://github.com/abossard/bossycode/blob/main/skills/axiomatic-design/graph/nodes/ex-flying-object.md) |
-| Provide a great checkout experience | Restates the business story. | FR1 Take payment for basket items. FR2 Tell the buyer what was ordered and when it arrives. | ours |
+| Provide a great checkout experience | Restates the business story. | Take payment for basket items. Tell the buyer what was ordered and when it arrives. | ours |
 | Rotate the refresh token on each use | Comes from selecting tokens first. | Write under "keep non-owners out" after you select tokens | ours |
 
 ## Bounded: no design range
@@ -56,6 +56,6 @@ For each pair, the tool must flag the weak statement for that table's check and 
 
 | Statement | Problem | Better | Source |
 |-----------|---------|--------|--------|
-| FR1 Respond quickly. FR2 Keep p95 latency under 200 ms. | Same requirement twice. | One FR with its design range | ours |
+| Respond quickly. Keep p95 latency under 200 ms. | Same requirement twice. | One requirement with its design range | ours |
 | Keep the monthly cloud bill under $500 | No single DP delivers it and every DP adds cost. | An input constraint | ours, [constraints in software](https://github.com/abossard/bossycode/blob/main/skills/axiomatic-design/graph/nodes/sw-constraints.md) |
 | Must be written in Go | Limits solutions and does nothing for the customer. | An input constraint after asking if it is mandatory | ours |

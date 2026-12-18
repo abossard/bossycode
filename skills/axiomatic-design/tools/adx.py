@@ -631,7 +631,7 @@ NOT_A_PRODUCT = {
 
 
 def find_fr_statements(text):
-    """FR statements from list lines ('FR1: ...') and from tables whose first column holds FR ids."""
+    """Read FR list lines, FR id tables, and named tables with a Requirement and Design range."""
     found = []
     for number, line in enumerate(text.splitlines(), 1):
         if "|" in line:
@@ -647,15 +647,19 @@ def find_fr_statements(text):
         text_col = next((k for k, h in enumerate(header) if k and re.search(r"statement|requirement|what|function", h)), None)
         for row in table["rows"]:
             row = row + [""] * (len(header) - len(row))
-            m = re.match(r"^\**\s*(FR[\d.]*\d?)\**\s*(.*)$", row[0].strip())
-            if not m:
+            label = row[0].strip()
+            m = re.match(r"^\**\s*(FR[\d.]*\d?)\**\s*(.*)$", label)
+            if m:
+                identifier = m.group(1)
+                statement = row[text_col].strip() if text_col is not None else m.group(2).strip(" :")
+            elif header[0] == "requirement" and range_col is not None:
+                identifier = statement = label
+            else:
                 continue
-            # The statement is in its own column, or follows the id in the first cell.
-            statement = row[text_col].strip() if text_col is not None else m.group(2).strip(" :")
             if statement:
                 found.append(
                     {
-                        "id": m.group(1),
+                        "id": identifier,
                         "statement": statement,
                         "range": row[range_col].strip() if range_col is not None else None,
                         "line": table["line"],
@@ -1488,7 +1492,7 @@ def lint_graph_dir(graph_dir):
 
 
 def reading_paths(map_text):
-    """The '## Path ...' sections of MAP.md as ordered lists of node ids."""
+    """Read the sections of MAP.md that contain ordered steps."""
     paths = []
     for section in re.split(r"^## ", map_text, flags=re.M)[1:]:
         title, _, body = section.partition("\n")
@@ -1496,7 +1500,7 @@ def reading_paths(map_text):
         for node_id in re.findall(r"\]\(nodes/([a-z0-9-]+)\.md\)", body):
             if node_id not in ids:
                 ids.append(node_id)
-        if title.startswith("Path") and ids:
+        if ids and re.search(r"^\d+\. ", body, re.M):
             paths.append({"title": title.strip(), "ids": ids})
     return paths
 
